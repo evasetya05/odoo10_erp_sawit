@@ -1,0 +1,81 @@
+<openerp>
+    <data>
+        <!--view , log oil -->
+         <record model="ir.ui.view" id="view_button_vehicle_log">
+             <field name="name">Vehicle Log Oil</field>
+             <field name="model">fleet.vehicle</field>
+             <field name="inherit_id" ref="fleet.fleet_vehicle_form"/>
+             <field name="arch" type="xml">
+                 <xpath expr="//div[@class='oe_button_box']" position="inside">
+                     <button name="return_action_to_open_oil"
+                         type="object"
+                         class="oe_stat_button"
+                         icon="fa-book" context="{'xml_id':'fleet_vehicle_log_oil_act'}"
+                         help="Show the Oil logs for this vehicle">
+                         <field name="oil_log_count" widget="statinfo" string="Oil"/>
+                     </button>
+                 </xpath>
+             </field>
+         </record>
+
+         <record model="ir.ui.view" id="inherit_replace_attribute_button_vehicle">
+             <field name="name">Inherit Replace attribute</field>
+             <field name="model">fleet.vehicle</field>
+             <field name="inherit_id" ref="fleet.fleet_vehicle_form"/>
+             <field name="arch" type="xml">
+                 <xpath expr="//button[@icon='fa-wrench']" position="attributes">
+                      <attribute name="attrs">{'invisible': True}</attribute>
+                 </xpath>
+             </field>
+         </record>
+
+        <record model="ir.ui.view" id="inherit_replace_button_cost_vehicle">
+             <field name="name">Inherit Replace attribute</field>
+             <field name="model">fleet.vehicle</field>
+             <field name="inherit_id" ref="fleet.fleet_vehicle_form"/>
+             <field name="arch" type="xml">
+                 <xpath expr="//button[@name='act_show_log_cost']" position="attributes">
+                     <attribute name="invisible">True</attribute>
+                 </xpath>
+             </field>
+         </record>
+
+        <!--Hidden menu in fleet.vehicle-->
+        <record model="res.groups" id="group_invisible">
+            <field name="name">Hidden items</field>
+        </record>
+
+        <menuitem action="fleet.fleet_vehicle_log_contract_act"
+            id="fleet.fleet_vehicle_log_contract_menu" parent="fleet.fleet_vehicles" groups="group_invisible"
+            />
+        <menuitem action="fleet.fleet_vehicle_odometer_act" parent="fleet.fleet_vehicles"  id="fleet.fleet_vehicle_odometer_menu" groups="group_invisible"/>
+        <menuitem action="fleet.fleet_vehicle_log_fuel_act"  parent="fleet.fleet_vehicles" id="fleet.fleet_vehicle_log_fuel_menu" groups="group_invisible"/>
+        <menuitem action="fleet.fleet_vehicle_log_services_act" parent="fleet.fleet_vehicles" id="fleet.fleet_vehicle_log_services_menu" groups="group_invisible"/>
+        <menuitem action="fleet.fleet_vehicle_costs_act" parent="fleet.fleet_vehicles" id="fleet.fleet_vehicle_costs_menu" groups="group_invisible"/>
+
+        <record model="ir.ui.view" id="inheritview_field_product_id_vehicle_log">
+             <field name="name">Inherit Vehicle Log Fuel</field>
+             <field name="model">fleet.vehicle.log.fuel</field>
+             <field name="inherit_id" ref="fleet.fleet_vehicle_log_fuel_form"/>
+             <field name="arch" type="xml">
+                 <xpath expr="//field[@name='liter']" position="before">
+                     <field name="product_id" string="Product"/>
+                 </xpath>
+             </field>
+         </record>
+
+         <record model="ir.ui.view" id="inheritview_field_status_activity">
+             <field name="name">Inherit status</field>
+             <field name="model">estate.activity</field>
+             <field name="inherit_id" ref="estate.view_activity_config_form"/>
+             <field name="arch" type="xml">
+                 <xpath expr="//field[@name='activity_type']" position="after">
+                     <field name="status" string="Status Vehicle" attrs="{'invisible':[('activity_type','!=', 'vehicle')]}"/>
+                     <field name="activity_vehicle_parent_id" string="Parent Activities Estate"
+                            options="{'no_create_edit': True}" attrs="{'invisible':[('activity_type','!=', 'estate')]}"/>
+                     <field name="type_transport" string="Type Transport" attrs="{'invisible':[('activity_type','!=', 'vehicle')]}"/>
+                 </xpath>
+             </field>
+         </record>
+    </data>
+</openerp>

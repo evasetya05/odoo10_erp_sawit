@@ -1,0 +1,317 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+
+        <record id="payslip_upkeep_labour_view_tree" model="ir.ui.view" >
+            <field name="name">Payslip Upkeep Labour</field>
+            <field name="model">estate.upkeep.labour</field>
+            <field name="priority" eval="2"/>
+            <field name="context" eval="{'search_default_employee_id': 1}"/>
+            <field name="arch" type="xml">
+                <tree colors="red:attendance_code_id==False" default_order="upkeep_date desc">
+                    <field name="upkeep_date" string="Date"/>
+                    <field name="upkeep_team_id" string="Team" invisible="True"/>
+                    <field name="employee_id" string="Employee" invisible="True"/>
+                    <field name="activity_id" string="Activity"/>
+                    <field name="activity_uom_id" string="UoM"/>
+                    <field name="quantity" digits="(8,2)" string="Qty."/>
+                    <field name="attendance_code_id" string="Attn."/>
+                    <field name="location_id" string="Location"/>
+                    <field name="planted_year_id" string="PY"/>
+                    <field name="number_of_day" string="Day(s)" sum="Day(s)"/>
+                    <field name="quantity_overtime" digits="(8,2)" string="OT" sum="OT"/>
+                    <field name="quantity_piece_rate" digits="(8,2)" string="PR" sum="PR"/>
+                    <field name="wage_number_of_day" string="D Wage" sum="D Wage"/>
+                    <field name="wage_overtime" string="OT Wage" sum="OT Wage"/>
+                    <field name="wage_piece_rate" string="PR Wage" sum="PR Wage"/>
+                    <field name="amount" string="Wage" sum="Wage"/>
+                    <!-- Do not remove line below -->
+                    <field name="prod_quantity_day" string="Prod (%)" avg="Productivity" invisible="True"/>
+                    <field name="state" invisible="True"/>
+                    <field name="activity_contract" string="Ctr." invisible="True"/>
+                    <field name="ratio_quantity_day" digits="(8,2)" string="Q/D" invisible="True"/>
+                    <field name="ratio_day_quantity" digits="(8,2)" string="D/Q" invisible="True"/>
+                    <field name="ratio_wage_quantity" digits="(12,2)" string="W/Q" invisible="True"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Inherit view -->
+        <record id="inherited_hr_payslip_run_form" model="ir.ui.view">
+            <field name="name">hr.payslip.run.form.inherit</field>
+            <field name="model">hr.payslip.run</field>
+            <field name="inherit_id" ref="hr_payroll.hr_payslip_run_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='credit_note']" position="after">
+                    <field name="type"/>
+                    <field name="company_id" required="True"/>
+                    <field name="estate_id" attrs="{'invisible': [('type', 'not in', ('estate', 'division'))], 'required': [('type', '=', 'estate')]}"/>
+                    <field name="division_id" attrs="{'invisible': [('type', '!=', 'division')], 'required': [('type', '=', 'division')]}"/>
+                </xpath>
+                <xpath expr="//button[@name='close_payslip_run']" position="attributes">
+                    <attribute name="confirm">Are you sure to close this payslip run?</attribute>
+                    <attribute name="groups">base.group_hr_manager</attribute>
+                    <attribute name="states">draft</attribute>
+                </xpath>
+                <xpath expr="//button[@name='draft_payslip_run']" position="attributes">
+                    <attribute name="confirm">Are you sure to reopen this payslip run?</attribute>
+                    <attribute name="groups">base.group_hr_manager</attribute>
+                    <attribute name="states">close</attribute>
+                </xpath>
+                <xpath expr="//label[@for='name']" position="before">
+                    <div class="oe_button_box" name="button_box" groups="base.group_hr_user">
+                        <button name="toggle_active" type="object" class="oe_stat_button" icon="fa-archive">
+                            <field name="active" widget="boolean_button" options="{&quot;terminology&quot;: &quot;archive&quot;}"/>
+                        </button>
+                    </div>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="inherited_hr_salary_rule_form" model="ir.ui.view">
+            <field name="name">hr.salary.rule.form.inherit</field>
+            <field name="model">hr.salary.rule</field>
+            <field name="inherit_id" ref="hr_payroll.hr_salary_rule_form"/>
+            <field name="arch" type="xml">
+              <xpath expr="/form/notebook" position="inside">
+                    <page string="Payroll">
+                        <group colspan="4">
+                            <field name="bpjs" />
+                        </group>
+                    </page>
+                </xpath>
+            </field>
+        </record>
+
+        <act_window name="Payslip Upkeep Labour Details"
+                    context="{'default_employee_id': active_id}"
+                    res_model="estate.upkeep.labour"
+                    src_model="hr.payslip"
+                    id="action_list_upkeep_labour"/>
+
+        <!--Recompute Action-->
+        <record model="ir.actions.server" id="action_hr_payslip_recompute_sheet">
+            <field name="name">Recompute</field>
+            <field name="model_id" ref="hr_payroll.model_hr_payslip"/>
+            <field name="groups_id" ref="base.group_hr_user"/>
+            <field name="code">
+                if context.get('active_model') == 'hr.payslip' and context.get('active_ids'):
+                    action = self.recompute_sheet(cr, uid, context['active_ids'], context=context)
+            </field>
+        </record>
+
+        <record model="ir.values" id="hr_payslip_recompute_sheet_menu">
+            <field name="model_id" ref="hr_payroll.model_hr_payslip" />
+            <field name="name">Recompute</field>
+            <field name="key2">client_action_multi</field>
+            <field name="value" eval="'ir.actions.server,' +str(ref('action_hr_payslip_recompute_sheet'))" />
+            <field name="key">action</field>
+            <field name="model">hr.payslip</field>
+        </record>
+        <!--/Recompute Action-->
+
+        <!--Compute Sheet-->
+        <record model="ir.actions.server" id="action_hr_payslip_compute_sheet_all">
+            <field name="name">Compute Sheet</field>
+            <field name="model_id" ref="hr_payroll.model_hr_payslip"/>
+            <field name="groups_id" ref="base.group_hr_user"/>
+            <field name="code">
+                if context.get('active_model') == 'hr.payslip' and context.get('active_ids'):
+                    action = self.compute_sheet_all(cr, uid, context['active_ids'], context=context)
+            </field>
+        </record>
+
+        <record model="ir.values" id="hr_payslip_compute_sheet_all_menu">
+            <field name="model_id" ref="hr_payroll.model_hr_payslip" />
+            <field name="name">Compute Sheet All</field>
+            <field name="key2">client_action_multi</field>
+            <field name="value" eval="'ir.actions.server,' +str(ref('action_hr_payslip_compute_sheet_all'))" />
+            <field name="key">action</field>
+            <field name="model">hr.payslip</field>
+        </record>
+        <!--/Compute Sheet-->
+
+        <record id="inherited_hr_payslip_form" model="ir.ui.view">
+            <field name="name">hr.payslip.form.inherit</field>
+            <field name="model">hr.payslip</field>
+            <field name="inherit_id" ref="hr_payroll.view_hr_payslip_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='contract_id']" position="after">
+                    <field name="contract_type_id" invisible="True"/>
+                </xpath>
+                <xpath expr="//div[@name='button_box']" position="inside">
+                    <button name="toggle_active" type="object" class="oe_stat_button" icon="fa-archive">
+                        <field name="active" widget="boolean_button" options="{&quot;terminology&quot;: &quot;archive&quot;}"/>
+                    </button>
+                    <!-- todo use xml id for Estate Worker instead of 4 -->
+                    <button name="action_open_labour"
+                        class="oe_stat_button"
+                        icon="fa-wrench"
+                        type="object"
+                        attrs="{'invisible': [('contract_type_id', '!=', 4)]}">
+                        <field name="upkeep_labour_count" widget="statinfo" string="Upkeep" help="Payslip Upkeep Labour Details"/>
+                    </button>
+                </xpath>
+                <xpath expr="//header//button" position="after">
+                    <button string="Recompute" name="recompute_sheet"
+                            type="object" states="draft" class="oe_highlight"
+                            help="Update worked days or inputs. Erase all inputs."/>
+                </xpath>
+                <!--<xpath expr="//sheet" position="inside">-->
+                     <!--<div class="oe_button_box" name="button_box" groups="base.group_hr_user">-->
+                        <!--<button name="toggle_active" type="object" class="oe_stat_button" icon="fa-archive">-->
+                            <!--<field name="active" widget="boolean_button" options="{&quot;terminology&quot;: &quot;archive&quot;}"/>-->
+                        <!--</button>-->
+                    <!--</div>-->
+                <!--</xpath>-->
+            </field>
+        </record>
+
+        <record id="inherited_hr_payroll_payslip_employees" model="ir.ui.view">
+            <field name="name">hr.payroll.payslip.employees.view.inherit</field>
+            <field name="model">hr.payslip.employees</field>
+            <field name="inherit_id" ref="hr_payroll.view_hr_payslip_by_employees"/>
+            <field name="arch" type="xml">
+                <xpath expr="//header" position="inside">
+                     <button icon="gtk-execute" string="Upkeep" name="get_upkeep" type="object" class="oe_highlight"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="inherited_hr_payslip_view_tree" model="ir.ui.view">
+            <field name="name">hr.payslip.tree.view.inherit</field>
+            <field name="model">hr.payslip</field>
+            <field name="inherit_id" ref="hr_payroll.view_hr_payslip_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='state']" position="before">
+                    <field name="contract_type_id"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="inherited_view_hr_payslip_run_filter" model="ir.ui.view">
+            <field name="name">hr.payslip.run.filter.inherit</field>
+            <field name="model">hr.payslip.run</field>
+            <field name="inherit_id" ref="hr_payroll.hr_payslip_run_filter"/>
+            <field name="arch" type="xml">
+                <xpath expr="//filter[@name='done_filter']" position="after">
+                    <filter name="draft_filter" string="Draft" domain="[('state','=','draft')]"
+                            help="Draft filter for action's context" invisible="True"/>
+                    <separator/>
+                    <filter name="filter_month" icon="terp-go-month" string="This Month"
+                            domain="[('date_end','&lt;=',(context_today()+relativedelta(day=31)).strftime('%Y-%m-%d')), ('date_start','&gt;=',(context_today()-relativedelta(day=1)).strftime('%Y-%m-%d'))]"/>
+                    <filter name="filter_year" icon="terp-go-year" string="This Year"
+                            domain="[('date_end','&lt;=',(context_today()+relativedelta(day=31, month=12)).strftime('%Y-%m-%d')), ('date_start','&gt;=',(context_today()-relativedelta(day=1, month=1)).strftime('%Y-%m-%d'))]"/>
+                    <separator/>
+                    <filter icon="terp-go-month" string="Previous Month"
+                            domain="[('date_end','&lt;=',(context_today()+relativedelta(months=0,day=1,days=-1)).strftime('%Y-%m-%d')), ('date_start','&gt;=',(context_today()+relativedelta(months=-1,day=1)).strftime('%Y-%m-%d'))]"/>
+                    <separator/>
+                    <filter name="filter_archived" string="Archived" domain="[('active','=',False)]"
+                            help="Show archived recordset"/>
+                </xpath>
+            </field>
+        </record>
+
+        <!--filter draft-->
+        <record id="inherited_hr_payslip_run_search" model="ir.ui.view">
+            <field name="name">hr.payslip.run.search.inherit</field>
+            <field name="model">hr.payslip.run</field>
+            <field name="inherit_id" ref="hr_payroll.hr_payslip_run_filter"/>
+            <field name="arch" type="xml">
+                <xpath expr="//search" position="inside">
+                    <filter name="filter_draft" string="Draft" domain="[('state','=','draft')]"
+                            help="Draft filter for action's context" invisible="True"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="inherited_hr_payslip_search" model="ir.ui.view">
+            <field name="name">hr.payslip.search.inherit</field>
+            <field name="model">hr.payslip</field>
+            <field name="inherit_id" ref="hr_payroll.view_hr_payslip_filter"/>
+            <field name="arch" type="xml">
+                <xpath expr="//search" position="inside">
+                    <filter name="filter_draft" string="Draft" domain="[('state','=','draft')]"
+                            help="Draft filter for action's context" invisible="True"/>
+                    <separator/>
+                    <filter name="filter_month" icon="terp-go-month" string="This Month"
+                            domain="[('date_to','&lt;=',(context_today()+relativedelta(day=31)).strftime('%Y-%m-%d')), ('date_from','&gt;=',(context_today()-relativedelta(day=1)).strftime('%Y-%m-%d'))]"/>
+                    <filter name="filter_year" icon="terp-go-year" string="This Year"
+                            domain="[('date_to','&lt;=',(context_today()+relativedelta(day=31, month=12)).strftime('%Y-%m-%d')), ('date_from','&gt;=',(context_today()-relativedelta(day=1, month=1)).strftime('%Y-%m-%d'))]"/>
+                    <separator/>
+                    <filter icon="terp-go-month" string="Previous Month"
+                            domain="[('date_to','&lt;=',(context_today()+relativedelta(months=0,day=1,days=-1)).strftime('%Y-%m-%d')), ('date_from','&gt;=',(context_today()+relativedelta(months=-1,day=1)).strftime('%Y-%m-%d'))]"/>
+                    <separator/>
+                    <filter name="filter_archived" string="Archived" domain="[('active','=',False)]"
+                            help="Show archived recordset"/>
+                </xpath>
+            </field>
+        </record>
+        <!--/filter draft-->
+
+        <record id="inherited_view_hr_payslip_filter" model="ir.ui.view">
+            <field name="name">hr.payslip.select.inherit</field>
+            <field name="model">hr.payslip</field>
+            <field name="inherit_id" ref="hr_payroll.view_hr_payslip_filter"/>
+            <field name="arch" type="xml">
+                <xpath expr="//filter[@name='employee_id']" position="after">
+                    <filter string="Company" icon="terp-personal" name="company_id" context="{'group_by':'company_id'}"/>
+                    <filter string="Team" icon="terp-personal" name="team_id" context="{'group_by':'team_id'}"/>
+                    <separator/>
+                    <filter string="No Contract" domain="[('contract_id', '=', False)]"/>
+                </xpath>
+            </field>
+        </record>
+
+        <!--help hr user to sort employee who has no contract-->
+        <record id="inherited_view_hr_view_employee_filter" model="ir.ui.view">
+            <field name="name">hr.view.employee.filter.inherit</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="hr.view_employee_filter"/>
+            <field name="arch" type="xml">
+                <xpath expr="//search" position="inside">
+                    <separator/>
+                    <filter string="No Contract" domain="[('contract_ids', '=', False)]"/>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- inherited salary rule tree-->
+
+        <record id="inherited_hr_salary_rule_list" model="ir.ui.view">
+            <field name="name">hr.salary.rule.list.inherit</field>
+            <field name="model">hr.salary.rule</field>
+            <field name="inherit_id" ref="hr_payroll.hr_salary_rule_list"/>
+            <field name="arch" type="xml">
+                <xpath expr="//tree" position="attributes">
+                    <attribute name="default_order">sequence asc, name asc</attribute>
+                </xpath>
+                <xpath expr="//field[@name='sequence']" position="attributes">
+                    <attribute name="invisible">0</attribute>
+                </xpath>
+            </field>
+        </record>
+
+        <!--contract menu only open for hr manager & hr payroll officer-->
+        <record id="hr_contract.hr_menu_contract" model="ir.ui.menu">
+            <field name="groups_id" eval="[(6, 0, [ref('base.group_hr_manager'),ref('estate_payroll.estate_payroll_officer')])]"/>
+        </record>
+
+        <!--payslips batches-->
+        <record id="hr_payroll.action_hr_payslip_run_tree" model="ir.actions.act_window">
+            <field name="context">{"search_default_draft_filter":1}</field>
+        </record>
+        <record id="hr_payroll.menu_hr_payslip_run" model="ir.ui.menu">
+                <field name="sequence">5</field>
+        </record>
+        <!--/payslips batches-->
+
+        <!--payslip-->
+        <record id="hr_payroll.action_view_hr_payslip_form" model="ir.actions.act_window">
+            <field name="context">{"search_default_filter_draft":1}</field>
+        </record>
+
+        <!--/payslip-->
+
+    </data>
+</openerp>

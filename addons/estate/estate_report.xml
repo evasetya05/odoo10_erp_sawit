@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data noupdate="0">
+        <!--paper format-->
+        <record id="estate_paperformat_a4" model="report.paperformat">
+            <field name="name">Division Report</field>
+            <field name="default" eval="True"/>
+            <field name="format">A4</field>
+            <field name="orientation">Landscape</field>
+            <field name="margin_top">15</field>
+            <field name="margin_bottom">15</field>
+            <field name="margin_left">10</field>
+            <field name="margin_right">10</field>
+            <field name="header_line" eval="False"/>
+            <field name="header_spacing">10</field>
+            <field name="dpi">90</field>
+        </record>
+        <!--/paper format-->
+
+        <!--report action-->
+        <report
+            id="estate_division_report_action"
+            model="estate.division.report"
+            string="Division Report (New)"
+            report_type="qweb-pdf"
+            name="estate.report_estate_division"
+            file="estate.report_estate_division"
+            menu="False"
+            auto="False"
+        />
+
+        <report
+            id="assistant_daily_report_action"
+            model="estate.division.report"
+            string="Assistant Report (Bahan)"
+            report_type="qweb-pdf"
+            name="estate.report_assistant_daily"
+            file="estate.report_assistant_daily"
+            menu="False"
+            auto="False"
+        />
+        <!--/report action-->
+
+        <!--paper format-->
+        <record id="estate_division_report_action" model="ir.actions.report.xml">
+            <field name="paperformat_id" ref="estate_paperformat_a4"/>
+        </record>
+        <record id="assistant_daily_report_action" model="ir.actions.report.xml">
+            <field name="paperformat_id" ref="estate_paperformat_a4"/>
+        </record>
+        <!--/paper format-->
+
+    </data>
+</openerp>

@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        <!-- View Search -->
+        <record id="block_template_view_search" model="ir.ui.view">
+            <field name="name">Block Template Search</field>
+            <field name="model">estate.block.template</field>
+            <field name="priority" eval="1"/>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="inherit_location_id" string="Name"/>
+                    <field name="location_id" string="Parent Block"/>
+                    <filter name="filter_planted" string="Planted Block"
+                            domain="[('estate_location_type', '=', 'planted')]"/>
+                    <filter name="filter_nursery" string="Nursery Block"
+                            domain="[('estate_location_type', '=', 'nursery')]"/>
+                    <group string="Group By">
+                        <filter name="by_analytic" string="Analytic Account"
+                                context="{'group_by': 'account_id'}"/>
+                        <filter name="by_company" string="Company"
+                                context="{'group_by': 'company_id'}"/>
+                        <filter name="by_smallholder" string="Coorporative"
+                                context="{'group_by': 'is_smallholder'}"/>
+                        <filter name="by_closing" string="Closing Block"
+                                context="{'group_by': 'closing'}"/>
+                    </group>
+                    <!--
+                    <filter name="filter_block" string="Correction"
+                            domain="[('state', '=', 'correction')]"/>
+                    <filter name="filter_division" string="Payslip"
+                            domain="[('state', '=', 'payslip')]"/>
+                    <filter name="filter_estate" icon="terp-go-month" string="This Month"
+                            domain="[('upkeep_date','&lt;=',(context_today()+relativedelta(day=31)).strftime('%%Y-%%m-%%d')), ('upkeep_date','&gt;=',(context_today()-relativedelta(day=1)).strftime('%%Y-%%m-%%d'))]"/>
+                            -->
+                    <!--
+                    <filter name="filter_year" icon="terp-go-year" string="This Year"
+                            domain="[('upkeep_date','&lt;=',(context_today()+relativedelta(day=31, month=12)).strftime('%%Y-%%m-%%d')), ('upkeep_date','&gt;=',(context_today()-relativedelta(day=1, month=1)).strftime('%%Y-%%m-%%d'))]"/>
+
+                    <group string="Group By">
+                        <filter name="by_activity" string="Activity"
+                                context="{'group_by': 'activity_id'}"/>
+                        <filter name="by_product" string="Material"
+                                context="{'group_by': 'product_id'}"/>
+                        <filter name="by_date" string="Date"
+                                context="{'group_by': 'upkeep_date'}"/>
+                    </group>
+                    -->
+                </search>
+            </field>
+        </record>
+
+        <record id="search_view_estate_parameter" model="ir.ui.view">
+            <field name="name">Estate Parameter</field>
+            <field name="model">estate.parameter.value</field>
+            <field name="arch" type="xml">
+                <search string="Parameter">
+                    <group expand='1' string='Group by...'>
+                        <filter name="group_parameter" string='Parameter' domain="[]" context="{'group_by' : 'parameter_id'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- View Tree: Estate Structure -->
+        <record model="ir.ui.view" id="view_form_location_inherited">
+            <field name="name">Location - Estate Extension</field>
+            <field name="model">stock.location</field>
+            <field name="inherit_id" ref="stock.view_location_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//group" position="inside">
+                    <group string="Estate Location Information">
+                        <field name="estate_code"/>
+                        <field name="estate_location"/>
+                        <field name="estate_location_level"/>
+                        <field name="estate_location_type"/>
+                    </group>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- View: Block -->
+        <record id="view_tree_block_config" model="ir.ui.view">
+            <field name="name">Block Configuration</field>
+            <field name="model">estate.block.template</field>
+            <field name="priority">1</field>
+            <field name="arch" type="xml">
+                <tree string="Estate Block"
+                      default_order="complete_name"
+                      colors="blue:estate_location_level in ['1','2']">
+                    <field name="complete_name"/>
+                    <field name="area_gis"/>
+                    <field name="area_planted"/>
+                    <field name="estate_location_type" string="Type"/>
+                    <field name="estate_location_level" string="Level"/>
+                    <field name="company_id" groups="estate.group_user"/>
+                    <field name="usage" invisible="True"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_form_block_config" model="ir.ui.view">
+            <field name="name">Block Configuration Form</field>
+            <field name="model">estate.block.template</field>
+            <field name="priority">1</field>
+            <field name="arch" type="xml">
+                <form string="Block">
+                    <sheet>
+                        <label for="name" class="oe_edit_only"/>
+                        <h1><field name="name"/></h1>
+                        <label for="location_id" class="oe_edit_only"/>
+                        <h2><field name="location_id"/></h2>
+
+                        <group string="Location">
+                            <field name="estate_location" required="True"/>
+                            <field name="estate_location_level" required="True"/>
+                            <field name="estate_location_type" required="True"/>
+                            <field name="assistant_id"/>
+                        </group>
+
+                        <group name="account" string="Account">
+                            <field name="estate_code"/>
+                            <field name="account_id"/>
+                        </group>
+
+                        <group string="Areal Statement" attrs="{'invisible': [('estate_location_type','=', 'nursery')]}">
+                            <field name="closing"/>
+                            <field name="planted_year_id"
+                                   attrs="{'invisible': [('estate_location_level','in', ('1','2'))]}"
+                                   options="{'no_create_edit': True}"/>
+                            <field name="qty_tree"/>
+                            <field name="qty_tree_immature"/>
+                            <field name="qty_tree_mature_normal"/>
+                            <field name="qty_tree_mature_abnormal"/>
+                            <field name="qty_sph_standard"/>
+                            <field name="area_gis"/>
+                            <field name="area_planted"/>
+                            <field name="area_unplanted"/>
+                            <field name="area_infrastructure"/>
+                            <field name="area_emplacement"/>
+                            <field name="area_non_company"/>
+                        </group>
+
+                        <group string="Assets">
+                            <field name="is_smallholder"/>
+                            <field name="partner_id" attrs="{'invisible': [('is_smallholder','=', False)]}"
+                                options="{'no_create_edit': True}"/>
+                            <field name="company_id" attrs="{'invisible': [('is_smallholder','=', True  )]}"
+                                options="{'no_create_edit': True}"/>
+                        </group>
+
+                        <field name="block_parameter_ids"
+                               attrs="{'invisible': [('estate_location_level','in', ('1','2'))]}"/>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="view_block_parameter_tree">
+            <field name="name">Block Parameter Tree</field>
+            <field name="model">estate.block.parameter</field>
+            <field name="priority" eval="1"/>
+            <field name="arch" type="xml">
+                <tree editable="True">
+                    <field name="parameter_id"/>
+                    <field name="parameter_value_id"/>
+                </tree>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="view_parameter_config_tree">
+            <field name="name">Block Parameter Config Tree</field>
+            <field name="model">estate.parameter.value</field>
+            <field name="priority" eval="1"/>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name"/>
+                </tree>
+            </field>
+        </record>
+
+
+
+        <!-- Action -->
+        <record model="ir.actions.act_window" id="action_list_block_estate">
+            <field name="name">Estate Block</field>
+            <field name="res_model">estate.block.template</field>
+            <field name="domain">[('estate_location','=','True')]</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <record model="ir.actions.act_window" id="action_list_parameter_config">
+            <field name="name">Parameter</field>
+            <field name="res_model">estate.parameter.value</field>
+            <field name="priority">1</field>
+            <field name="context">{"search_default_group_parameter": 1}</field>
+            <field name="search_view_id" ref="search_view_estate_parameter"/>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <record model="ir.actions.act_window" id="action_list_planted_year_config">
+            <field name="name">Planted Year</field>
+            <field name="res_model">estate.planted.year</field>
+            <field name="priority">2</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <record id="action_list_analytic" model="ir.actions.act_window" >
+            <field name="name">Analytic Estate Journal Items</field>
+            <field name="res_model">account.analytic.line</field>
+            <field name="domain">[('account_id.use_estate','=', True)]</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <!-- todo action open Activity By Category -->
+
+
+        <!-- Menu -->
+        <menuitem id="main_estate_menu" name="Estate"/>
+
+        <menuitem id="estate_config_menu" name="Configuration"
+                  sequence="100"
+                  parent="main_estate_menu"
+                  groups="base.group_system,estate.group_agronomi,base.group_user"/>
+
+        <menuitem id="estate_blocking_menu"
+                  sequence="20"
+                  name="Estate"
+                  parent="estate_config_menu"
+                  groups="base.group_system,estate.group_agronomi"/>
+
+        <menuitem id="estate_estate_block_menu" name="Block Structure"
+                  parent="estate_blocking_menu"
+                  action="action_list_block_estate"
+                  groups="base.group_system,estate.group_agronomi"/>
+
+        <!-- restructure to Estate menu
+        <menuitem id="estate_master_menu" name="Configuration"
+                  parent="estate_config_menu"
+                  groups="base.group_no_one"/>
+        -->
+
+        <menuitem id="estate_account_menu" name="Account"
+                  sequence="30"
+                  parent="estate_config_menu"
+                  groups="base.group_system,estate.group_agronomi"/>
+
+        <menuitem id="estate_account_analytic_menu" name="Analytic Journal Entries"
+                  parent="estate_account_menu"
+                  action="action_list_analytic"
+                  groups="base.group_system,estate.group_agronomi"/>
+
+        <menuitem id="estate_parameter_menu" name="Block Parameter"
+                  parent="estate_blocking_menu"
+                  action="action_list_parameter_config"
+                  groups="base.group_system,estate.group_agronomi"/>
+
+        <menuitem id="estate_planted_year_menu" name="Planted Year"
+                  parent="estate_blocking_menu"
+                  action="action_list_planted_year_config"
+                  groups="base.group_system,estate.group_agronomi"/>
+
+        <!-- Estate Reporting -->
+        <menuitem id="menu_estate_reporting" name="Reports" parent="main_estate_menu" sequence="90"/>
+        <menuitem id="menu_estate_upkeep_reporting" name="Upkeep" parent="menu_estate_reporting" sequence="20"/>
+    </data>
+</openerp>

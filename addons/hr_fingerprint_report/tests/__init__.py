@@ -1,0 +1,2 @@
+import test_inherited_fingerprint
+import test_print_fingerprint_reports

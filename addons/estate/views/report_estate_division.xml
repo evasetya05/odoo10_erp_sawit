@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+
+        <template id="report_estate_division">
+            <t t-call="report.html_container">
+                <t t-call="report.internal_layout">
+                    <div class="page">
+                        <!-- !important override bootstrap td's -->
+                        <style>
+                            table.table-condensed td {
+                                padding: 2px 4px !important;
+                            }
+
+                            table.bordered{
+                                border: 1px solid black !important;
+                            }
+                        </style>
+
+                        <!--header-->
+                        <h2>
+                            Estate Division Report
+                        </h2>
+                        <p>
+                            Start Date: <t t-esc="time.strftime('%d/%b/%y', time.strptime(data['form']['date_start'], '%Y-%m-%d'))"/><br/>
+                            End Date: <t t-esc="time.strftime('%d/%b/%y', time.strptime(data['form']['date_end'], '%Y-%m-%d'))"/><br/>
+                            Estate: <t t-esc="data['form']['estate_id'][1]"/><br/>
+                            Division: <t t-esc="data['form']['division_id'][1]"/>
+                        </p>
+                        <!--/header-->
+
+                        <!--body-->
+                        <table class="table table-striped table-condensed table-bordered" style="font-size:65%">
+                            <thead>
+                                <tr>
+                                    <th class="text-center">COA</th>
+                                    <th class="text-center">Item</th>
+                                    <th class="text-center">UoM</th>
+                                    <th class="text-center">Quantity</th>
+                                    <th class="text-center">Dw.</th>
+                                    <th class="text-center">Ot.</th>
+                                    <th class="text-center">Pr.</th>
+                                    <th class="text-center">Cost</th>
+                                    <th class="text-center">Qty./Dw.</th>
+                                    <th class="text-center">Dw./Qty.</th>
+                                    <th class="text-center">Cost/Qty.</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!--planted year-->
+                                <t t-foreach="years" t-as="year">
+
+                                    <!--total-->
+                                    <t t-set="total_number_of_day" t-value="0"/>
+                                    <t t-set="total_overtime" t-value="0"/>
+                                    <t t-set="total_piece_rate" t-value="0"/>
+                                    <t t-set="total_total" t-value="0"/>
+                                    <!--/total-->
+
+                                    <tr>
+                                        <td colspan="11"><strong><t t-esc="year['name']"/></strong></td>
+                                    </tr>
+
+                                    <!--activity-->
+                                    <t t-foreach="activities" t-as="activity">
+                                        <t t-if="activity['year']==year['name']">
+                                            <tr>
+                                                <td><t t-esc="activity['coa']"/></td>
+                                                <td><t t-esc="activity['activity']"/></td>
+                                                <td><t t-esc="activity['uom']"/></td>
+                                                <td class="text-right"><t t-esc="'{0:,.2f}'.format(activity['quantity'])"/></td>
+                                                <td class="text-right"><t t-esc="'{0:,.2f}'.format(activity['number_of_day'])"/></td>
+                                                <td class="text-right"><t t-esc="'{0:,.2f}'.format(activity['overtime'])"/></td>
+                                                <td class="text-right"><t t-esc="'{0:,.2f}'.format(activity['piece_rate'])"/></td>
+                                                <td class="text-right"><t t-esc="'{0:,.2f}'.format(activity['total'])"/></td>
+                                                <td class="text-right"><t t-esc="'{0:,.2f}'.format(activity['qty_per_day'])"/></td>
+                                                <td class="text-right"><t t-esc="'{0:,.6f}'.format(activity['day_per_qty'])"/></td>
+                                                <td class="text-right"><t t-esc="'{0:,.2f}'.format(activity['total_per_qty'])"/></td>
+                                            </tr>
+
+                                            <!--sum total-->
+                                            <t t-set="total_number_of_day" t-value="total_number_of_day + activity['number_of_day']"/>
+                                            <t t-set="total_overtime" t-value="total_overtime + activity['overtime']"/>
+                                            <t t-set="total_piece_rate" t-value="total_piece_rate + activity['piece_rate']"/>
+                                            <t t-set="total_total" t-value="total_total + activity['total']"/>
+                                            <!--/sum total-->
+                                        </t>
+                                    </t>
+                                    <!--/activity-->
+
+                                    <!--activity total-->
+                                    <tr>
+                                        <td colspan="4"><strong>Total <t t-esc="year['name']"/></strong></td>
+                                        <td class="text-right"><strong><t t-esc="'{0:,.2f}'.format(total_number_of_day)"/></strong></td>
+                                        <td class="text-right"><strong><t t-esc="'{0:,.2f}'.format(total_overtime)"/></strong></td>
+                                        <td class="text-right"><strong><t t-esc="'{0:,.2f}'.format(total_piece_rate)"/></strong></td>
+                                        <td class="text-right"><strong><t t-esc="'{0:,.2f}'.format(total_total)"/></strong></td>
+                                        <td colspan="3"></td>
+                                    </tr>
+                                    <!--/activity total-->
+
+                                </t>
+                                <!--/planted year-->
+                            </tbody>
+                        </table>
+                        <!--/body-->
+
+                        <!--break-->
+                        <p></p>
+
+                        <!--signature-->
+                        <table class="table table-bordered" style="font-size:65%; width: auto">
+                            <tr class="text-center">
+                                <!-- use 120px/signature as standard width -->
+                                <td style="width: 120px">Dibuat oleh,</td>
+                                <td style="width: 120px">Diperiksa oleh,</td>
+                                <td style="width: 360px" colspan="3">Disetujui oleh,</td>
+                            </tr>
+                            <tr style="height: 80px">
+                                <td width="120px"></td>
+                                <td width="120px"></td>
+                                <td width="120px"></td>
+                                <td width="120px"></td>
+                                <td width="120px"></td>
+                            </tr>
+                            <tr class="text-center">
+                                <td><br/>Asisten</td>
+                                <td><br/>Kasie</td>
+                                <td><u>Agus Prabowo</u><br/>Estate Manager</td>
+                                <td><u>Petrus T. Wijoyo</u><br/>GM Operation</td>
+                                <td><u>Ekos Albar</u><br/>Director</td>
+                            </tr>
+                        </table>
+                        <!--/signature-->
+                    </div>
+                </t>
+            </t>
+        </template>
+
+    </data>
+</openerp>

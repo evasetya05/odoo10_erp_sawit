@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        <!--action-->
+        <record id="payroll_cost_category_action" model="ir.actions.act_window">
+            <field name="name">Accrued Category</field>
+            <field name="res_model">estate_account.payroll_cost_category</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <record id="payroll_cost_action" model="ir.actions.act_window">
+            <field name="name">Accrued Labour Account</field>
+            <field name="res_model">estate_account.payroll_cost</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <record id="payroll_company_account_action" model="ir.actions.act_window">
+            <field name="name">Payroll Bank Account</field>
+            <field name="res_model">estate_account.company_account</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+        <!--/action-->
+
+        <!--menu-->
+        <menuitem id="estate_account_menu" name="Estate Account"
+                  sequence="10"
+                  parent="account.menu_finance_configuration"/>
+        <menuitem id="payroll_cost_category" name="Accrued Category"
+                  sequence="1"
+                  action="payroll_cost_category_action"
+                  parent="estate_account_menu"/>
+        <menuitem id="payroll_cost_menu" name="Accrued Labour Account"
+                  sequence="2"
+                  action="payroll_cost_action"
+                  parent="estate_account_menu"/>
+        <menuitem id="company_account_menu" name="Payroll Bank Account"
+                  sequence="3"
+                  action="payroll_company_account_action"
+                  parent="estate_account_menu"/>
+        <!--/menu-->
+
+        <!--account productivity-->
+        <record id="estate_account_productivity_view_search" model="ir.ui.view">
+            <field name="name">Account Productivity Search</field>
+            <field name="model">estate_account.productivity</field>
+            <field name="priority" eval="1"/>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="company_id" string="Company"/>
+                    <field name="analytic_account_id" string="Planted Year"/>
+                    <field name="general_account_id" string="General Account"/>
+                    <group string="Group By">
+                        <filter name="by_company" string="Company"
+                                context="{'group_by': 'company_id'}"/>
+                        <filter name="by_analytic_account" string="Analytic"
+                                context="{'group_by': 'analytic_account_id'}"/>
+                        <filter name="by_general_account" string="General Account"
+                                context="{'group_by': 'general_account_id'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="estate_account_productivity_view_tree" model="ir.ui.view">
+            <field name="name">Account Productivity</field>
+            <field name="model">estate_account.productivity</field>
+            <field name="priority">1</field>
+            <field name="arch" type="xml">
+                <tree string="Account Productivity"
+                      default_order="general_account_id">
+                    <field name="company_id" invisible="True"/>
+                    <field name="analytic_account_id" string="TT" invisible="True"/>
+                    <field name="general_account_id" string="COA" invisible="True"/>
+                    <field name="quantity" string="Prod"/>
+                    <field name="amount_number_of_day" string="HK"/>
+                    <field name="amount_overtime" string="OT"/>
+                    <field name="amount_piece_rate" string="PR"/>
+                    <field name="amount_material" string="MT"/>
+                    <field name="sub_total" string="Sub"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="action_estate_account_productivity" model="ir.actions.act_window" >
+            <field name="name">Account Productivity</field>
+            <field name="res_model">estate_account.productivity.report</field>
+            <!--<field name="context">{'search_default_by_company': 1,-->
+                <!--'search_default_by_analytic_account': 1, 'search_default_by_general_account': 1}</field>-->
+            <!--<field name="view_mode">tree,form</field>-->
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_mode">form</field>
+            <field name="view_type">form</field>
+            <field name="view_id" ref="account_productivity_report_form"/>
+            <field name="target">new</field>
+        </record>
+
+        <menuitem id="menu_estate_account_productivity"
+                  name="Account Productivity"
+                  parent="estate.menu_estate_reporting"
+                  action="action_estate_account_productivity"
+                  sequence="90"/>
+        <!--/account productivity-->
+
+
+    </data>
+</openerp>

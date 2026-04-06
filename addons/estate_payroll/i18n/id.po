@@ -1,0 +1,942 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# * estate_payroll
+# Odoo <cayadi.sutanto@palmagroup.co.id>, 2016, 2017.
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 9.0c-20160712\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2017-12-20 08:38+0000\n"
+"PO-Revision-Date: 2017-12-20 16:33+0700\n"
+"Last-Translator: Odoo <cayadi.sutanto@palmagroup.co.id>\n"
+"Language-Team: palma group\n"
+"Language: id\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Poedit 2.0.5\n"
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.report_estate_payslip
+msgid "&amp;nbsp;"
+msgstr ""
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.report_estate_payslip
+msgid "(Draft)"
+msgstr "(Draft)"
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.report_estate_payslip
+msgid "(Leader"
+msgstr "(Mandor"
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.report_estate_payslip
+msgid "<br/>Asisten"
+msgstr ""
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.report_estate_payslip
+msgid "<br/>KTU"
+msgstr ""
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.report_estate_payslip
+msgid "<br/>Senior Kerani Adm."
+msgstr ""
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.report_estate_payslip
+msgid "<strong>Divisi</strong>"
+msgstr ""
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.report_estate_payslip
+msgid "<strong>HK/Bulan</strong>"
+msgstr ""
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.report_estate_payslip
+msgid "<strong>HK/Hari</strong>"
+msgstr ""
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.report_estate_payslip
+msgid "<strong>Kebun</strong>"
+msgstr ""
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.report_estate_payslip
+msgid "<strong>Periode</strong>"
+msgstr ""
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.report_estate_payslip
+msgid "<strong>Perusahaan</strong>"
+msgstr ""
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.report_estate_payslip
+msgid "<strong>Total</strong>"
+msgstr "<strong>Total</strong>"
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.report_estate_payslip
+msgid "<u>Agus Prabowo</u><br/>Estate Manager"
+msgstr ""
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.report_estate_payslip
+msgid "<u>Cahyo Wibawanto</u><br/>Agronomy Dept. Head"
+msgstr ""
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.report_estate_payslip
+msgid "<u>Ekos Albar</u><br/>Director"
+msgstr ""
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.report_estate_payslip
+msgid "<u>Mertha Lidyawati</u><br/>HR Dept. Head"
+msgstr ""
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.report_estate_payslip
+msgid "<u>Mimin Gunawan</u><br/>HR GA Head Assistant"
+msgstr ""
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.report_estate_payslip
+msgid "<u>Petrus T. Wijoyo</u><br/>GM Operation"
+msgstr ""
+
+#. module: estate_payroll
+#: model:ir.model.fields,field_description:estate_payroll.field_hr_payslip_active
+#: model:ir.model.fields,field_description:estate_payroll.field_hr_payslip_run_active
+msgid "Active"
+msgstr ""
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.payslip_upkeep_labour_view_tree
+msgid "Activity"
+msgstr "Kegiatan"
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.inherited_hr_payslip_search
+#: model:ir.ui.view,arch_db:estate_payroll.inherited_view_hr_payslip_run_filter
+msgid "Archived"
+msgstr ""
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.inherited_hr_payslip_run_form
+msgid "Are you sure to close this payslip run?"
+msgstr "Apakah Anda yakin untuk menutup payroll ini?"
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.inherited_hr_payslip_run_form
+msgid "Are you sure to reopen this payslip run?"
+msgstr "Apakah Anda yakin untuk membuka kembali payroll ini?"
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.payslip_upkeep_labour_view_tree
+msgid "Attn."
+msgstr "Kode Absen"
+
+#. module: estate_payroll
+#: model:ir.actions.report.xml,name:estate_payroll.action_report_bpjs
+#: model:ir.model.fields,field_description:estate_payroll.field_hr_salary_rule_bpjs
+msgid "BPJS"
+msgstr ""
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.report_estate_payslip
+msgid "BPJS K"
+msgstr ""
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.report_estate_payslip
+msgid "BPJS TK"
+msgstr ""
+
+#. module: estate_payroll
+#: selection:hr.payslip.run,type:0
+msgid "By Division"
+msgstr "Per Divisi"
+
+#. module: estate_payroll
+#: selection:hr.payslip.run,type:0
+msgid "By Employee"
+msgstr "Per Karyawan"
+
+#. module: estate_payroll
+#: selection:hr.payslip.run,type:0
+msgid "By Estate"
+msgstr "Per Kebun"
+
+#. module: estate_payroll
+#: model:ir.model.fields,help:estate_payroll.field_hr_payslip_run_type
+msgid "By Estate/Division create Payslip Batches for Estate."
+msgstr "Payroll berdasar Per Kebun/Divisi."
+
+#. module: estate_payroll
+#: model:ir.model.fields,field_description:estate_payroll.field_hr_payslip_run_company_id
+#: model:ir.ui.view,arch_db:estate_payroll.inherited_view_hr_payslip_filter
+msgid "Company"
+msgstr "Perusahaan"
+
+#. module: estate_payroll
+#: model:ir.actions.server,name:estate_payroll.action_hr_payslip_compute_sheet_all
+msgid "Compute Sheet"
+msgstr ""
+
+#. module: estate_payroll
+#: model:ir.model,name:estate_payroll.model_hr_contract
+msgid "Contract"
+msgstr ""
+
+#. module: estate_payroll
+#: model:ir.model.fields,field_description:estate_payroll.field_hr_payslip_contract_type_id
+msgid "Contract Type"
+msgstr "Tipe Kontrak"
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.payslip_upkeep_labour_view_tree
+msgid "Ctr."
+msgstr ""
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.payslip_upkeep_labour_view_tree
+msgid "D Wage"
+msgstr "Rp. HK"
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.payslip_upkeep_labour_view_tree
+msgid "D/Q"
+msgstr ""
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.payslip_upkeep_labour_view_tree
+msgid "Date"
+msgstr "Tanggal"
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.payslip_upkeep_labour_view_tree
+msgid "Day(s)"
+msgstr "HK"
+
+#. module: estate_payroll
+#: model:ir.model.fields,help:estate_payroll.field_estate_hr_team_payroll_location_id
+#: model:ir.model.fields,help:estate_payroll.field_hr_payslip_payroll_location_id
+msgid "Define alternate location of payroll disbursement other than division"
+msgstr "Tentukan lokasi alternatif penggajian bila berbeda dengan divisi."
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.report_estate_payslip
+msgid "Dibuat oleh,"
+msgstr ""
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.report_estate_payslip
+msgid "Diketahui oleh,"
+msgstr ""
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.report_estate_payslip
+msgid "Diperiksa oleh,"
+msgstr ""
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.report_estate_payslip
+msgid "Disetujui oleh,"
+msgstr ""
+
+#. module: estate_payroll
+#: model:ir.model.fields,field_description:estate_payroll.field_report_estate_payroll_report_bpjs_display_name
+#: model:ir.model.fields,field_description:estate_payroll.field_report_estate_payroll_report_estate_payslip_display_name
+msgid "Display Name"
+msgstr "Nama Yang Ditampilkan"
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.report_estate_payslip
+msgid "Divisi"
+msgstr ""
+
+#. module: estate_payroll
+#: model:ir.model.fields,field_description:estate_payroll.field_hr_payslip_division_id
+#: model:ir.model.fields,field_description:estate_payroll.field_hr_payslip_run_division_id
+msgid "Division"
+msgstr "Divisi"
+
+#. module: estate_payroll
+#: code:addons/estate_payroll/report/report_bpjs.py:51
+#, python-format
+msgid "Divorced"
+msgstr "Cerai"
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.inherited_hr_payslip_run_search
+#: model:ir.ui.view,arch_db:estate_payroll.inherited_hr_payslip_search
+#: model:ir.ui.view,arch_db:estate_payroll.inherited_view_hr_payslip_run_filter
+msgid "Draft"
+msgstr ""
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.inherited_hr_payslip_run_search
+#: model:ir.ui.view,arch_db:estate_payroll.inherited_hr_payslip_search
+#: model:ir.ui.view,arch_db:estate_payroll.inherited_view_hr_payslip_run_filter
+msgid "Draft filter for action's context"
+msgstr ""
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.payslip_upkeep_labour_view_tree
+#: model:ir.ui.view,arch_db:estate_payroll.report_bpjs
+msgid "Employee"
+msgstr "Karyawan"
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.report_bpjs
+msgid "Employee Number"
+msgstr "NIK"
+
+#. module: estate_payroll
+#: model:ir.model.fields,help:estate_payroll.field_hr_payslip_team_id
+msgid "Employee's original Team"
+msgstr "Kemandoran Karyawan"
+
+#. module: estate_payroll
+#: model:ir.model.fields,field_description:estate_payroll.field_hr_payslip_run_estate_id
+msgid "Estate"
+msgstr "Kebun"
+
+#. module: estate_payroll
+#: model:res.groups,name:estate_payroll.estate_payroll_assistant
+msgid "Estate Payroll Assistant"
+msgstr ""
+
+#. module: estate_payroll
+#: model:res.groups,name:estate_payroll.estate_payroll_officer
+msgid "Estate Payroll Officer"
+msgstr ""
+
+#. module: estate_payroll
+#: model:ir.actions.report.xml,name:estate_payroll.action_report_payslip
+msgid "Estate Payslip List"
+msgstr "Daftar Upah KHL"
+
+#. module: estate_payroll
+#: code:addons/estate_payroll/models/inherited_hr_payslip.py:233
+#, python-format
+msgid "Estate Upkeep Working Days paid at 100%"
+msgstr "Hari kerja dibayar"
+
+#. module: estate_payroll
+#: code:addons/estate_payroll/models/inherited_hr_payslip.py:222
+#: code:addons/estate_payroll/models/inherited_hr_payslip.py:281
+#, python-format
+msgid "Estate Worker"
+msgstr "Estate Worker"
+
+#. module: estate_payroll
+#: code:addons/estate_payroll/report/report_bpjs.py:50
+#, python-format
+msgid "Female"
+msgstr "Perempuan"
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.report_estate_payslip
+msgid "Gaji"
+msgstr ""
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.report_estate_payslip
+msgid "Gaji Brutto"
+msgstr ""
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.report_estate_payslip
+msgid "Gaji Netto"
+msgstr ""
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.report_bpjs
+msgid "Gender"
+msgstr "Jenis Kelamin"
+
+#. module: estate_payroll
+#: model:ir.model,name:estate_payroll.model_hr_payslip_employees
+msgid "Generate payslips for all selected employees"
+msgstr "Buat payslip untuk seluruh karyawan yang dipilih"
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.report_estate_payslip
+msgid "HK"
+msgstr "HK"
+
+#. module: estate_payroll
+#: model:ir.model.fields,field_description:estate_payroll.field_report_estate_payroll_report_bpjs_id
+#: model:ir.model.fields,field_description:estate_payroll.field_report_estate_payroll_report_estate_payslip_id
+#: model:ir.ui.view,arch_db:estate_payroll.report_estate_payslip
+msgid "ID"
+msgstr ""
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.report_bpjs
+msgid "JHT P"
+msgstr ""
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.report_bpjs
+msgid "JHT TK"
+msgstr ""
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.report_bpjs
+msgid "JKK (0.54%)"
+msgstr ""
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.report_bpjs
+msgid "JKM (0.3%)"
+msgstr ""
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.report_estate_payslip
+msgid "Jam Lembur"
+msgstr ""
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.report_bpjs
+msgid "Join Date"
+msgstr "TMK"
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.report_estate_payslip
+msgid "Kemandoran"
+msgstr ""
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.report_estate_payslip
+msgid "Koreksi"
+msgstr ""
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.report_estate_payslip
+msgid "Lain-Lain"
+msgstr ""
+
+#. module: estate_payroll
+#: model:ir.model.fields,field_description:estate_payroll.field_report_estate_payroll_report_bpjs___last_update
+#: model:ir.model.fields,field_description:estate_payroll.field_report_estate_payroll_report_estate_payslip___last_update
+msgid "Last Modified on"
+msgstr "Dimodifikasi pada"
+
+#. module: estate_payroll
+#: model:ir.model.fields,help:estate_payroll.field_hr_payslip_run_company_id
+msgid "Limit payroll based on employee company."
+msgstr "Batasi penghitungan gaji berdasar perusahaan karyawan."
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.payslip_upkeep_labour_view_tree
+msgid "Location"
+msgstr "Lokasi"
+
+#. module: estate_payroll
+#: code:addons/estate_payroll/report/report_bpjs.py:50
+#, python-format
+msgid "Male"
+msgstr "Laki-Laki"
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.report_bpjs
+msgid "Marital"
+msgstr "Status"
+
+#. module: estate_payroll
+#: model:ir.model.fields,help:estate_payroll.field_hr_salary_rule_bpjs
+msgid "Marked to appear at BPJS Report."
+msgstr "Tandai sebagai bagian laporan BPJS."
+
+#. module: estate_payroll
+#: code:addons/estate_payroll/report/report_bpjs.py:51
+#, python-format
+msgid "Married"
+msgstr "Menikah"
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.report_estate_payslip
+msgid "Name"
+msgstr "Nama"
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.report_bpjs
+msgid "No"
+msgstr ""
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.inherited_view_hr_payslip_filter
+#: model:ir.ui.view,arch_db:estate_payroll.inherited_view_hr_view_employee_filter
+msgid "No Contract"
+msgstr "Tanpa Kontrak"
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.report_estate_payslip
+msgid "No."
+msgstr ""
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.report_estate_payslip
+msgid "Non Kemandoran"
+msgstr ""
+
+#. module: estate_payroll
+#: code:addons/estate_payroll/models/inherited_hr_payslip.py:292
+#: model:ir.ui.view,arch_db:estate_payroll.payslip_upkeep_labour_view_tree
+#, python-format
+msgid "OT"
+msgstr "OT"
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.payslip_upkeep_labour_view_tree
+msgid "OT Wage"
+msgstr "Rp. L"
+
+#. module: estate_payroll
+#: code:addons/estate_payroll/report/report_bpjs.py:50
+#, python-format
+msgid "Other Gender"
+msgstr "Lainnya"
+
+#. module: estate_payroll
+#: code:addons/estate_payroll/models/inherited_hr_payslip.py:291
+#, python-format
+msgid "Overtime"
+msgstr "Lembur"
+
+#. module: estate_payroll
+#: code:addons/estate_payroll/models/inherited_hr_payslip.py:303
+#: model:ir.ui.view,arch_db:estate_payroll.payslip_upkeep_labour_view_tree
+#, python-format
+msgid "PR"
+msgstr "PR"
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.payslip_upkeep_labour_view_tree
+msgid "PR Wage"
+msgstr "Rp. Premi"
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.payslip_upkeep_labour_view_tree
+msgid "PY"
+msgstr "TT"
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.report_estate_payslip
+msgid "Pajak"
+msgstr ""
+
+#. module: estate_payroll
+#: model:ir.model,name:estate_payroll.model_hr_payslip
+msgid "Pay Slip"
+msgstr "Payslip"
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.inherited_hr_salary_rule_form
+msgid "Payroll"
+msgstr "Payroll"
+
+#. module: estate_payroll
+#: model:ir.model.fields,field_description:estate_payroll.field_estate_hr_team_payroll_location_id
+#: model:ir.model.fields,field_description:estate_payroll.field_hr_payslip_payroll_location_id
+msgid "Payroll Location"
+msgstr "Lokasi Payroll"
+
+#. module: estate_payroll
+#: model:ir.model.fields,field_description:estate_payroll.field_hr_payslip_run_type
+msgid "Payroll Type"
+msgstr "Tipe Payroll"
+
+#. module: estate_payroll
+#: model:ir.model,name:estate_payroll.model_hr_payslip_run
+msgid "Payslip Batches"
+msgstr "Daftar Gaji"
+
+#. module: estate_payroll
+#: model:ir.actions.act_window,name:estate_payroll.action_list_upkeep_labour
+#: model:ir.model.fields,field_description:estate_payroll.field_hr_payslip_upkeep_labour_count
+#: model:ir.ui.view,arch_db:estate_payroll.inherited_hr_payslip_form
+msgid "Payslip Upkeep Labour Details"
+msgstr "Detil Penggunaan HK Payslip"
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.report_bpjs
+msgid "Period:"
+msgstr "Periode:"
+
+#. module: estate_payroll
+#: code:addons/estate_payroll/models/inherited_hr_payslip.py:302
+#, python-format
+msgid "Piece Rate"
+msgstr "Target"
+
+#. module: estate_payroll
+#: code:addons/estate_payroll/models/inherited_hr_payslip.py:247
+#, python-format
+msgid "Piece Rate Working Days"
+msgstr "Premi Pengganti HK"
+
+#. module: estate_payroll
+#: code:addons/estate_payroll/models/inherited_hr_payslip.py:277
+#, python-format
+msgid ""
+"Please check all employee contract date should be in period of payroll batch."
+msgstr ""
+"Mohon periksa tanggal efektif gaji karyawan harus berada pada periode "
+"penggajian."
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.report_estate_payslip
+msgid "Potongan"
+msgstr ""
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.inherited_hr_payslip_search
+#: model:ir.ui.view,arch_db:estate_payroll.inherited_view_hr_payslip_run_filter
+msgid "Previous Month"
+msgstr ""
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.payslip_upkeep_labour_view_tree
+msgid "Prod (%)"
+msgstr ""
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.payslip_upkeep_labour_view_tree
+msgid "Productivity"
+msgstr "Produktifitas"
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.payslip_upkeep_labour_view_tree
+msgid "Q/D"
+msgstr ""
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.payslip_upkeep_labour_view_tree
+msgid "Qty."
+msgstr ""
+
+#. module: estate_payroll
+#: model:ir.actions.server,name:estate_payroll.action_hr_payslip_recompute_sheet
+#: model:ir.ui.view,arch_db:estate_payroll.inherited_hr_payslip_form
+msgid "Recompute"
+msgstr "Hitung Hari/Masukan"
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.report_estate_payslip
+msgid "Rekapitulasi Daftar Upah KHL"
+msgstr ""
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.report_estate_payslip
+msgid "Rekapitulasi Daftar Upah Kemandoran"
+msgstr ""
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.report_bpjs
+msgid "Rincian Iuran Tenaga Kerja"
+msgstr ""
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.report_estate_payslip
+msgid "Rp Lembur"
+msgstr ""
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.report_estate_payslip
+msgid "Rp Premi"
+msgstr ""
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.inherited_hr_payslip_search
+#: model:ir.ui.view,arch_db:estate_payroll.inherited_view_hr_payslip_run_filter
+msgid "Show archived recordset"
+msgstr ""
+
+#. module: estate_payroll
+#: code:addons/estate_payroll/report/report_bpjs.py:51
+#, python-format
+msgid "Single"
+msgstr "Belum Kawin"
+
+#. module: estate_payroll
+#: code:addons/estate_payroll/models/inherited_hr_payslip_run.py:104
+#, python-format
+msgid "Some upkeep labor did not approved yet."
+msgstr ""
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.report_estate_payslip
+msgid "Sub Total Team"
+msgstr "Sub Total Kemandoran"
+
+#. module: estate_payroll
+#: code:addons/estate_payroll/models/inherited_hr_payslip_run.py:179
+#, python-format
+msgid "System print-out Payroll report: %s;%s;%s;%s"
+msgstr "Cetak laporan payroll: %s;%s;%s;%s"
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.report_estate_payslip
+msgid "TK"
+msgstr ""
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.report_estate_payslip
+msgid "Tanda Tangan"
+msgstr ""
+
+#. module: estate_payroll
+#: model:ir.model.fields,field_description:estate_payroll.field_hr_payslip_team_id
+#: model:ir.ui.view,arch_db:estate_payroll.inherited_view_hr_payslip_filter
+#: model:ir.ui.view,arch_db:estate_payroll.payslip_upkeep_labour_view_tree
+msgid "Team"
+msgstr "Kemandoran"
+
+#. module: estate_payroll
+#: model:ir.model.fields,field_description:estate_payroll.field_hr_payslip_run_team_ids
+msgid "Team ids"
+msgstr "Kemandoran"
+
+#. module: estate_payroll
+#: model:ir.model.fields,help:estate_payroll.field_hr_payslip_division_id
+msgid "Team's Division"
+msgstr "Divisi Kemandoran"
+
+#. module: estate_payroll
+#: code:addons/estate_payroll/models/inherited_hr_payslip.py:388
+#, python-format
+msgid ""
+"There are problem with %s payslip.\n"
+"\n"
+"1. Labour did not registered at any team.\n"
+"3. Difference at company (payslip run to employee)"
+msgstr ""
+
+#. module: estate_payroll
+#: code:addons/estate_payroll/models/inherited_hr_payslip.py:393
+#: code:addons/estate_payroll/models/inherited_hr_payslip_run.py:97
+#, python-format
+msgid ""
+"There are problem with our payslip.\n"
+"\n"
+"Labour without team: %s\n"
+" Difference at company: %s"
+msgstr ""
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.inherited_hr_payslip_search
+#: model:ir.ui.view,arch_db:estate_payroll.inherited_view_hr_payslip_run_filter
+msgid "This Month"
+msgstr ""
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.inherited_hr_payslip_search
+#: model:ir.ui.view,arch_db:estate_payroll.inherited_view_hr_payslip_run_filter
+msgid "This Year"
+msgstr ""
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.report_bpjs
+msgid "Total"
+msgstr ""
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.report_estate_payslip
+msgid "Total Lain-Lain"
+msgstr ""
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.report_estate_payslip
+msgid "Tunjangan"
+msgstr ""
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.report_estate_payslip
+msgid "Type"
+msgstr "Tipe"
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.payslip_upkeep_labour_view_tree
+msgid "UoM"
+msgstr ""
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.report_estate_payslip
+msgid "Upah"
+msgstr ""
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.inherited_hr_payslip_form
+msgid "Update worked days or inputs. Erase all inputs."
+msgstr "Hitung ulang hari kerja/masukan komponen gaji."
+
+#. module: estate_payroll
+#: model:ir.model,name:estate_payroll.model_estate_upkeep
+#: model:ir.ui.view,arch_db:estate_payroll.inherited_hr_payroll_payslip_employees
+#: model:ir.ui.view,arch_db:estate_payroll.inherited_hr_payslip_form
+msgid "Upkeep"
+msgstr "Kegiatan"
+
+#. module: estate_payroll
+#: model:ir.model,name:estate_payroll.model_estate_upkeep_labour
+msgid "Upkeep Labour"
+msgstr "Penggunaan HK"
+
+#. module: estate_payroll
+#: code:addons/estate_payroll/models/inherited_hr_payslip.py:337
+#, python-format
+msgid "Upkeep Labour Records %s"
+msgstr "Data Penggunaan HK %s"
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.payslip_upkeep_labour_view_tree
+msgid "W/Q"
+msgstr ""
+
+#. module: estate_payroll
+#: model:ir.ui.view,arch_db:estate_payroll.payslip_upkeep_labour_view_tree
+#: model:ir.ui.view,arch_db:estate_payroll.report_bpjs
+msgid "Wage"
+msgstr "Upah"
+
+#. module: estate_payroll
+#: code:addons/estate_payroll/models/inherited_hr_contract.py:37
+#, python-format
+msgid ""
+"We found there was upkeep at %s.\n"
+"Please set your employee contract date at first date of the month."
+msgstr ""
+"Kami menemukan BKM pada %s.\n"
+"Buat kontrak gaji untuk KHT/L dengan tanggal kontrak awal bulan."
+
+#. module: estate_payroll
+#: code:addons/estate_payroll/report/report_bpjs.py:51
+#, python-format
+msgid "Widower"
+msgstr "Duda/Janda"
+
+#. module: estate_payroll
+#: code:addons/estate_payroll/models/inherited_hr_payslip_run.py:166
+#, python-format
+msgid "You cannot delete closed Payslip."
+msgstr "Anda tidak boleh menghapus payslip final."
+
+#. module: estate_payroll
+#: code:addons/estate_payroll/models/inherited_hr_payslip.py:402
+#, python-format
+msgid "You have %s employee(s) without contract. Name: %s"
+msgstr ""
+"Ada %s karyawan belum memiliki struktur gaji/kontrak. Karyawan tanpa "
+"struktur gaji %s"
+
+#. module: estate_payroll
+#: code:addons/estate_payroll/models/inherited_hr_payslip_run.py:74
+#, python-format
+msgid "You have not any payslip to close."
+msgstr "Anda tidak memiliki payslip untuk di closing."
+
+#. module: estate_payroll
+#: model:ir.model,name:estate_payroll.model_estate_hr_team
+msgid "estate.hr.team"
+msgstr ""
+
+#. module: estate_payroll
+#: model:ir.model,name:estate_payroll.model_hr_salary_rule
+msgid "hr.salary.rule"
+msgstr ""
+
+#. module: estate_payroll
+#: model:ir.model,name:estate_payroll.model_report_estate_payroll_report_bpjs
+msgid "report.estate_payroll.report_bpjs"
+msgstr ""
+
+#. module: estate_payroll
+#: model:ir.model,name:estate_payroll.model_report_estate_payroll_report_estate_payslip
+msgid "report.estate_payroll.report_estate_payslip"
+msgstr ""
+
+#~ msgid "Done Payslip Batches"
+#~ msgstr "Daftar Gaji (Done)"
+
+#~ msgid "Draft Payslip Batches"
+#~ msgstr "Daftar Gaji (Draft)"
+
+#~ msgid "PaySlip Batch"
+#~ msgstr "Daftar Gaji"
+
+#~ msgid "Payslips Batches"
+#~ msgstr "Daftar Gaji"
+
+#~ msgid "Recompute Sheet"
+#~ msgstr "Hitung Ulang"
+
+#~ msgid "Salary Structure"
+#~ msgstr "Struktur Gaji"
+
+#~ msgid "Salary Structures"
+#~ msgstr "Struktur Gaji AA"
+
+#~ msgid "Search Payslip Batches"
+#~ msgstr "Cari Daftar Gaji"
+
+#~ msgid "Total Labour"
+#~ msgstr "Total TK"
+
+#~ msgid "Total Number of Day"
+#~ msgstr "Total HK"
+
+#~ msgid "Total Overtime Hours"
+#~ msgstr "Total Jam Lembur"
+
+#~ msgid "Total Piece Rate Amount"
+#~ msgstr "Total Rp Premi"
+
+#~ msgid "<strong>Total Other</strong>"
+#~ msgstr "<strong>Total Lain</strong>"
+
+#~ msgid "ADJ"
+#~ msgstr "ADJ"
+
+#~ msgid "Allowance"
+#~ msgstr "Tunjangan"
+
+#~ msgid "Day"
+#~ msgstr "HK"
+
+#~ msgid "Deduction"
+#~ msgstr "Potongan"
+
+#~ msgid "EDW"
+#~ msgstr "Gaji"
+
+#~ msgid "Hour"
+#~ msgstr "Jam"
+
+#~ msgid "Other"
+#~ msgstr "Lainnya"
+
+#~ msgid "Payslip List"
+#~ msgstr "Daftar Payslip"
+
+#~ msgid "Signature"
+#~ msgstr "Tanda Tangan"
+
+#~ msgid "Tax"
+#~ msgstr "Pajak"
+
+#~ msgid "<strong>Total Payslip</strong>"
+#~ msgstr "<strong>Total Payslip</strong>"
+
+#~ msgid "Define location of payroll disbursement"
+#~ msgstr "Lokasi pembagian payroll"

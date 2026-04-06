@@ -1,0 +1,9 @@
+Agar modul “Estate” ini bisa dipakai:
+
+1. Siapkan lingkungan Odoo yang kompatibel. Karena berkas manifes masih memakai format `__openerp__.py`, modul ini ditujukan untuk Odoo 8 (atau distribusi yang masih mendukung format lama). Pastikan dependensi seperti `hr_indonesia`, `base_autoreset_sequence`, dan modul lain yang tercantum di `depends` sudah tersedia.
+2. Salin semua folder modul (mis. `estate`, `estate_account`, `estate_ffb`, dsb.) ke direktori addons Odoo Anda, lalu tambahkan path-nya di konfigurasi Odoo (`addons_path`) bila perlu. Setelah itu restart service Odoo.
+3. Masuk ke backend Odoo, buka menu Apps, klik “Update Apps List” supaya Odoo mengenali modul baru. Kemudian cari dan instal modul “Estate” lebih dulu. Modul lain seperti “Estate Account” dapat diinstal setelah modul inti selesai karena bergantung pada fungsinya.
+4. Setelah modul terpasang, atur hak akses di menu Settings → Users & Companies, lalu isi master data (divisi, blok, parameter tanam, tenaga kerja, dsb.) sesuai kebutuhan. Langkah awal biasanya mengisi konfigurasi di menu Estate → Configuration sebelum mencatat kegiatan lapangan.
+5. Jika diperlukan, aktifkan demo data agar mencontoh struktur entitas yang diharapkan (tersedia dalam folder data/). Untuk produksi, gunakan data nyata dan matikan demo.
+
+Dengan mengikuti urutan di atas, modul akan tampil di menu Odoo dan siap digunakan untuk mengelola aktivitas perkebunan kelapa sawit dari nursery hingga pemeliharaan lapangan.

@@ -1,0 +1,3872 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+#	* estate
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 9.0c\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2017-12-20 08:37+0000\n"
+"PO-Revision-Date: 2017-12-20 08:37+0000\n"
+"Last-Translator: <>\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: estate
+#: code:addons/estate/models/estate_upkeep.py:518
+#: code:addons/estate/models/estate_upkeep.py:1324
+#, python-format
+msgid "%s approved upkeep data at %s (server time)"
+msgstr ""
+
+#. module: estate
+#: code:addons/estate/models/estate_upkeep.py:494
+#: code:addons/estate/models/estate_upkeep.py:1297
+#, python-format
+msgid "%s confirmed upkeep data at %s (server time)"
+msgstr ""
+
+#. module: estate
+#: code:addons/estate/models/estate_upkeep.py:1231
+#, python-format
+msgid "%s has %s number of day. Please change attendance code."
+msgstr ""
+
+#. module: estate
+#: code:addons/estate/models/estate_hr.py:76
+#, python-format
+msgid "%s has been registered as a Team Leader."
+msgstr ""
+
+#. module: estate
+#: code:addons/estate/models/estate_hr.py:145
+#, python-format
+msgid "%s has been registered at others team."
+msgstr ""
+
+#. module: estate
+#: code:addons/estate/models/estate_upkeep.py:1242
+#, python-format
+msgid "%s has been work for more than 1 worked day."
+msgstr ""
+
+#. module: estate
+#: code:addons/estate/models/estate_hr.py:63
+#, python-format
+msgid "%s is a leader at Team %s"
+msgstr ""
+
+#. module: estate
+#: code:addons/estate/wizard/estate_hr.py:23
+#, python-format
+msgid "%s is already at the %s team."
+msgstr ""
+
+#. module: estate
+#: code:addons/estate/models/estate_upkeep.py:1246
+#, python-format
+msgid "%s is going to work for more than 1 worked day."
+msgstr ""
+
+#. module: estate
+#: code:addons/estate/models/estate_upkeep.py:1207
+#, python-format
+msgid "%s not allowed to have piece rate due to under achievement of %s"
+msgstr ""
+
+#. module: estate
+#: code:addons/estate/models/estate_upkeep.py:1212
+#, python-format
+msgid "%s work at %s piece rate quantity should not exceed %s"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_assistant_daily_report_type
+#: model:ir.model.fields,help:estate.field_estate_common_report_type
+#: model:ir.model.fields,help:estate.field_estate_daily_report_type
+#: model:ir.model.fields,help:estate.field_estate_division_report_type
+msgid "* By Estate, shows all activities.* By Division, group activities by Division."
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_hr_member_contract_period
+#: model:ir.model.fields,help:estate.field_estate_upkeep_labour_contract_period
+msgid "* Monthly, Karyawan Bulanan, * Daily, Karyawan Harian."
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_hr_member_contract_type
+#: model:ir.model.fields,help:estate.field_estate_upkeep_labour_contract_type
+msgid "* PKWTT, Perjanjian Kerja Waktu Tidak Tertentu, * PKWT, Perjanjian Kerja Waktu Tertentu."
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_activity_wage_method
+#: model:ir.model.fields,help:estate.field_estate_upkeep_labour_activity_wage_method
+msgid "* Quantity Based, wage calculated by quantity and standard productivity/day.\n"
+"* Time Based, wage calculated by attendance code."
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_block_template_usage
+#: model:ir.model.fields,help:estate.field_estate_block_usage
+msgid "* Supplier Location: Virtual location representing the source location for products coming from your suppliers\n"
+"                       \n"
+"* View: Virtual location used to create a hierarchical structures for your warehouse, aggregating its child locations ; can't directly contain products\n"
+"                       \n"
+"* Internal Location: Physical locations inside your own warehouses,\n"
+"                       \n"
+"* Customer Location: Virtual location representing the destination location for products sent to your customers\n"
+"                       \n"
+"* Inventory: Virtual location serving as counterpart for inventory operations used to correct stock levels (Physical inventories)\n"
+"                       \n"
+"* Procurement: Virtual location serving as temporary counterpart for procurement operations when the source (supplier or production) is not known yet. This location should be empty when the procurement scheduler has finished running.\n"
+"                       \n"
+"* Production: Virtual counterpart location for production operations: this location consumes the raw material and produces finished products\n"
+"                       \n"
+"* Asset Location: Physical locations representing the destination location for parts installed on the asset (Maintenance and Repair)\n"
+"                      "
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_config_settings_default_max_day
+msgid "0 is today."
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.report_estate_division
+msgid "<br/>\n"
+"                            Division:"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.report_assistant_daily
+#: model:ir.ui.view,arch_db:estate.report_estate_division
+msgid "<br/>\n"
+"                            End Date:"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.report_estate_division
+msgid "<br/>\n"
+"                            Estate:"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.report_assistant_daily
+msgid "<br/><strong>Estate Assistant</strong>"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.report_assistant_daily
+msgid "<br/><strong>Estate Manager</strong>"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.report_estate_division
+msgid "<br/>Asisten"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.report_estate_division
+msgid "<br/>Kasie"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.report_assistant_daily
+msgid "<strong>Total Cost</strong>"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.report_estate_division
+msgid "<u>Agus Prabowo</u><br/>Estate Manager"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.report_estate_division
+msgid "<u>Ekos Albar</u><br/>Director"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.report_estate_division
+msgid "<u>Petrus T. Wijoyo</u><br/>GM Operation"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_block_qty_tree_mature_abnormal
+#: model:ir.model.fields,field_description:estate.field_estate_block_template_qty_tree_mature_abnormal
+msgid "Abnormal Mature Tree"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.menu,name:estate.estate_account_menu
+#: model:ir.ui.view,arch_db:estate.upkeep_activity_view_form
+#: model:ir.ui.view,arch_db:estate.view_activity_config_form
+#: model:ir.ui.view,arch_db:estate.view_form_block_config
+msgid "Account"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.view_activity_config_form
+msgid "Accounting"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_upkeep_labour_var_qty_base
+msgid "Achievement over standar in quantity."
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_upkeep_labour_prod_quantity_day
+msgid "Achievement over standard in percentage."
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.upkeep_material_view_tree
+#: model:ir.ui.view,arch_db:estate.upkeep_view_form
+msgid "Act. Qty."
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_activity_message_needaction
+#: model:ir.model.fields,field_description:estate.field_estate_block_message_needaction
+#: model:ir.model.fields,field_description:estate.field_estate_block_template_message_needaction
+#: model:ir.model.fields,field_description:estate.field_estate_hr_team_message_needaction
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_activity_message_needaction
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_labour_message_needaction
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_material_message_needaction
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_message_needaction
+#: model:ir.model.fields,field_description:estate.field_estate_wage_message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: estate
+#: selection:estate.hr.team,state:0
+#: model:ir.model.fields,field_description:estate.field_estate_activity_active
+#: model:ir.model.fields,field_description:estate.field_estate_block_active
+#: model:ir.model.fields,field_description:estate.field_estate_block_template_active
+#: model:ir.model.fields,field_description:estate.field_estate_hr_team_active
+#: model:ir.model.fields,field_description:estate.field_estate_planted_year_active
+#: model:ir.model.fields,field_description:estate.field_estate_wage_active
+msgid "Active"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_hr_team_state
+msgid "Active team allowed to be used as upkeep team."
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.menu,name:estate.estate_activity
+msgid "Activities"
+msgstr ""
+
+#. module: estate
+#: model:ir.actions.act_window,name:estate.action_list_activity_config
+#: model:ir.model.fields,field_description:estate.field_estate_activity_norm_activity_id
+#: model:ir.model.fields,field_description:estate.field_estate_material_norm_activity_id
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_activity_activity_id
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_labour_activity_id
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_material_activity_id
+#: model:ir.ui.view,arch_db:estate.upkeep_activity_view_search
+#: model:ir.ui.view,arch_db:estate.upkeep_labour_view_form
+#: model:ir.ui.view,arch_db:estate.upkeep_labour_view_search
+#: model:ir.ui.view,arch_db:estate.upkeep_labour_view_tree
+#: model:ir.ui.view,arch_db:estate.upkeep_material_view_search
+#: model:ir.ui.view,arch_db:estate.upkeep_material_view_tree
+#: model:ir.ui.view,arch_db:estate.upkeep_view_form
+#: model:ir.ui.view,arch_db:estate.view_activity_config_form
+msgid "Activity"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_activity_code
+msgid "Activity Code"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_activity_activity_contract
+msgid "Activity Contract"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.upkeep_activity_view_form
+msgid "Activity Cost"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_labour_activity_location_ids
+msgid "Activity Location"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_activity_code_name
+msgid "Activity Name"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_activity_activity_norm_ids
+msgid "Activity Norm"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.view_activity_config_form
+msgid "Activity Standard"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_activity_activity_type
+msgid "Activity Type"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_parameter_weight_activity_id
+msgid "Activity id"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_activity_comment
+#: model:ir.model.fields,field_description:estate.field_estate_block_comment
+#: model:ir.model.fields,field_description:estate.field_estate_block_template_comment
+#: model:ir.model.fields,field_description:estate.field_estate_material_norm_comment
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_comment
+#: model:ir.model.fields,field_description:estate.field_estate_wage_comment
+#: model:ir.ui.view,arch_db:estate.estate_wage_view_form
+#: model:ir.ui.view,arch_db:estate.view_activity_config_form
+msgid "Additional Information"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_config_settings_default_cross_team
+msgid "Allow cross team labour record."
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_upkeep_activity_ratio_day_quantity
+#: model:ir.model.fields,help:estate.field_estate_upkeep_labour_ratio_day_quantity
+msgid "Amount of day required to finish a work."
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_upkeep_material_ratio_product_activity
+msgid "Amount of product required per activity."
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_upkeep_activity_ratio_wage_quantity
+#: model:ir.model.fields,help:estate.field_estate_upkeep_labour_ratio_wage_quantity
+msgid "Amount of wage paid to finish a work"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_hr_team_employee_id
+#: model:ir.model.fields,help:estate.field_estate_upkeep_labour_upkeep_team_employee_id
+msgid "An employee is only allowed to lead one active team."
+msgstr ""
+
+#. module: estate
+#: model:ir.model,name:estate.model_account_analytic_account
+#: model:ir.model.fields,field_description:estate.field_estate_activity_account_id
+#: model:ir.model.fields,field_description:estate.field_estate_block_account_id
+#: model:ir.model.fields,field_description:estate.field_estate_block_template_account_id
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_activity_account_id
+#: model:ir.ui.view,arch_db:estate.block_template_view_search
+msgid "Analytic Account"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_planted_year_analytic_account_id
+msgid "Analytic Account "
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_block_account_id
+#: model:ir.model.fields,help:estate.field_estate_block_template_account_id
+msgid "Analytic Account by Batch/Year Planted"
+msgstr ""
+
+#. module: estate
+#: model:ir.actions.act_window,name:estate.action_list_analytic
+msgid "Analytic Estate Journal Items"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.menu,name:estate.estate_account_analytic_menu
+msgid "Analytic Journal Entries"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_upkeep_activity_activity_id
+#: model:ir.model.fields,help:estate.field_estate_upkeep_labour_activity_id
+#: model:ir.model.fields,help:estate.field_estate_upkeep_material_activity_id
+msgid "Any update will reset Block."
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_upkeep_labour_attendance_code_id
+msgid "Any update will reset employee's timesheet"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.view_estate_configuration
+msgid "Apply"
+msgstr ""
+
+#. module: estate
+#: model:ir.actions.server,name:estate.upkeep_approve_action
+#: model:ir.actions.server,name:estate.upkeep_labour_approve_action
+msgid "Approve All"
+msgstr ""
+
+#. module: estate
+#: selection:estate.operation,state:0
+#: selection:estate.upkeep,state:0
+#: model:ir.ui.view,arch_db:estate.upkeep_activity_view_search
+#: model:ir.ui.view,arch_db:estate.upkeep_labour_view_search
+#: model:ir.ui.view,arch_db:estate.upkeep_material_view_search
+#: model:ir.ui.view,arch_db:estate.upkeep_view_form
+#: model:ir.ui.view,arch_db:estate.upkeep_view_search
+msgid "Approved"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.report_assistant_daily
+msgid "Approved By"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.activity_view_search
+#: model:ir.ui.view,arch_db:estate.view_team_search
+msgid "Archived"
+msgstr ""
+
+#. module: estate
+#: model:product.uom.categ,name:estate.product_uom_categ_area
+msgid "Area"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_block_area_emplacement
+#: model:ir.model.fields,help:estate.field_estate_block_template_area_emplacement
+msgid "Area for office and housing."
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_block_area_infrastructure
+#: model:ir.model.fields,help:estate.field_estate_block_template_area_infrastructure
+msgid "Area for road."
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_block_area_gis
+#: model:ir.model.fields,help:estate.field_estate_block_template_area_gis
+msgid "Area registered at Izin Lokasi - based on GIS."
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_block_area_unplanted
+#: model:ir.model.fields,help:estate.field_estate_block_template_area_unplanted
+msgid "Area which could be planted or not yet planted excluded infrastructure andemplacement"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_block_area_planted
+#: model:ir.model.fields,help:estate.field_estate_block_template_area_planted
+msgid "Area which has been planted excluded infrastructure and emplacement."
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_block_area_non_company
+#: model:ir.model.fields,help:estate.field_estate_block_template_area_non_company
+msgid "Area which not belong to company but included in Izin Lokasi."
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.view_form_block_config
+msgid "Areal Statement"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.view_form_block_config
+msgid "Assets"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_block_assistant_id
+#: model:ir.model.fields,field_description:estate.field_estate_block_template_assistant_id
+#: model:ir.model.fields,field_description:estate.field_estate_hr_team_assistant_id
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_assistant_id
+msgid "Assistant"
+msgstr ""
+
+#. module: estate
+#: model:ir.actions.act_window,name:estate.assistant_daily_report_menu_action
+#: model:ir.model,name:estate.model_assistant_daily_report
+#: model:ir.model,name:estate.model_estate_daily_report
+#: model:ir.ui.menu,name:estate.assistant_daily_report_menu
+#: model:ir.ui.view,arch_db:estate.report_assistant_daily
+msgid "Assistant Daily Report"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.assistant_daily_report_view_form
+msgid "Assistant Daily Report Options"
+msgstr ""
+
+#. module: estate
+#: model:ir.actions.report.xml,name:estate.assistant_daily_report_action
+msgid "Assistant Report (Bahan)"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_hr_attendance_name
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_labour_attendance_code_id
+#: model:ir.ui.view,arch_db:estate.upkeep_labour_view_search
+msgid "Attendance"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.upkeep_labour_view_form
+msgid "Attendance & Productivity"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.upkeep_view_form
+msgid "Attn."
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.upkeep_view_form
+msgid "Average Productivity"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_block_qty_sph_standard
+#: model:ir.model.fields,help:estate.field_estate_block_template_qty_sph_standard
+msgid "Average stand per hectare by topography."
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_block_qty_sph_do
+#: model:ir.model.fields,help:estate.field_estate_block_template_qty_sph_do
+msgid "Average stand per hectare planted."
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.upkeep_view_search
+msgid "BKM"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.report_assistant_daily
+msgid "Bahan"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_block_barcode
+#: model:ir.model.fields,field_description:estate.field_estate_block_template_barcode
+msgid "Barcode"
+msgstr ""
+
+#. module: estate
+#: code:addons/estate/models/estate_activity.py:130
+#, python-format
+msgid "Base quantity must be in between of minimum and maximum quantity."
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_block_company_id
+#: model:ir.model.fields,help:estate.field_estate_block_template_company_id
+msgid "Based on Consession License."
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_activity_uom_id
+msgid "Basic Unit of Measurements"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.report_assistant_daily
+msgid "Biaya"
+msgstr ""
+
+#. module: estate
+#: selection:estate.parameter,level:0
+#: model:ir.ui.view,arch_db:estate.upkeep_lha_view_tree
+#: model:ir.ui.view,arch_db:estate.view_form_block_config
+#: selection:stock.location,estate_location_level:0
+msgid "Block"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_block_block_parameter_ids
+#: model:ir.model.fields,field_description:estate.field_estate_block_template_block_parameter_ids
+#: model:ir.ui.menu,name:estate.estate_parameter_menu
+msgid "Block Parameter"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.menu,name:estate.estate_estate_block_menu
+msgid "Block Structure"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_block_block_template_id
+msgid "Block Template"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_block_block_ids
+#: model:ir.model.fields,field_description:estate.field_estate_block_template_block_ids
+msgid "Block Variants"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.report_assistant_daily
+msgid "Blok"
+msgstr ""
+
+#. module: estate
+#: selection:assistant.daily.report,type:0
+#: selection:estate.common.report,type:0
+#: selection:estate.daily.report,type:0
+#: selection:estate.division.report,type:0
+msgid "By Division"
+msgstr ""
+
+#. module: estate
+#: selection:assistant.daily.report,type:0
+#: selection:estate.common.report,type:0
+#: selection:estate.daily.report,type:0
+#: selection:estate.division.report,type:0
+msgid "By Estate"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_block_active
+#: model:ir.model.fields,help:estate.field_estate_block_template_active
+msgid "By unchecking the active field, you may hide a location without deleting it."
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.report_assistant_daily
+#: model:ir.ui.view,arch_db:estate.report_estate_division
+#: model:ir.ui.view,arch_db:estate.upkeep_view_form
+msgid "COA"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.upkeep_view_form
+msgid "CT"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.upkeep_view_form
+msgid "Calculate Qty"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.upkeep_view_form
+msgid "Calculate labour's work result which has attendance code. It will reset previous entry."
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_activity_contract
+#: model:ir.model.fields,help:estate.field_estate_upkeep_activity_activity_contract
+msgid "Calculate wage based on piece rate productivity.\n"
+"Use only if wage method set to Quantity Based."
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.assistant_daily_report_view_form
+#: model:ir.ui.view,arch_db:estate.estate_division_report_view_form
+#: model:ir.ui.view,arch_db:estate.hr_member_wizard
+#: model:ir.ui.view,arch_db:estate.view_estate_configuration
+msgid "Cancel"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_upkeep_max_day
+msgid "Change to override maximum upkeep date day(s) configuration"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_block_return_location
+#: model:ir.model.fields,help:estate.field_estate_block_template_return_location
+msgid "Check this box to allow using this location as a return location."
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_block_scrap_location
+#: model:ir.model.fields,help:estate.field_estate_block_template_scrap_location
+msgid "Check this box to allow using this location to put scrapped/damaged goods."
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_block_is_smallholder
+#: model:ir.model.fields,help:estate.field_estate_block_template_is_smallholder
+msgid "Check this box to mark Block as Smallholder area."
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_account_analytic_account_use_estate
+msgid "Check this field if this project manages estate"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_upkeep_activity_cross_team
+msgid "Check to open all locations."
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_parameter_mandatory
+msgid "Checking this option to make it as mandatory Block Parameter."
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_activity_child_ids
+msgid "Child Activities"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_hr_member_wizard_team_id
+msgid "Choose target team."
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_activity_code
+msgid "Choose your transaction code"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_block_closing
+#: model:ir.model.fields,field_description:estate.field_estate_block_template_closing
+#: model:ir.ui.view,arch_db:estate.block_template_view_search
+msgid "Closing Block"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_hr_attendance_code
+msgid "Code"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_activity_norm_coefficient
+msgid "Coefficient"
+msgstr ""
+
+#. module: estate
+#: code:addons/estate/models/estate_activity.py:329
+#, python-format
+msgid "Coefficient should in between 0 and 1"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.upkeep_view_form
+msgid "Comment"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_assistant_daily_report_company_id
+#: model:ir.model.fields,field_description:estate.field_estate_block_company_id
+#: model:ir.model.fields,field_description:estate.field_estate_block_template_company_id
+#: model:ir.model.fields,field_description:estate.field_estate_common_report_company_id
+#: model:ir.model.fields,field_description:estate.field_estate_daily_report_company_id
+#: model:ir.model.fields,field_description:estate.field_estate_division_report_company_id
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_company_id
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_labour_company_id
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_material_company_id
+#: model:ir.ui.view,arch_db:estate.block_template_view_search
+#: model:ir.ui.view,arch_db:estate.upkeep_material_view_search
+#: model:ir.ui.view,arch_db:estate.upkeep_view_search
+msgid "Company"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.upkeep_labour_view_search
+msgid "Company (Employee)"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.upkeep_labour_view_search
+msgid "Company (Location)"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_upkeep_labour_employee_company_id
+msgid "Company of employee"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_upkeep_labour_company_id
+#: model:ir.model.fields,help:estate.field_estate_upkeep_material_company_id
+msgid "Company of location"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.report_assistant_daily
+msgid "Company:"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_activity_complete_name
+#: model:ir.model.fields,field_description:estate.field_estate_hr_team_complete_name
+msgid "Complete Name"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.menu,name:estate.estate_config_menu
+msgid "Configuration"
+msgstr ""
+
+#. module: estate
+#: model:ir.actions.act_window,name:estate.action_estate_configuration
+#: model:ir.ui.view,arch_db:estate.view_estate_configuration
+msgid "Configure Estate"
+msgstr ""
+
+#. module: estate
+#: model:ir.actions.server,name:estate.upkeep_confirm_action
+#: model:ir.actions.server,name:estate.upkeep_labour_confirm_action
+msgid "Confirm All"
+msgstr ""
+
+#. module: estate
+#: selection:estate.operation,state:0
+#: selection:estate.upkeep,state:0
+#: model:ir.ui.view,arch_db:estate.upkeep_labour_view_search
+#: model:ir.ui.view,arch_db:estate.upkeep_material_view_search
+#: model:ir.ui.view,arch_db:estate.upkeep_view_form
+#: model:ir.ui.view,arch_db:estate.upkeep_view_search
+msgid "Confirmed"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_block_child_ids
+#: model:ir.model.fields,field_description:estate.field_estate_block_template_child_ids
+msgid "Contains"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_product_category_estate_product
+msgid "Contains Estate Products"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.upkeep_labour_view_search
+msgid "Contract"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_hr_attendance_contract
+msgid "Contract Based"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_hr_member_contract_period
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_labour_contract_period
+msgid "Contract Period"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_hr_member_contract_type
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_labour_contract_type
+msgid "Contract Type"
+msgstr ""
+
+#. module: estate
+#: code:addons/estate/models/estate_hr.py:214
+#, python-format
+msgid "Contract deactivated Piece Rate Day and reset Hour and Quantity Ratio."
+msgstr ""
+
+#. module: estate
+#: code:addons/estate/models/estate_activity.py:181
+#, python-format
+msgid "Contract only allowed for standard based wage method."
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.block_template_view_search
+msgid "Coorporative"
+msgstr ""
+
+#. module: estate
+#: selection:estate.upkeep,state:0
+#: model:ir.ui.view,arch_db:estate.upkeep_activity_view_search
+#: model:ir.ui.view,arch_db:estate.upkeep_material_view_search
+#: model:ir.ui.view,arch_db:estate.upkeep_view_search
+msgid "Correction"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_block_posx
+#: model:ir.model.fields,field_description:estate.field_estate_block_template_posx
+msgid "Corridor (X)"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_activity_amount
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_material_amount
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_material_product_standard_price
+#: model:ir.ui.view,arch_db:estate.report_estate_division
+#: model:ir.ui.view,arch_db:estate.upkeep_material_view_tree
+msgid "Cost"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_material_norm_standard_price
+#: model:ir.model.fields,help:estate.field_estate_upkeep_material_product_standard_price
+msgid "Cost of the product template used for standard stock valuation in accounting and used as a base price on purchase orders. Expressed in the default unit of measure of the product."
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.report_estate_division
+msgid "Cost/Qty."
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_activity_name
+msgid "Create unique activity name."
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.report_assistant_daily
+msgid "Created By"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_assistant_daily_report_create_uid
+#: model:ir.model.fields,field_description:estate.field_estate_activity_create_uid
+#: model:ir.model.fields,field_description:estate.field_estate_activity_norm_create_uid
+#: model:ir.model.fields,field_description:estate.field_estate_block_create_uid
+#: model:ir.model.fields,field_description:estate.field_estate_block_parameter_create_uid
+#: model:ir.model.fields,field_description:estate.field_estate_block_template_create_uid
+#: model:ir.model.fields,field_description:estate.field_estate_common_report_create_uid
+#: model:ir.model.fields,field_description:estate.field_estate_config_settings_create_uid
+#: model:ir.model.fields,field_description:estate.field_estate_daily_report_create_uid
+#: model:ir.model.fields,field_description:estate.field_estate_division_report_create_uid
+#: model:ir.model.fields,field_description:estate.field_estate_hr_attendance_create_uid
+#: model:ir.model.fields,field_description:estate.field_estate_hr_member_create_uid
+#: model:ir.model.fields,field_description:estate.field_estate_hr_member_wizard_create_uid
+#: model:ir.model.fields,field_description:estate.field_estate_hr_team_create_uid
+#: model:ir.model.fields,field_description:estate.field_estate_labour_type_create_uid
+#: model:ir.model.fields,field_description:estate.field_estate_material_norm_create_uid
+#: model:ir.model.fields,field_description:estate.field_estate_object_create_uid
+#: model:ir.model.fields,field_description:estate.field_estate_object_type_create_uid
+#: model:ir.model.fields,field_description:estate.field_estate_operation_create_uid
+#: model:ir.model.fields,field_description:estate.field_estate_parameter_create_uid
+#: model:ir.model.fields,field_description:estate.field_estate_parameter_value_create_uid
+#: model:ir.model.fields,field_description:estate.field_estate_parameter_weight_create_uid
+#: model:ir.model.fields,field_description:estate.field_estate_planted_year_create_uid
+#: model:ir.model.fields,field_description:estate.field_estate_stand_hectare_create_uid
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_activity_create_uid
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_create_uid
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_labour_create_uid
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_material_create_uid
+#: model:ir.model.fields,field_description:estate.field_estate_wage_create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_assistant_daily_report_create_date
+#: model:ir.model.fields,field_description:estate.field_estate_activity_create_date
+#: model:ir.model.fields,field_description:estate.field_estate_activity_norm_create_date
+#: model:ir.model.fields,field_description:estate.field_estate_block_create_date
+#: model:ir.model.fields,field_description:estate.field_estate_block_parameter_create_date
+#: model:ir.model.fields,field_description:estate.field_estate_block_template_create_date
+#: model:ir.model.fields,field_description:estate.field_estate_common_report_create_date
+#: model:ir.model.fields,field_description:estate.field_estate_config_settings_create_date
+#: model:ir.model.fields,field_description:estate.field_estate_daily_report_create_date
+#: model:ir.model.fields,field_description:estate.field_estate_division_report_create_date
+#: model:ir.model.fields,field_description:estate.field_estate_hr_attendance_create_date
+#: model:ir.model.fields,field_description:estate.field_estate_hr_member_create_date
+#: model:ir.model.fields,field_description:estate.field_estate_hr_member_wizard_create_date
+#: model:ir.model.fields,field_description:estate.field_estate_hr_team_create_date
+#: model:ir.model.fields,field_description:estate.field_estate_labour_type_create_date
+#: model:ir.model.fields,field_description:estate.field_estate_material_norm_create_date
+#: model:ir.model.fields,field_description:estate.field_estate_object_create_date
+#: model:ir.model.fields,field_description:estate.field_estate_object_type_create_date
+#: model:ir.model.fields,field_description:estate.field_estate_operation_create_date
+#: model:ir.model.fields,field_description:estate.field_estate_parameter_create_date
+#: model:ir.model.fields,field_description:estate.field_estate_parameter_value_create_date
+#: model:ir.model.fields,field_description:estate.field_estate_parameter_weight_create_date
+#: model:ir.model.fields,field_description:estate.field_estate_planted_year_create_date
+#: model:ir.model.fields,field_description:estate.field_estate_stand_hectare_create_date
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_activity_create_date
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_create_date
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_labour_create_date
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_material_create_date
+#: model:ir.model.fields,field_description:estate.field_estate_wage_create_date
+msgid "Created on"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_labour_cross_team_id
+msgid "Cross Team"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_activity_cross_team
+msgid "Cross Team Activity"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.attendance_code_view_tree
+#: model:ir.ui.view,arch_db:estate.upkeep_labour_view_tree
+msgid "Ctr."
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_material_norm_qty_available
+msgid "Current quantity of products.\n"
+"In a context with a single Stock Location, this includes goods stored at this Location, or any of its children.\n"
+"In a context with a single Warehouse, this includes goods stored in the Stock Location of this Warehouse, or any of its children.\n"
+"stored in the Stock Location of the Warehouse of this Shop, or any of its children.\n"
+"Otherwise, this includes goods stored in any Stock Location with 'internal' type."
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.upkeep_labour_view_tree
+#: model:ir.ui.view,arch_db:estate.upkeep_view_form
+msgid "D Wage"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.upkeep_labour_view_pivot
+msgid "D/Prod."
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.upkeep_labour_view_tree
+#: model:ir.ui.view,arch_db:estate.upkeep_lha_view_tree
+#: model:ir.ui.view,arch_db:estate.upkeep_view_form
+msgid "D/Q"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.menu,name:estate.estate_upkeep
+#: model:ir.ui.view,arch_db:estate.upkeep_view_form
+msgid "Daily Upkeep"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.upkeep_view_form
+msgid "Daily Upkeep Draft"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_wage_daily_wage
+msgid "Daily Wage"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_labour_wage_number_of_day
+msgid "Daily/Target Wage"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_activity_upkeep_date
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_date
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_labour_upkeep_date
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_material_upkeep_date
+#: model:ir.ui.view,arch_db:estate.upkeep_activity_view_search
+#: model:ir.ui.view,arch_db:estate.upkeep_labour_view_search
+#: model:ir.ui.view,arch_db:estate.upkeep_labour_view_tree
+#: model:ir.ui.view,arch_db:estate.upkeep_lha_view_tree
+#: model:ir.ui.view,arch_db:estate.upkeep_material_view_search
+#: model:ir.ui.view,arch_db:estate.upkeep_material_view_tree
+#: model:ir.ui.view,arch_db:estate.upkeep_view_search
+msgid "Date"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_max_day
+msgid "Date Constraint"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_hr_team_date_effective
+msgid "Date Effective"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_activity_message_last_post
+#: model:ir.model.fields,help:estate.field_estate_block_message_last_post
+#: model:ir.model.fields,help:estate.field_estate_block_template_message_last_post
+#: model:ir.model.fields,help:estate.field_estate_hr_team_message_last_post
+#: model:ir.model.fields,help:estate.field_estate_upkeep_activity_message_last_post
+#: model:ir.model.fields,help:estate.field_estate_upkeep_labour_message_last_post
+#: model:ir.model.fields,help:estate.field_estate_upkeep_material_message_last_post
+#: model:ir.model.fields,help:estate.field_estate_upkeep_message_last_post
+#: model:ir.model.fields,help:estate.field_estate_wage_message_last_post
+msgid "Date of the last message posted on the record."
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.estate_wage_view_tree
+#: model:ir.ui.view,arch_db:estate.upkeep_labour_view_tree
+#: model:ir.ui.view,arch_db:estate.upkeep_lha_view_tree
+msgid "Day(s)"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_config_settings_default_analytic_account_id
+msgid "Default Analytic Account"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_config_settings_default_journal_line_id
+msgid "Default Estate Journal"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_config_settings_default_account_id
+msgid "Default General Account"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_upkeep_material_product_uom_id
+msgid "Default Unit of Measure used for all of stock operation"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_material_norm_product_uom_id
+msgid "Default Unit of Measure used for all stock operation."
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_parameter_level
+msgid "Define block level parameter."
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_block_block_parameter_ids
+#: model:ir.model.fields,help:estate.field_estate_block_template_block_parameter_ids
+msgid "Define block parameter"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_hr_team_division_id
+msgid "Define default division when create upkeep record."
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_upkeep_company_id
+msgid "Define location company."
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_upkeep_labour_quantity_piece_rate
+msgid "Define piece rate work result."
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_upkeep_labour_quantity
+msgid "Define total work result"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_material_norm_unit_amount
+msgid "Define unit amount of material product UoM per activity UoM."
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_upkeep_labour_quantity_overtime
+msgid "Define wage based on hour(s)"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_block_putaway_strategy_id
+#: model:ir.model.fields,help:estate.field_estate_block_template_putaway_strategy_id
+msgid "Defines the default method used for suggesting the exact location (shelf) where to store the products. This method can be enforced at the product category level, and a fallback is made on the parent locations if none is set here."
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_block_removal_strategy_id
+#: model:ir.model.fields,help:estate.field_estate_block_template_removal_strategy_id
+msgid "Defines the default method used for suggesting the exact location (shelf) where to take the products from, which lot etc. for this location. This method can be enforced at the product category level, and a fallback is made on the parent locations if none is set here."
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_description
+msgid "Description"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.view_activity_config_form
+msgid "Detail"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.report_estate_division
+msgid "Dibuat oleh,"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.report_estate_division
+msgid "Diperiksa oleh,"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.report_estate_division
+msgid "Disetujui oleh,"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_assistant_daily_report_display_name
+#: model:ir.model.fields,field_description:estate.field_estate_activity_display_name
+#: model:ir.model.fields,field_description:estate.field_estate_activity_norm_display_name
+#: model:ir.model.fields,field_description:estate.field_estate_block_display_name
+#: model:ir.model.fields,field_description:estate.field_estate_block_parameter_display_name
+#: model:ir.model.fields,field_description:estate.field_estate_block_template_display_name
+#: model:ir.model.fields,field_description:estate.field_estate_common_report_display_name
+#: model:ir.model.fields,field_description:estate.field_estate_config_settings_display_name
+#: model:ir.model.fields,field_description:estate.field_estate_daily_report_display_name
+#: model:ir.model.fields,field_description:estate.field_estate_division_report_display_name
+#: model:ir.model.fields,field_description:estate.field_estate_hr_attendance_display_name
+#: model:ir.model.fields,field_description:estate.field_estate_hr_member_display_name
+#: model:ir.model.fields,field_description:estate.field_estate_hr_member_wizard_display_name
+#: model:ir.model.fields,field_description:estate.field_estate_hr_team_display_name
+#: model:ir.model.fields,field_description:estate.field_estate_labour_type_display_name
+#: model:ir.model.fields,field_description:estate.field_estate_material_norm_display_name
+#: model:ir.model.fields,field_description:estate.field_estate_object_display_name
+#: model:ir.model.fields,field_description:estate.field_estate_object_type_display_name
+#: model:ir.model.fields,field_description:estate.field_estate_operation_display_name
+#: model:ir.model.fields,field_description:estate.field_estate_parameter_display_name
+#: model:ir.model.fields,field_description:estate.field_estate_parameter_value_display_name
+#: model:ir.model.fields,field_description:estate.field_estate_parameter_weight_display_name
+#: model:ir.model.fields,field_description:estate.field_estate_planted_year_display_name
+#: model:ir.model.fields,field_description:estate.field_estate_stand_hectare_display_name
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_activity_display_name
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_display_name
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_labour_display_name
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_material_display_name
+#: model:ir.model.fields,field_description:estate.field_estate_wage_display_name
+#: model:ir.model.fields,field_description:estate.field_report_estate_report_assistant_daily_display_name
+#: model:ir.model.fields,field_description:estate.field_report_estate_report_estate_division_display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: estate
+#: selection:estate.parameter,level:0
+#: model:ir.model.fields,field_description:estate.field_assistant_daily_report_division_id
+#: model:ir.model.fields,field_description:estate.field_estate_common_report_division_id
+#: model:ir.model.fields,field_description:estate.field_estate_daily_report_division_id
+#: model:ir.model.fields,field_description:estate.field_estate_division_report_division_id
+#: model:ir.model.fields,field_description:estate.field_estate_hr_team_division_id
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_division_id
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_labour_division_id
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_material_division_id
+#: model:ir.ui.view,arch_db:estate.upkeep_labour_view_search
+#: model:ir.ui.view,arch_db:estate.upkeep_material_view_search
+#: model:ir.ui.view,arch_db:estate.upkeep_view_search
+#: selection:stock.location,estate_location_level:0
+msgid "Division"
+msgstr ""
+
+#. module: estate
+#: model:ir.actions.act_window,name:estate.action_list_upkeep_lha
+#: model:ir.actions.report.xml,name:estate.estate_division_report_action
+#: model:ir.model,name:estate.model_estate_division_report
+#: model:ir.ui.view,arch_db:estate.upkeep_labour_view_pivot
+msgid "Division Report"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.menu,name:estate.estate_division_lha_report
+msgid "Division Upkeep"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_activity_division_id
+msgid "Division id"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.report_assistant_daily
+msgid "Division:"
+msgstr ""
+
+#. module: estate
+#: code:addons/estate/models/estate_hr.py:138
+#, python-format
+msgid "Do not add %s without active contract."
+msgstr ""
+
+#. module: estate
+#: code:addons/estate/models/inherited_hr_employee.py:79
+#, python-format
+msgid "Do not archived %s employee data.\n"
+"There was upkeep labor transaction at %s."
+msgstr ""
+
+#. module: estate
+#: code:addons/estate/models/estate_hr.py:95
+#, python-format
+msgid "Do not archived active team."
+msgstr ""
+
+#. module: estate
+#: code:addons/estate/models/estate_hr.py:159
+#, python-format
+msgid "Don't delete %s as upkeep labour detected within the period.\n"
+"Press ok or discard button to cancel."
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.report_assistant_daily
+msgid "Dosis"
+msgstr ""
+
+#. module: estate
+#: selection:estate.hr.team,state:0
+#: selection:estate.operation,state:0
+#: selection:estate.upkeep,state:0
+#: model:ir.ui.view,arch_db:estate.upkeep_labour_view_search
+#: model:ir.ui.view,arch_db:estate.upkeep_material_view_search
+#: model:ir.ui.view,arch_db:estate.upkeep_view_search
+msgid "Draft"
+msgstr ""
+
+#. module: estate
+#: model:ir.actions.server,name:estate.upkeep_draft_action
+msgid "Draft Selected"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.upkeep_activity_view_search
+msgid "Draft/Confirmed"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.report_estate_division
+msgid "Dw."
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.report_estate_division
+msgid "Dw./Qty."
+msgstr ""
+
+#. module: estate
+#: selection:stock.location,estate_location_type:0
+msgid "Emplacement"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_block_area_emplacement
+#: model:ir.model.fields,field_description:estate.field_estate_block_template_area_emplacement
+msgid "Emplacement Area (ha)"
+msgstr ""
+
+#. module: estate
+#: model:ir.model,name:estate.model_hr_employee
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_labour_employee_id
+#: model:ir.ui.view,arch_db:estate.upkeep_labour_view_search
+#: model:ir.ui.view,arch_db:estate.upkeep_labour_view_tree
+#: model:ir.ui.view,arch_db:estate.upkeep_view_form
+msgid "Employee"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_labour_employee_company_id
+msgid "Employee Company"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_hr_member_nik_number
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_labour_nik_number
+msgid "Employee Identity Number"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_labour_employee_nik
+msgid "Employee Identity Number "
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_activity_piece_rate_price
+msgid "Empty value use standard price instead"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_assistant_daily_report_date_end
+#: model:ir.model.fields,field_description:estate.field_estate_common_report_date_end
+#: model:ir.model.fields,field_description:estate.field_estate_daily_report_date_end
+#: model:ir.model.fields,field_description:estate.field_estate_division_report_date_end
+msgid "End Date"
+msgstr ""
+
+#. module: estate
+#: code:addons/estate/wizard/estate_common_report.py:108
+#, python-format
+msgid "End Date cannot be set before Start Date."
+msgstr ""
+
+#. module: estate
+#: code:addons/estate/wizard/estate_common_report.py:121
+#, python-format
+msgid "Error!"
+msgstr ""
+
+#. module: estate
+#: selection:estate.parameter,level:0
+#: model:ir.model.fields,field_description:estate.field_account_analytic_account_use_estate
+#: model:ir.model.fields,field_description:estate.field_assistant_daily_report_estate_id
+#: model:ir.model.fields,field_description:estate.field_estate_common_report_estate_id
+#: model:ir.model.fields,field_description:estate.field_estate_daily_report_estate_id
+#: model:ir.model.fields,field_description:estate.field_estate_division_report_estate_id
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_estate_id
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_labour_estate_id
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_material_estate_id
+#: model:ir.model.fields,field_description:estate.field_estate_wage_estate_id
+#: model:ir.model.fields,field_description:estate.field_hr_employee_estate_id
+#: model:ir.module.category,name:estate.module_category_estate
+#: model:ir.ui.menu,name:estate.estate_blocking_menu
+#: model:ir.ui.menu,name:estate.main_estate_menu
+#: model:ir.ui.view,arch_db:estate.upkeep_labour_view_search
+#: model:ir.ui.view,arch_db:estate.upkeep_material_view_search
+#: model:ir.ui.view,arch_db:estate.upkeep_view_search
+#: selection:stock.location,estate_location_level:0
+msgid "Estate"
+msgstr ""
+
+#. module: estate
+#: selection:estate.activity,activity_type:0
+msgid "Estate Activity"
+msgstr ""
+
+#. module: estate
+#: model:res.groups,name:estate.group_agronomi
+msgid "Estate Agronomi"
+msgstr ""
+
+#. module: estate
+#: model:res.groups,name:estate.group_assistant
+msgid "Estate Assistant"
+msgstr ""
+
+#. module: estate
+#: model:ir.actions.act_window,name:estate.action_list_attendance_code
+#: model:ir.ui.menu,name:estate.estate_estate_attendance_menu
+msgid "Estate Attendance"
+msgstr ""
+
+#. module: estate
+#: model:ir.actions.act_window,name:estate.action_list_block_estate
+#: model:ir.model.fields,field_description:estate.field_estate_block_parameter_block_id
+#: model:ir.ui.view,arch_db:estate.view_tree_block_config
+msgid "Estate Block"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_block_estate_code
+#: model:ir.model.fields,field_description:estate.field_estate_block_template_estate_code
+#: model:ir.model.fields,field_description:estate.field_stock_location_estate_code
+msgid "Estate Code"
+msgstr ""
+
+#. module: estate
+#: model:ir.model,name:estate.model_estate_common_report
+msgid "Estate Common Report"
+msgstr ""
+
+#. module: estate
+#: model:ir.actions.act_window,name:estate.estate_division_report_menu_action
+#: model:ir.ui.menu,name:estate.estate_division_report_menu
+#: model:ir.ui.view,arch_db:estate.report_estate_division
+msgid "Estate Division Report"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.estate_division_report_view_form
+msgid "Estate Division Report Options"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_block_estate_location
+#: model:ir.model.fields,field_description:estate.field_estate_block_template_estate_location
+#: model:ir.model.fields,field_description:estate.field_stock_location_estate_location
+msgid "Estate Location"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.view_form_location_inherited
+msgid "Estate Location Information"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_block_estate_location_level
+#: model:ir.model.fields,field_description:estate.field_estate_block_template_estate_location_level
+#: model:ir.model.fields,field_description:estate.field_stock_location_estate_location_level
+msgid "Estate Location Level"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_block_estate_location_type
+#: model:ir.model.fields,field_description:estate.field_estate_block_template_estate_location_type
+#: model:ir.model.fields,field_description:estate.field_stock_location_estate_location_type
+msgid "Estate Location Type"
+msgstr ""
+
+#. module: estate
+#: model:res.groups,name:estate.group_manager
+msgid "Estate Manager"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.inherited_product_category_form
+msgid "Estate Properties"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.view_estate_configuration
+msgid "Estate Settings"
+msgstr ""
+
+#. module: estate
+#: model:ir.actions.act_window,name:estate.action_list_estate_team
+#: model:ir.ui.menu,name:estate.estate_estate_team_menu
+#: model:ir.ui.view,arch_db:estate.estate_hr_member_view_search
+msgid "Estate Team"
+msgstr ""
+
+#. module: estate
+#: model:ir.actions.act_window,name:estate.action_list_estate_team_member
+msgid "Estate Team Member"
+msgstr ""
+
+#. module: estate
+#: model:res.groups,name:estate.group_user
+msgid "Estate User"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.report_assistant_daily
+msgid "Estate:"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_block_account_expense_id
+#: model:ir.model.fields,field_description:estate.field_estate_block_template_account_expense_id
+msgid "Expense Account"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_wage_overtime_amount
+msgid "Flat Overtime"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_activity_message_follower_ids
+#: model:ir.model.fields,field_description:estate.field_estate_block_message_follower_ids
+#: model:ir.model.fields,field_description:estate.field_estate_block_template_message_follower_ids
+#: model:ir.model.fields,field_description:estate.field_estate_hr_team_message_follower_ids
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_activity_message_follower_ids
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_labour_message_follower_ids
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_material_message_follower_ids
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_message_follower_ids
+#: model:ir.model.fields,field_description:estate.field_estate_wage_message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_activity_message_channel_ids
+#: model:ir.model.fields,field_description:estate.field_estate_block_message_channel_ids
+#: model:ir.model.fields,field_description:estate.field_estate_block_template_message_channel_ids
+#: model:ir.model.fields,field_description:estate.field_estate_hr_team_message_channel_ids
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_activity_message_channel_ids
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_labour_message_channel_ids
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_material_message_channel_ids
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_message_channel_ids
+#: model:ir.model.fields,field_description:estate.field_estate_wage_message_channel_ids
+msgid "Followers (Channels)"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_activity_message_partner_ids
+#: model:ir.model.fields,field_description:estate.field_estate_block_message_partner_ids
+#: model:ir.model.fields,field_description:estate.field_estate_block_template_message_partner_ids
+#: model:ir.model.fields,field_description:estate.field_estate_hr_team_message_partner_ids
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_activity_message_partner_ids
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_labour_message_partner_ids
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_material_message_partner_ids
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_message_partner_ids
+#: model:ir.model.fields,field_description:estate.field_estate_wage_message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_block_complete_name
+#: model:ir.model.fields,field_description:estate.field_estate_block_template_complete_name
+msgid "Full Location Name"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_block_area_gis
+#: model:ir.model.fields,field_description:estate.field_estate_block_template_area_gis
+msgid "GIS Area (ha)"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_activity_general_account_id
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_activity_general_account_id
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_labour_general_account_id
+#: model:ir.ui.view,arch_db:estate.upkeep_labour_view_form
+#: model:ir.ui.view,arch_db:estate.upkeep_labour_view_search
+msgid "General Account"
+msgstr ""
+
+#. module: estate
+#: selection:estate.activity,activity_type:0
+msgid "General Affair Activity"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_assistant_daily_report_type
+#: model:ir.model.fields,field_description:estate.field_estate_common_report_type
+#: model:ir.model.fields,field_description:estate.field_estate_daily_report_type
+#: model:ir.model.fields,field_description:estate.field_estate_division_report_type
+#: model:ir.ui.view,arch_db:estate.block_template_view_search
+#: model:ir.ui.view,arch_db:estate.estate_hr_member_view_search
+#: model:ir.ui.view,arch_db:estate.upkeep_activity_view_search
+#: model:ir.ui.view,arch_db:estate.upkeep_labour_view_search
+#: model:ir.ui.view,arch_db:estate.upkeep_material_view_search
+#: model:ir.ui.view,arch_db:estate.upkeep_view_search
+msgid "Group By"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.search_view_estate_parameter
+msgid "Group by..."
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.report_assistant_daily
+msgid "HK"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_block_posz
+#: model:ir.model.fields,field_description:estate.field_estate_block_template_posz
+msgid "Height (Z)"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_hr_employee_estate_id
+msgid "Help to define NIK for estate labour"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_activity_user_company_id
+msgid "Help to domain account based on user"
+msgstr ""
+
+#. module: estate
+#: model:ir.module.category,description:estate.module_category_estate
+msgid "Helps you maintain nursery and plantation field."
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_hr_attendance_unit_amount
+msgid "Hour"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_assistant_daily_report_id
+#: model:ir.model.fields,field_description:estate.field_estate_activity_id
+#: model:ir.model.fields,field_description:estate.field_estate_activity_norm_id
+#: model:ir.model.fields,field_description:estate.field_estate_block_id
+#: model:ir.model.fields,field_description:estate.field_estate_block_parameter_id
+#: model:ir.model.fields,field_description:estate.field_estate_block_template_id
+#: model:ir.model.fields,field_description:estate.field_estate_common_report_id
+#: model:ir.model.fields,field_description:estate.field_estate_config_settings_id
+#: model:ir.model.fields,field_description:estate.field_estate_daily_report_id
+#: model:ir.model.fields,field_description:estate.field_estate_division_report_id
+#: model:ir.model.fields,field_description:estate.field_estate_hr_attendance_id
+#: model:ir.model.fields,field_description:estate.field_estate_hr_member_id
+#: model:ir.model.fields,field_description:estate.field_estate_hr_member_wizard_id
+#: model:ir.model.fields,field_description:estate.field_estate_hr_team_id
+#: model:ir.model.fields,field_description:estate.field_estate_labour_type_id
+#: model:ir.model.fields,field_description:estate.field_estate_material_norm_id
+#: model:ir.model.fields,field_description:estate.field_estate_object_id
+#: model:ir.model.fields,field_description:estate.field_estate_object_type_id
+#: model:ir.model.fields,field_description:estate.field_estate_operation_id
+#: model:ir.model.fields,field_description:estate.field_estate_parameter_id
+#: model:ir.model.fields,field_description:estate.field_estate_parameter_value_id
+#: model:ir.model.fields,field_description:estate.field_estate_parameter_weight_id
+#: model:ir.model.fields,field_description:estate.field_estate_planted_year_id
+#: model:ir.model.fields,field_description:estate.field_estate_stand_hectare_id
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_activity_id
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_id
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_labour_id
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_material_id
+#: model:ir.model.fields,field_description:estate.field_estate_wage_id
+#: model:ir.model.fields,field_description:estate.field_report_estate_report_assistant_daily_id
+#: model:ir.model.fields,field_description:estate.field_report_estate_report_estate_division_id
+msgid "ID"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_activity_message_unread
+#: model:ir.model.fields,help:estate.field_estate_block_message_unread
+#: model:ir.model.fields,help:estate.field_estate_block_template_message_unread
+#: model:ir.model.fields,help:estate.field_estate_hr_team_message_unread
+#: model:ir.model.fields,help:estate.field_estate_upkeep_activity_message_unread
+#: model:ir.model.fields,help:estate.field_estate_upkeep_labour_message_unread
+#: model:ir.model.fields,help:estate.field_estate_upkeep_material_message_unread
+#: model:ir.model.fields,help:estate.field_estate_upkeep_message_unread
+#: model:ir.model.fields,help:estate.field_estate_wage_message_unread
+msgid "If checked new messages require your attention."
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_activity_message_needaction
+#: model:ir.model.fields,help:estate.field_estate_block_message_needaction
+#: model:ir.model.fields,help:estate.field_estate_block_template_message_needaction
+#: model:ir.model.fields,help:estate.field_estate_hr_team_message_needaction
+#: model:ir.model.fields,help:estate.field_estate_upkeep_activity_message_needaction
+#: model:ir.model.fields,help:estate.field_estate_upkeep_labour_message_needaction
+#: model:ir.model.fields,help:estate.field_estate_upkeep_material_message_needaction
+#: model:ir.model.fields,help:estate.field_estate_upkeep_message_needaction
+#: model:ir.model.fields,help:estate.field_estate_wage_message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_activity_contract
+msgid "Ignore standard productivity/day"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_block_qty_tree_immature
+#: model:ir.model.fields,field_description:estate.field_estate_block_template_qty_tree_immature
+msgid "Immature Tree"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_block_account_income_id
+#: model:ir.model.fields,field_description:estate.field_estate_block_template_account_income_id
+msgid "Income Account"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_block_area_infrastructure
+#: model:ir.model.fields,field_description:estate.field_estate_block_template_area_infrastructure
+msgid "Infrastructure Area (ha)"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_block_inherit_location_id
+#: model:ir.model.fields,field_description:estate.field_estate_block_template_inherit_location_id
+msgid "Inherit location id"
+msgstr ""
+
+#. module: estate
+#: model:ir.model,name:estate.model_stock_location
+msgid "Inventory Locations"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_activity_message_is_follower
+#: model:ir.model.fields,field_description:estate.field_estate_block_message_is_follower
+#: model:ir.model.fields,field_description:estate.field_estate_block_template_message_is_follower
+#: model:ir.model.fields,field_description:estate.field_estate_hr_team_message_is_follower
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_activity_message_is_follower
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_labour_message_is_follower
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_material_message_is_follower
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_message_is_follower
+#: model:ir.model.fields,field_description:estate.field_estate_wage_message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_block_return_location
+#: model:ir.model.fields,field_description:estate.field_estate_block_template_return_location
+msgid "Is a Return Location?"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_block_scrap_location
+#: model:ir.model.fields,field_description:estate.field_estate_block_template_scrap_location
+msgid "Is a Scrap Location?"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_activity_norm_activity_qty_base_max
+#: model:ir.model.fields,help:estate.field_estate_activity_qty_base_max
+msgid "It will be used when Activity Norm defined. Set as maximum work's result."
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_activity_norm_activity_qty_base_min
+#: model:ir.model.fields,help:estate.field_estate_activity_qty_base_min
+msgid "It will be used when Activity Norm defined. Set as minimum work's result."
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.report_assistant_daily
+#: model:ir.ui.view,arch_db:estate.report_estate_division
+msgid "Item"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.report_assistant_daily
+msgid "Jumlah"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_activity_sequence
+msgid "Keep activity in order as plantation stages."
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_hr_member_employee_id
+#: model:ir.ui.menu,name:estate.estate_labour_menu
+#: model:ir.ui.view,arch_db:estate.report_assistant_daily
+#: model:ir.ui.view,arch_db:estate.upkeep_activity_view_form
+#: model:ir.ui.view,arch_db:estate.upkeep_view_form
+#: model:ir.ui.view,arch_db:estate.view_estate_configuration
+msgid "Labour"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_activity_labour_unit_amount
+msgid "Labour Unit Amount"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.menu,name:estate.estate_upkeep_labour
+msgid "Labour Usage"
+msgstr ""
+
+#. module: estate
+#: code:addons/estate/models/estate_upkeep.py:1102
+#, python-format
+msgid "Labour Usage should be created within Daily Upkeep"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_activity_labour_amount
+#: model:ir.ui.view,arch_db:estate.upkeep_activity_view_form
+msgid "Labour Wage"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_activity_message_last_post
+#: model:ir.model.fields,field_description:estate.field_estate_block_message_last_post
+#: model:ir.model.fields,field_description:estate.field_estate_block_template_message_last_post
+#: model:ir.model.fields,field_description:estate.field_estate_hr_team_message_last_post
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_activity_message_last_post
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_labour_message_last_post
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_material_message_last_post
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_message_last_post
+#: model:ir.model.fields,field_description:estate.field_estate_wage_message_last_post
+msgid "Last Message Date"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_assistant_daily_report___last_update
+#: model:ir.model.fields,field_description:estate.field_estate_activity___last_update
+#: model:ir.model.fields,field_description:estate.field_estate_activity_norm___last_update
+#: model:ir.model.fields,field_description:estate.field_estate_block___last_update
+#: model:ir.model.fields,field_description:estate.field_estate_block_parameter___last_update
+#: model:ir.model.fields,field_description:estate.field_estate_block_template___last_update
+#: model:ir.model.fields,field_description:estate.field_estate_common_report___last_update
+#: model:ir.model.fields,field_description:estate.field_estate_config_settings___last_update
+#: model:ir.model.fields,field_description:estate.field_estate_daily_report___last_update
+#: model:ir.model.fields,field_description:estate.field_estate_division_report___last_update
+#: model:ir.model.fields,field_description:estate.field_estate_hr_attendance___last_update
+#: model:ir.model.fields,field_description:estate.field_estate_hr_member___last_update
+#: model:ir.model.fields,field_description:estate.field_estate_hr_member_wizard___last_update
+#: model:ir.model.fields,field_description:estate.field_estate_hr_team___last_update
+#: model:ir.model.fields,field_description:estate.field_estate_labour_type___last_update
+#: model:ir.model.fields,field_description:estate.field_estate_material_norm___last_update
+#: model:ir.model.fields,field_description:estate.field_estate_object___last_update
+#: model:ir.model.fields,field_description:estate.field_estate_object_type___last_update
+#: model:ir.model.fields,field_description:estate.field_estate_operation___last_update
+#: model:ir.model.fields,field_description:estate.field_estate_parameter___last_update
+#: model:ir.model.fields,field_description:estate.field_estate_parameter_value___last_update
+#: model:ir.model.fields,field_description:estate.field_estate_parameter_weight___last_update
+#: model:ir.model.fields,field_description:estate.field_estate_planted_year___last_update
+#: model:ir.model.fields,field_description:estate.field_estate_stand_hectare___last_update
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep___last_update
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_activity___last_update
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_labour___last_update
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_material___last_update
+#: model:ir.model.fields,field_description:estate.field_estate_wage___last_update
+#: model:ir.model.fields,field_description:estate.field_report_estate_report_assistant_daily___last_update
+#: model:ir.model.fields,field_description:estate.field_report_estate_report_estate_division___last_update
+msgid "Last Modified on"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_assistant_daily_report_write_uid
+#: model:ir.model.fields,field_description:estate.field_estate_activity_norm_write_uid
+#: model:ir.model.fields,field_description:estate.field_estate_activity_write_uid
+#: model:ir.model.fields,field_description:estate.field_estate_block_parameter_write_uid
+#: model:ir.model.fields,field_description:estate.field_estate_block_template_write_uid
+#: model:ir.model.fields,field_description:estate.field_estate_block_write_uid
+#: model:ir.model.fields,field_description:estate.field_estate_common_report_write_uid
+#: model:ir.model.fields,field_description:estate.field_estate_config_settings_write_uid
+#: model:ir.model.fields,field_description:estate.field_estate_daily_report_write_uid
+#: model:ir.model.fields,field_description:estate.field_estate_division_report_write_uid
+#: model:ir.model.fields,field_description:estate.field_estate_hr_attendance_write_uid
+#: model:ir.model.fields,field_description:estate.field_estate_hr_member_wizard_write_uid
+#: model:ir.model.fields,field_description:estate.field_estate_hr_member_write_uid
+#: model:ir.model.fields,field_description:estate.field_estate_hr_team_write_uid
+#: model:ir.model.fields,field_description:estate.field_estate_labour_type_write_uid
+#: model:ir.model.fields,field_description:estate.field_estate_material_norm_write_uid
+#: model:ir.model.fields,field_description:estate.field_estate_object_type_write_uid
+#: model:ir.model.fields,field_description:estate.field_estate_object_write_uid
+#: model:ir.model.fields,field_description:estate.field_estate_operation_write_uid
+#: model:ir.model.fields,field_description:estate.field_estate_parameter_value_write_uid
+#: model:ir.model.fields,field_description:estate.field_estate_parameter_weight_write_uid
+#: model:ir.model.fields,field_description:estate.field_estate_parameter_write_uid
+#: model:ir.model.fields,field_description:estate.field_estate_planted_year_write_uid
+#: model:ir.model.fields,field_description:estate.field_estate_stand_hectare_write_uid
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_activity_write_uid
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_labour_write_uid
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_material_write_uid
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_write_uid
+#: model:ir.model.fields,field_description:estate.field_estate_wage_write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_assistant_daily_report_write_date
+#: model:ir.model.fields,field_description:estate.field_estate_activity_norm_write_date
+#: model:ir.model.fields,field_description:estate.field_estate_activity_write_date
+#: model:ir.model.fields,field_description:estate.field_estate_block_parameter_write_date
+#: model:ir.model.fields,field_description:estate.field_estate_block_template_write_date
+#: model:ir.model.fields,field_description:estate.field_estate_block_write_date
+#: model:ir.model.fields,field_description:estate.field_estate_common_report_write_date
+#: model:ir.model.fields,field_description:estate.field_estate_config_settings_write_date
+#: model:ir.model.fields,field_description:estate.field_estate_daily_report_write_date
+#: model:ir.model.fields,field_description:estate.field_estate_division_report_write_date
+#: model:ir.model.fields,field_description:estate.field_estate_hr_attendance_write_date
+#: model:ir.model.fields,field_description:estate.field_estate_hr_member_wizard_write_date
+#: model:ir.model.fields,field_description:estate.field_estate_hr_member_write_date
+#: model:ir.model.fields,field_description:estate.field_estate_hr_team_write_date
+#: model:ir.model.fields,field_description:estate.field_estate_labour_type_write_date
+#: model:ir.model.fields,field_description:estate.field_estate_material_norm_write_date
+#: model:ir.model.fields,field_description:estate.field_estate_object_type_write_date
+#: model:ir.model.fields,field_description:estate.field_estate_object_write_date
+#: model:ir.model.fields,field_description:estate.field_estate_operation_write_date
+#: model:ir.model.fields,field_description:estate.field_estate_parameter_value_write_date
+#: model:ir.model.fields,field_description:estate.field_estate_parameter_weight_write_date
+#: model:ir.model.fields,field_description:estate.field_estate_parameter_write_date
+#: model:ir.model.fields,field_description:estate.field_estate_planted_year_write_date
+#: model:ir.model.fields,field_description:estate.field_estate_stand_hectare_write_date
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_activity_write_date
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_labour_write_date
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_material_write_date
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_write_date
+#: model:ir.model.fields,field_description:estate.field_estate_wage_write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.report_assistant_daily
+msgid "Lbr."
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_block_leaf_analysis
+#: model:ir.model.fields,field_description:estate.field_estate_block_template_leaf_analysis
+msgid "Leaf Analysis"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_block_parent_left
+#: model:ir.model.fields,field_description:estate.field_estate_block_template_parent_left
+msgid "Left Parent"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.view_tree_block_config
+msgid "Level"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_activity_location_ids
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_labour_location_id
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_material_location_id
+#: model:ir.ui.view,arch_db:estate.upkeep_labour_view_tree
+#: model:ir.ui.view,arch_db:estate.upkeep_view_form
+#: model:ir.ui.view,arch_db:estate.view_form_block_config
+msgid "Location"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_block_name
+#: model:ir.model.fields,field_description:estate.field_estate_block_template_name
+msgid "Location Name"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_block_template_usage
+#: model:ir.model.fields,field_description:estate.field_estate_block_usage
+msgid "Location Type"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_activity_user_company_id
+msgid "Login User"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.report_assistant_daily
+msgid "MTD"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_parameter_mandatory
+msgid "Mandatory"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_material_norm_product_id
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_material_product_id
+#: model:ir.ui.view,arch_db:estate.upkeep_material_view_search
+#: model:ir.ui.view,arch_db:estate.upkeep_material_view_tree
+#: model:ir.ui.view,arch_db:estate.upkeep_view_form
+#: model:ir.ui.view,arch_db:estate.view_activity_config_form
+msgid "Material"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_activity_material_amount
+#: model:ir.ui.view,arch_db:estate.upkeep_activity_view_form
+msgid "Material Cost"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.view_activity_config_form
+msgid "Material Norm"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_material_norm_product_uom_id
+msgid "Material Unit of Measure"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.menu,name:estate.estate_upkeep_material
+msgid "Material Usage"
+msgstr ""
+
+#. module: estate
+#: code:addons/estate/models/estate_upkeep.py:715
+#: code:addons/estate/models/estate_upkeep.py:1440
+#, python-format
+msgid "Material Usage should be created within Daily Upkeep"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_upkeep_labour_number_of_day
+msgid "Maximum 1"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_activity_norm_activity_ratio_max
+#: model:ir.model.fields,field_description:estate.field_estate_activity_ratio_max
+msgid "Maximum Work Result Ratio"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_activity_norm_activity_qty_base_max
+#: model:ir.model.fields,field_description:estate.field_estate_activity_qty_base_max
+msgid "Maximum Work Result/Day"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_config_settings_default_max_day
+msgid "Maximum day(s) backdate transaction entry"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_team_member_ids
+msgid "Member"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_hr_team_member_ids
+msgid "Member ids"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_hr_member_employee_id
+msgid "Member should not be a Team Leader or other team member."
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_hr_team_member_total
+msgid "Member total"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_activity_message_ids
+#: model:ir.model.fields,field_description:estate.field_estate_block_message_ids
+#: model:ir.model.fields,field_description:estate.field_estate_block_template_message_ids
+#: model:ir.model.fields,field_description:estate.field_estate_hr_team_message_ids
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_activity_message_ids
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_labour_message_ids
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_material_message_ids
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_message_ids
+#: model:ir.model.fields,field_description:estate.field_estate_wage_message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_wage_wage
+msgid "Minimum Regional Wage"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_wage_daily_wage
+msgid "Minimum Regional Wage divide by Number of working days"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_activity_norm_activity_ratio_min
+#: model:ir.model.fields,field_description:estate.field_estate_activity_ratio_min
+msgid "Minimum Work Result Ratio"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_activity_norm_activity_qty_base_min
+#: model:ir.model.fields,field_description:estate.field_estate_activity_qty_base_min
+msgid "Minimum Work Result/Day"
+msgstr ""
+
+#. module: estate
+#: code:addons/estate/models/estate_activity.py:127
+#, python-format
+msgid "Minimum should less than maximum."
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.upkeep_activity_view_search
+#: model:ir.ui.view,arch_db:estate.upkeep_labour_view_search
+#: model:ir.ui.view,arch_db:estate.upkeep_material_view_search
+#: model:ir.ui.view,arch_db:estate.upkeep_view_search
+msgid "Month"
+msgstr ""
+
+#. module: estate
+#: selection:assistant.daily.report,period:0
+#: selection:estate.common.report,period:0
+#: selection:estate.daily.report,period:0
+#: selection:estate.division.report,period:0
+msgid "Monthly"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.hr_member_wizard
+msgid "Move"
+msgstr ""
+
+#. module: estate
+#: model:ir.actions.act_window,name:estate.move_team_member
+msgid "Move Member"
+msgstr ""
+
+#. module: estate
+#: model:ir.model,name:estate.model_estate_hr_member_wizard
+msgid "Move Team Member"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.upkeep_view_form
+msgid "NIK"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_activity_name
+#: model:ir.model.fields,field_description:estate.field_estate_labour_type_name
+#: model:ir.model.fields,field_description:estate.field_estate_object_name
+#: model:ir.model.fields,field_description:estate.field_estate_object_type_name
+#: model:ir.model.fields,field_description:estate.field_estate_stand_hectare_name
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_activity_name
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_labour_name
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_material_name
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_name
+#: model:ir.model.fields,field_description:estate.field_estate_wage_name
+#: model:ir.ui.view,arch_db:estate.block_template_view_search
+msgid "Name"
+msgstr ""
+
+#. module: estate
+#: code:addons/estate/models/estate_upkeep.py:929
+#, python-format
+msgid "No Regional Wage defined."
+msgstr ""
+
+#. module: estate
+#: code:addons/estate/models/estate_upkeep.py:428
+#, python-format
+msgid "No Upkeep Labour need to be approved"
+msgstr ""
+
+#. module: estate
+#: code:addons/estate/models/estate_upkeep.py:417
+#, python-format
+msgid "No Upkeep Labour need to be confirmed"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_hr_attendance_contract
+msgid "No worked day recorded."
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_block_area_non_company
+#: model:ir.model.fields,field_description:estate.field_estate_block_template_area_non_company
+msgid "Non GRTT (ha)"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.upkeep_view_form
+msgid "Norm"
+msgstr ""
+
+#. module: estate
+#: code:addons/estate/models/estate_activity.py:157
+#, python-format
+msgid "Norm's Parameter \"%s\" is not registered at Parameter Weight"
+msgstr ""
+
+#. module: estate
+#: selection:estate.activity,type:0
+msgid "Normal"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_block_qty_tree_mature_normal
+#: model:ir.model.fields,field_description:estate.field_estate_block_template_qty_tree_mature_normal
+msgid "Normal Mature Tree"
+msgstr ""
+
+#. module: estate
+#: code:addons/estate/wizard/estate_common_report.py:121
+#, python-format
+msgid "Not implemented."
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.view_activity_config_form
+msgid "Note"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_material_norm_comment
+msgid "Notes for material mixing/usage."
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_activity_message_needaction_counter
+#: model:ir.model.fields,field_description:estate.field_estate_block_message_needaction_counter
+#: model:ir.model.fields,field_description:estate.field_estate_block_template_message_needaction_counter
+#: model:ir.model.fields,field_description:estate.field_estate_hr_team_message_needaction_counter
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_activity_message_needaction_counter
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_labour_message_needaction_counter
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_material_message_needaction_counter
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_message_needaction_counter
+#: model:ir.model.fields,field_description:estate.field_estate_wage_message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_activity_labour_number_of_day
+msgid "Number of Day"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_activity_message_needaction_counter
+#: model:ir.model.fields,help:estate.field_estate_block_message_needaction_counter
+#: model:ir.model.fields,help:estate.field_estate_block_template_message_needaction_counter
+#: model:ir.model.fields,help:estate.field_estate_hr_team_message_needaction_counter
+#: model:ir.model.fields,help:estate.field_estate_upkeep_activity_message_needaction_counter
+#: model:ir.model.fields,help:estate.field_estate_upkeep_labour_message_needaction_counter
+#: model:ir.model.fields,help:estate.field_estate_upkeep_material_message_needaction_counter
+#: model:ir.model.fields,help:estate.field_estate_upkeep_message_needaction_counter
+#: model:ir.model.fields,help:estate.field_estate_wage_message_needaction_counter
+msgid "Number of messages which requires an action"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_activity_message_unread_counter
+#: model:ir.model.fields,help:estate.field_estate_block_message_unread_counter
+#: model:ir.model.fields,help:estate.field_estate_block_template_message_unread_counter
+#: model:ir.model.fields,help:estate.field_estate_hr_team_message_unread_counter
+#: model:ir.model.fields,help:estate.field_estate_upkeep_activity_message_unread_counter
+#: model:ir.model.fields,help:estate.field_estate_upkeep_labour_message_unread_counter
+#: model:ir.model.fields,help:estate.field_estate_upkeep_material_message_unread_counter
+#: model:ir.model.fields,help:estate.field_estate_upkeep_message_unread_counter
+#: model:ir.model.fields,help:estate.field_estate_wage_message_unread_counter
+msgid "Number of unread messages"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_wage_number_of_days
+msgid "Number of working days"
+msgstr ""
+
+#. module: estate
+#: selection:stock.location,estate_location_type:0
+msgid "Nursery"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.block_template_view_search
+msgid "Nursery Block"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.view_estate_configuration
+msgid "Nursery Management"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_block_estate_location_type
+#: model:ir.model.fields,help:estate.field_estate_block_template_estate_location_type
+#: model:ir.model.fields,help:estate.field_stock_location_estate_location_type
+msgid "Nursery: location for nursery. \n"
+"Planted: location for planting. \n"
+"Emplacement: location for non-planting/nursery."
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.upkeep_labour_view_tree
+#: model:ir.ui.view,arch_db:estate.upkeep_lha_view_tree
+#: model:ir.ui.view,arch_db:estate.upkeep_view_form
+msgid "OT"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.upkeep_labour_view_tree
+#: model:ir.ui.view,arch_db:estate.upkeep_view_form
+msgid "OT Wage"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_upkeep_material_prod_product_activity
+msgid "Only first option used as reference"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.menu,name:estate.estate_operation_menu
+msgid "Operation"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.menu,name:estate.estate_operation_control_menu
+msgid "Operation Control"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_material_norm_option
+msgid "Option Group"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_block_posx
+#: model:ir.model.fields,help:estate.field_estate_block_posy
+#: model:ir.model.fields,help:estate.field_estate_block_posz
+#: model:ir.model.fields,help:estate.field_estate_block_template_posx
+#: model:ir.model.fields,help:estate.field_estate_block_template_posy
+#: model:ir.model.fields,help:estate.field_estate_block_template_posz
+msgid "Optional localization details, for information purpose only"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.report_estate_division
+msgid "Ot."
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_activity_labour_overtime_amount
+msgid "Over Time"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_labour_quantity_overtime
+msgid "Overtime"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_labour_wage_overtime
+msgid "Overtime Wage"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_block_partner_id
+#: model:ir.model.fields,field_description:estate.field_estate_block_template_partner_id
+msgid "Owner"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_block_partner_id
+#: model:ir.model.fields,help:estate.field_estate_block_template_partner_id
+msgid "Owner of the location if not internal"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.upkeep_material_view_tree
+msgid "P/A"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.upkeep_labour_view_tree
+#: model:ir.ui.view,arch_db:estate.upkeep_lha_view_tree
+#: model:ir.ui.view,arch_db:estate.upkeep_view_form
+#: model:ir.ui.view,arch_db:estate.view_activity_list_tree
+msgid "PR"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.upkeep_labour_view_tree
+#: model:ir.ui.view,arch_db:estate.upkeep_view_form
+msgid "PR Wage"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.upkeep_labour_view_tree
+#: model:ir.ui.view,arch_db:estate.upkeep_lha_view_tree
+#: model:ir.ui.view,arch_db:estate.upkeep_view_form
+msgid "PY"
+msgstr ""
+
+#. module: estate
+#: model:ir.actions.act_window,name:estate.action_list_parameter_config
+#: model:ir.model.fields,field_description:estate.field_estate_activity_norm_parameter_id
+#: model:ir.model.fields,field_description:estate.field_estate_block_parameter_parameter_id
+#: model:ir.model.fields,field_description:estate.field_estate_parameter_value_parameter_id
+#: model:ir.model.fields,field_description:estate.field_estate_parameter_weight_parameter_id
+#: model:ir.ui.view,arch_db:estate.search_view_estate_parameter
+#: model:ir.ui.view,arch_db:estate.view_activity_config_form
+msgid "Parameter"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_parameter_level
+msgid "Parameter Level"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_parameter_name
+msgid "Parameter Name"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_activity_norm_parameter_value_id
+#: model:ir.model.fields,field_description:estate.field_estate_block_parameter_value_ids
+msgid "Parameter Value"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_activity_parameter_weight_ids
+msgid "Parameter Weight"
+msgstr ""
+
+#. module: estate
+#: code:addons/estate/models/estate_activity.py:152
+#, python-format
+msgid "Parameter value \"%s\" is set more than once"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.block_template_view_search
+msgid "Parent Block"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_activity_parent_id
+msgid "Parent Category"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_activity_parent_left
+msgid "Parent Left"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_block_location_id
+#: model:ir.model.fields,field_description:estate.field_estate_block_template_location_id
+msgid "Parent Location"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_activity_parent_right
+msgid "Parent Right"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.upkeep_activity_view_search
+#: model:ir.ui.view,arch_db:estate.upkeep_material_view_search
+#: model:ir.ui.view,arch_db:estate.upkeep_view_search
+msgid "Payslip"
+msgstr ""
+
+#. module: estate
+#: selection:estate.upkeep,state:0
+msgid "Payslip Processed"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_assistant_daily_report_period
+#: model:ir.model.fields,field_description:estate.field_estate_common_report_period
+#: model:ir.model.fields,field_description:estate.field_estate_daily_report_period
+#: model:ir.model.fields,field_description:estate.field_estate_division_report_period
+msgid "Period"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_activity_labour_piece_rate_amount
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_labour_quantity_piece_rate
+msgid "Piece Rate"
+msgstr ""
+
+#. module: estate
+#: code:addons/estate/models/estate_hr.py:229
+#, python-format
+msgid "Piece Rate Day deactivated Contract."
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_activity_piece_rate_price
+msgid "Piece Rate Price"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_labour_wage_piece_rate
+msgid "Piece Rate Wage"
+msgstr ""
+
+#. module: estate
+#: selection:stock.location,estate_location_type:0
+msgid "Planted"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_block_area_planted
+#: model:ir.model.fields,field_description:estate.field_estate_block_template_area_planted
+msgid "Planted Area (ha)"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.block_template_view_search
+msgid "Planted Block"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_block_date_planted
+#: model:ir.model.fields,field_description:estate.field_estate_block_template_date_planted
+msgid "Planted Date"
+msgstr ""
+
+#. module: estate
+#: model:ir.actions.act_window,name:estate.action_list_planted_year_config
+#: model:ir.model.fields,field_description:estate.field_estate_block_planted_year_id
+#: model:ir.model.fields,field_description:estate.field_estate_block_template_planted_year_id
+#: model:ir.model.fields,field_description:estate.field_estate_planted_year_name
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_labour_planted_year_id
+#: model:ir.ui.menu,name:estate.estate_planted_year_menu
+#: model:ir.ui.view,arch_db:estate.upkeep_labour_view_search
+msgid "Planted Year"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.report_assistant_daily
+#: model:ir.ui.view,arch_db:estate.report_estate_division
+msgid "Pr."
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.upkeep_activity_view_search
+#: model:ir.ui.view,arch_db:estate.upkeep_labour_view_search
+#: model:ir.ui.view,arch_db:estate.upkeep_material_view_search
+#: model:ir.ui.view,arch_db:estate.upkeep_view_search
+msgid "Previous Month"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.upkeep_activity_view_search
+#: model:ir.ui.view,arch_db:estate.upkeep_labour_view_search
+#: model:ir.ui.view,arch_db:estate.upkeep_material_view_search
+#: model:ir.ui.view,arch_db:estate.upkeep_view_search
+msgid "Previous Week"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.assistant_daily_report_view_form
+msgid "Print Assistant Daily Report"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.estate_division_report_view_form
+msgid "Print Division Report"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.upkeep_labour_view_tree
+#: model:ir.ui.view,arch_db:estate.upkeep_lha_view_tree
+#: model:ir.ui.view,arch_db:estate.upkeep_view_form
+msgid "Prod (%)"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.upkeep_labour_view_pivot
+msgid "Prod."
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.upkeep_labour_view_pivot
+msgid "Prod./D"
+msgstr ""
+
+#. module: estate
+#: model:ir.model,name:estate.model_product_category
+msgid "Product Category"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.upkeep_activity_view_form
+#: model:ir.ui.view,arch_db:estate.upkeep_labour_view_tree
+#: model:ir.ui.view,arch_db:estate.upkeep_lha_view_tree
+msgid "Productivity"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_material_prod_product_activity
+msgid "Productivity Material"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_labour_prod_quantity_day
+msgid "Productivity Qty/Day (%)"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.upkeep_labour_view_form
+msgid "Productivity is less than 100%"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.report_assistant_daily
+msgid "Produksi"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_block_putaway_strategy_id
+#: model:ir.model.fields,field_description:estate.field_estate_block_template_putaway_strategy_id
+msgid "Put Away Strategy"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.upkeep_labour_view_tree
+#: model:ir.ui.view,arch_db:estate.upkeep_lha_view_tree
+#: model:ir.ui.view,arch_db:estate.upkeep_view_form
+msgid "Q/D"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.upkeep_labour_view_tree
+#: model:ir.ui.view,arch_db:estate.upkeep_lha_view_tree
+#: model:ir.ui.view,arch_db:estate.upkeep_material_view_tree
+#: model:ir.ui.view,arch_db:estate.upkeep_view_form
+msgid "Qty."
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.report_estate_division
+msgid "Qty./Dw."
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_activity_unit_amount
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_labour_quantity
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_material_activity_unit_amount
+#: model:ir.ui.view,arch_db:estate.report_estate_division
+msgid "Quantity"
+msgstr ""
+
+#. module: estate
+#: selection:estate.activity,wage_method:0
+msgid "Quantity Based"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_hr_attendance_qty_ratio
+msgid "Quantity Ratio"
+msgstr ""
+
+#. module: estate
+#: code:addons/estate/models/estate_hr.py:241
+#, python-format
+msgid "Quantity Ratio and Hour should be defined."
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_material_norm_qty_available
+msgid "Quantity on Hand"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_labour_attendance_code_ratio
+#: model:ir.ui.view,arch_db:estate.upkeep_view_form
+msgid "Ratio"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_activity_ratio_day_quantity
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_labour_ratio_day_quantity
+msgid "Ratio Day/Quantity"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_material_ratio_product_activity
+msgid "Ratio Product/Activity"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_activity_ratio_quantity_day
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_labour_ratio_quantity_day
+msgid "Ratio Quantity/Day"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_activity_ratio_wage_quantity
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_labour_ratio_wage_quantity
+msgid "Ratio Wage/Quantity"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_upkeep_labour_var_quantity_day
+msgid "Reality to standard difference variance"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_config_settings_module_estate_nursery
+msgid "Record receiving from purchase order, planting and selection."
+msgstr ""
+
+#. module: estate
+#: model:ir.actions.act_window,name:estate.estate_wage_action
+#: model:ir.ui.menu,name:estate.estate_estate_wage
+msgid "Regional Wage"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_activity_comment
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_labour_comment
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_material_comment
+msgid "Remark"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_block_removal_strategy_id
+#: model:ir.model.fields,field_description:estate.field_estate_block_template_removal_strategy_id
+msgid "Removal Strategy"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.menu,name:estate.menu_estate_reporting
+msgid "Reports"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_material_norm_unit_amount
+msgid "Required Unit Amount"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_upkeep_activity_unit_amount
+msgid "Required to distribute work result of labour based on activity and attendance ratio."
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.upkeep_view_form
+msgid "Reset"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.upkeep_view_form
+msgid "Reset all quantity, overtime, piece rate"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_block_parent_right
+#: model:ir.model.fields,field_description:estate.field_estate_block_template_parent_right
+msgid "Right Parent"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.report_assistant_daily
+msgid "Rp/UoM"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_config_settings_module_estate_nursery
+msgid "Seed Management"
+msgstr ""
+
+#. module: estate
+#: selection:assistant.daily.report,period:0
+#: selection:estate.common.report,period:0
+#: selection:estate.daily.report,period:0
+#: selection:estate.division.report,period:0
+msgid "Select Dates"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_activity_type
+msgid "Select View to create group of activities."
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_upkeep_activity_account_id
+msgid "Select analytic account for costing by seed batch or planted year"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_assistant_daily_report_period
+#: model:ir.model.fields,help:estate.field_estate_common_report_period
+#: model:ir.model.fields,help:estate.field_estate_daily_report_period
+#: model:ir.model.fields,help:estate.field_estate_division_report_period
+msgid "Select period of activities to be displayed at report."
+msgstr ""
+
+#. module: estate
+#: code:addons/estate/models/estate_upkeep.py:507
+#, python-format
+msgid "Selected records is not a confirmed data."
+msgstr ""
+
+#. module: estate
+#: code:addons/estate/models/estate_upkeep.py:463
+#, python-format
+msgid "Selected records is not a confirmed/approved data."
+msgstr ""
+
+#. module: estate
+#: code:addons/estate/models/estate_upkeep.py:483
+#, python-format
+msgid "Selected records is not a draft data."
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_activity_sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_material_norm_option
+msgid "Set 1, 2, 3, ... to be material option. Lowest number process first.One or more material could share same option number.Only first option will be used as reference"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_stand_hectare_default
+msgid "Set True to make new block using this stand per hectare."
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_activity_account_id
+msgid "Set as default analytic account at Upkeep."
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_stand_hectare_default
+msgid "Set as default for new Block"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_activity_general_account_id
+#: model:ir.model.fields,help:estate.field_estate_upkeep_activity_general_account_id
+#: model:ir.model.fields,help:estate.field_estate_upkeep_labour_general_account_id
+msgid "Set as default general account. \n"
+"Use company general account of current user."
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_activity_norm_activity_qty_base
+#: model:ir.model.fields,help:estate.field_estate_activity_qty_base
+#: model:ir.model.fields,help:estate.field_estate_upkeep_labour_activity_standard_base
+msgid "Set as default work's result."
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_hr_team_assistant_id
+msgid "Set this as default Assistant, will be used to record at Upkeep."
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_upkeep_labour_cross_team_id
+msgid "Set to define cross team upkeep labour."
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_block_leaf_analysis
+#: model:ir.model.fields,help:estate.field_estate_block_template_leaf_analysis
+msgid "Set true if leaf analysis has been done."
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_block_soil_analysis
+#: model:ir.model.fields,help:estate.field_estate_block_template_soil_analysis
+msgid "Set true if soil analysis has been done."
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_product_category_estate_product
+msgid "Set true to set all childs products as Upkeep Material Line."
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_activity_norm_coefficient
+msgid "Set value between 0 ... 1."
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_wage_estate_id
+msgid "Set wage for all child locations if employee has no contract."
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_parameter_weight_weight
+msgid "Set weight value between 0 ... 1."
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.menu,name:estate.menu_estate_configuration
+msgid "Settings"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_block_posy
+#: model:ir.model.fields,field_description:estate.field_estate_block_template_posy
+msgid "Shelves (Y)"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.activity_view_search
+msgid "Show archived activity"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_block_is_smallholder
+#: model:ir.model.fields,field_description:estate.field_estate_block_template_is_smallholder
+msgid "Smallholder Area"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_block_soil_analysis
+#: model:ir.model.fields,field_description:estate.field_estate_block_template_soil_analysis
+msgid "Soil Analysis"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_stand_hectare_qty
+msgid "Stand Per Hectare"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_block_qty_sph_do
+#: model:ir.model.fields,field_description:estate.field_estate_block_template_qty_sph_do
+msgid "Stand per hectare"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_activity_material_norm_ids
+msgid "Standard Material"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_activity_standard_price
+#: model:ir.model.fields,field_description:estate.field_estate_material_norm_standard_price
+#: model:ir.ui.view,arch_db:estate.view_activity_config_form
+msgid "Standard Price"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.view_activity_config_form
+msgid "Standard Work Result and Ratio"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_activity_norm_activity_qty_base
+#: model:ir.model.fields,field_description:estate.field_estate_activity_qty_base
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_labour_activity_standard_base
+msgid "Standard Work Result/Day"
+msgstr ""
+
+#. module: estate
+#: model:ir.model,name:estate.model_estate_material_norm
+msgid "Standard required material of an activity"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_block_qty_sph_standard
+#: model:ir.model.fields,field_description:estate.field_estate_block_template_qty_sph_standard
+msgid "Standard stand per hectare"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_block_closing
+#: model:ir.model.fields,help:estate.field_estate_block_template_closing
+msgid "Standard work result applied."
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_assistant_daily_report_date_start
+#: model:ir.model.fields,field_description:estate.field_estate_common_report_date_start
+#: model:ir.model.fields,field_description:estate.field_estate_daily_report_date_start
+#: model:ir.model.fields,field_description:estate.field_estate_division_report_date_start
+#: model:ir.model.fields,field_description:estate.field_estate_wage_date_start
+msgid "Start Date"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.report_assistant_daily
+#: model:ir.ui.view,arch_db:estate.report_estate_division
+msgid "Start Date:"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_hr_team_state
+#: model:ir.model.fields,field_description:estate.field_estate_operation_state
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_activity_state
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_labour_state
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_material_state
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_state
+msgid "State"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.view_activity_list_tree
+msgid "Std. Qty./Day"
+msgstr ""
+
+#. module: estate
+#: selection:estate.parameter,level:0
+#: selection:stock.location,estate_location_level:0
+msgid "Sub Block"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.report_assistant_daily
+msgid "Sub Total"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_upkeep_activity_labour_number_of_day
+msgid "Sum of activity's labour work day(s)."
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_upkeep_activity_labour_overtime_amount
+msgid "Sum of activity's overtime."
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_upkeep_activity_labour_piece_rate_amount
+msgid "Sum of activity's piece rate in same."
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_upkeep_labour_amount
+msgid "Sum of daily, piece rate and overtime wage"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_upkeep_material_activity_unit_amount
+msgid "Sum of labour activity quantity."
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_upkeep_activity_amount
+msgid "Sum of labour wage and material cost."
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_upkeep_activity_labour_amount
+msgid "Sum of labour's wage."
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_upkeep_activity_labour_unit_amount
+msgid "Sum of labour's work result."
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_upkeep_activity_material_amount
+msgid "Sum of material's cost."
+msgstr ""
+
+#. module: estate
+#: selection:estate.hr.team,state:0
+msgid "Suspend"
+msgstr ""
+
+#. module: estate
+#: code:addons/estate/report/report_assistant_daily.py:379
+#, python-format
+msgid "System print-out division report: %s;%s;%s;%s"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.report_assistant_daily
+msgid "TD"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.upkeep_view_tree
+msgid "TL"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.upkeep_view_tree
+msgid "TND"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.upkeep_view_tree
+msgid "TOT"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.upkeep_view_tree
+msgid "TPR"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.report_assistant_daily
+msgid "TT"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_hr_member_wizard_team_id
+msgid "Target Team"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_hr_member_team_id
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_labour_upkeep_team_id
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_team_id
+#: model:ir.ui.view,arch_db:estate.upkeep_labour_view_search
+#: model:ir.ui.view,arch_db:estate.upkeep_labour_view_tree
+#: model:ir.ui.view,arch_db:estate.upkeep_view_search
+msgid "Team"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_hr_team_employee_id
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_labour_upkeep_team_employee_id
+#: model:ir.ui.view,arch_db:estate.upkeep_labour_view_form
+msgid "Team Leader"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.menu,name:estate.hr_member_menu
+msgid "Team Member"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_hr_team_name
+msgid "Team Name"
+msgstr ""
+
+#. module: estate
+#: code:addons/estate/models/estate_upkeep.py:168
+#: code:addons/estate/models/estate_upkeep.py:203
+#, python-format
+msgid "There is no %s in Upkeep Activity list"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.upkeep_activity_view_search
+#: model:ir.ui.view,arch_db:estate.upkeep_labour_view_search
+#: model:ir.ui.view,arch_db:estate.upkeep_material_view_search
+#: model:ir.ui.view,arch_db:estate.upkeep_view_search
+msgid "This Month"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.upkeep_activity_view_search
+#: model:ir.ui.view,arch_db:estate.upkeep_labour_view_search
+#: model:ir.ui.view,arch_db:estate.upkeep_material_view_search
+msgid "This Year"
+msgstr ""
+
+#. module: estate
+#: selection:estate.activity,wage_method:0
+msgid "Time Based"
+msgstr ""
+
+#. module: estate
+#: selection:assistant.daily.report,period:0
+#: selection:estate.common.report,period:0
+#: selection:estate.daily.report,period:0
+#: selection:estate.division.report,period:0
+msgid "Today"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_stand_hectare_parameter_value_id
+msgid "Topography"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.report_estate_division
+msgid "Total"
+msgstr ""
+
+#. module: estate
+#: code:addons/estate/models/estate_upkeep.py:150
+#: code:addons/estate/models/estate_upkeep.py:178
+#, python-format
+msgid "Total %s labour's amount should equal or less than %s"
+msgstr ""
+
+#. module: estate
+#: code:addons/estate/models/estate_activity.py:171
+#, python-format
+msgid "Total Activity Parameter Weight should be less than or equal to 1"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.upkeep_labour_view_form
+msgid "Total Amount"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_total_labour
+msgid "Total Labour"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_total_number_of_day
+msgid "Total Number of Day"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.upkeep_view_form
+msgid "Total Number of Day Wage"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.upkeep_view_form
+msgid "Total Overtime"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_total_overtime
+msgid "Total Overtime Hours"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.upkeep_view_form
+msgid "Total Overtime Wage"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_total_piece_rate
+msgid "Total Piece Rate Amount"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.upkeep_view_form
+msgid "Total Piece Rate Wage"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_block_qty_tree
+#: model:ir.model.fields,field_description:estate.field_estate_block_template_qty_tree
+msgid "Total Tree"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.upkeep_view_form
+msgid "Total Wage"
+msgstr ""
+
+#. module: estate
+#: code:addons/estate/models/estate_upkeep.py:187
+#, python-format
+msgid "Total worked day of %s should not more than 1 worked day"
+msgstr ""
+
+#. module: estate
+#: code:addons/estate/models/estate_upkeep.py:115
+#, python-format
+msgid "Transaction date should be today"
+msgstr ""
+
+#. module: estate
+#: code:addons/estate/models/estate_upkeep.py:118
+#, python-format
+msgid "Transaction date should not be less than/greater than or equal to %s day(s)"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_block_qty_tree_mature_nofruit
+#: model:ir.model.fields,field_description:estate.field_estate_block_template_qty_tree_mature_nofruit
+msgid "Tree Without Fruit"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.view_activity_parameter_tree
+msgid "True"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_activity_type
+#: model:ir.ui.view,arch_db:estate.view_tree_block_config
+msgid "Type"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.upkeep_activity_view_form
+msgid "Unit"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_material_unit_amount
+msgid "Unit Amount"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_material_activity_uom_id
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_material_product_uom_id
+msgid "Unit of Measure"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_activity_activity_uom_id
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_labour_activity_uom_id
+msgid "Unit of Measurement"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_block_area_unplanted
+#: model:ir.model.fields,field_description:estate.field_estate_block_template_area_unplanted
+msgid "Unplanted Area (ha)"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_activity_message_unread
+#: model:ir.model.fields,field_description:estate.field_estate_block_message_unread
+#: model:ir.model.fields,field_description:estate.field_estate_block_template_message_unread
+#: model:ir.model.fields,field_description:estate.field_estate_hr_team_message_unread
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_activity_message_unread
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_labour_message_unread
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_material_message_unread
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_message_unread
+#: model:ir.model.fields,field_description:estate.field_estate_wage_message_unread
+msgid "Unread Messages"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_activity_message_unread_counter
+#: model:ir.model.fields,field_description:estate.field_estate_block_message_unread_counter
+#: model:ir.model.fields,field_description:estate.field_estate_block_template_message_unread_counter
+#: model:ir.model.fields,field_description:estate.field_estate_hr_team_message_unread_counter
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_activity_message_unread_counter
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_labour_message_unread_counter
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_material_message_unread_counter
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_message_unread_counter
+#: model:ir.model.fields,field_description:estate.field_estate_wage_message_unread_counter
+msgid "Unread Messages Counter"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.report_assistant_daily
+#: model:ir.ui.view,arch_db:estate.report_estate_division
+#: model:ir.ui.view,arch_db:estate.upkeep_labour_view_tree
+#: model:ir.ui.view,arch_db:estate.upkeep_material_view_tree
+#: model:ir.ui.view,arch_db:estate.upkeep_view_form
+#: model:ir.ui.view,arch_db:estate.view_activity_config_form
+#: model:ir.ui.view,arch_db:estate.view_activity_list_tree
+msgid "UoM"
+msgstr ""
+
+#. module: estate
+#: model:ir.actions.act_window,name:estate.action_list_upkeep
+#: model:ir.model,name:estate.model_estate_upkeep
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_activity_upkeep_id
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_labour_upkeep_id
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_material_upkeep_id
+#: model:ir.ui.menu,name:estate.menu_estate_upkeep_reporting
+#: model:ir.ui.view,arch_db:estate.upkeep_labour_view_search
+#: model:ir.ui.view,arch_db:estate.upkeep_view_form
+#: model:ir.ui.view,arch_db:estate.view_estate_configuration
+msgid "Upkeep"
+msgstr ""
+
+#. module: estate
+#: model:ir.model,name:estate.model_estate_upkeep_activity
+#: model:ir.ui.view,arch_db:estate.upkeep_view_form
+msgid "Upkeep Activity"
+msgstr ""
+
+#. module: estate
+#: code:addons/estate/models/estate_upkeep.py:140
+#, python-format
+msgid "Upkeep Activity %s should only set once"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_labour_activity_contract
+msgid "Upkeep Activity Contract"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_activity_line_ids
+msgid "Upkeep Activity Line"
+msgstr ""
+
+#. module: estate
+#: code:addons/estate/models/estate_upkeep.py:914
+#: code:addons/estate/models/estate_upkeep.py:927
+#: code:addons/estate/models/estate_upkeep.py:1109
+#: code:addons/estate/models/estate_upkeep.py:1163
+#: code:addons/estate/models/estate_upkeep.py:1447
+#: code:addons/estate/models/estate_upkeep.py:1477
+#, python-format
+msgid "Upkeep Activity should be defined first"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_labour_number_of_day_team_id
+msgid "Upkeep Cross Team"
+msgstr ""
+
+#. module: estate
+#: model:ir.actions.act_window,name:estate.action_list_upkeep_labour
+#: model:ir.model,name:estate.model_estate_upkeep_labour
+msgid "Upkeep Labour"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_labour_line_ids
+msgid "Upkeep Labour Line"
+msgstr ""
+
+#. module: estate
+#: model:ir.actions.act_window,name:estate.action_list_upkeep_material
+#: model:ir.model,name:estate.model_estate_upkeep_material
+msgid "Upkeep Material"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_material_line_ids
+msgid "Upkeep Material Line"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_activity_code_name
+msgid "Use at entry"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_block_estate_code
+#: model:ir.model.fields,help:estate.field_estate_block_template_estate_code
+#: model:ir.model.fields,help:estate.field_stock_location_estate_code
+msgid "Use by Employee Identity Number"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_hr_attendance_qty_ratio
+#: model:ir.model.fields,help:estate.field_estate_upkeep_labour_attendance_code_ratio
+msgid "Use to calculate worked day quantity."
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_config_settings_default_account_id
+msgid "Used at upkeep analytic entries (expenses)."
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_config_settings_default_journal_line_id
+msgid "Used at upkeep analytic entries if no other journal defined."
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_config_settings_default_analytic_account_id
+msgid "Used at upkeep analytic entries."
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_activity_norm_activity_ratio_max
+#: model:ir.model.fields,help:estate.field_estate_activity_norm_activity_ratio_min
+#: model:ir.model.fields,help:estate.field_estate_activity_ratio_max
+#: model:ir.model.fields,help:estate.field_estate_activity_ratio_min
+msgid "Used to compute work day(s) per unit of measurement."
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_block_parameter_parameter_value_id
+#: model:ir.model.fields,field_description:estate.field_estate_parameter_value_name
+msgid "Value"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_labour_var_quantity_day
+msgid "Variance Qty/Day (%)"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_labour_var_qty_base
+msgid "Variance to Standard"
+msgstr ""
+
+#. module: estate
+#: selection:estate.activity,activity_type:0
+msgid "Vehicle activity"
+msgstr ""
+
+#. module: estate
+#: selection:estate.activity,type:0
+msgid "View"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.upkeep_labour_view_pivot
+msgid "W/Prod."
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.upkeep_labour_view_tree
+#: model:ir.ui.view,arch_db:estate.upkeep_lha_view_tree
+#: model:ir.ui.view,arch_db:estate.upkeep_view_form
+msgid "W/Q"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.upkeep_labour_view_pivot
+msgid "WD"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.upkeep_labour_view_pivot
+msgid "WOT"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.upkeep_labour_view_pivot
+msgid "WPR"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_labour_amount
+#: model:ir.ui.view,arch_db:estate.upkeep_labour_view_form
+#: model:ir.ui.view,arch_db:estate.upkeep_labour_view_tree
+#: model:ir.ui.view,arch_db:estate.upkeep_lha_view_tree
+#: model:ir.ui.view,arch_db:estate.upkeep_view_form
+msgid "Wage"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_activity_wage_method
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_labour_activity_wage_method
+msgid "Wage Method"
+msgstr ""
+
+#. module: estate
+#: code:addons/estate/models/estate_hr.py:213
+#: code:addons/estate/models/estate_hr.py:228
+#: code:addons/estate/models/estate_hr.py:240
+#: code:addons/estate/models/estate_upkeep.py:714
+#: code:addons/estate/models/estate_upkeep.py:734
+#: code:addons/estate/models/estate_upkeep.py:1101
+#: code:addons/estate/models/estate_upkeep.py:1108
+#: code:addons/estate/models/estate_upkeep.py:1177
+#: code:addons/estate/models/estate_upkeep.py:1439
+#: code:addons/estate/models/estate_upkeep.py:1446
+#, python-format
+msgid "Warning!"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.upkeep_activity_view_search
+#: model:ir.ui.view,arch_db:estate.upkeep_labour_view_search
+#: model:ir.ui.view,arch_db:estate.upkeep_material_view_search
+#: model:ir.ui.view,arch_db:estate.upkeep_view_search
+msgid "Week"
+msgstr ""
+
+#. module: estate
+#: selection:assistant.daily.report,period:0
+#: selection:estate.common.report,period:0
+#: selection:estate.daily.report,period:0
+#: selection:estate.division.report,period:0
+msgid "Weekly"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_parameter_weight_weight
+msgid "Weight"
+msgstr ""
+
+#. module: estate
+#: code:addons/estate/models/estate_activity.py:243
+#, python-format
+msgid "Weight value should between 0 and 1"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_upkeep_labour_number_of_day
+msgid "Work Day"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.view_activity_config_form
+msgid "Work Result Norm"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_activity_norm_ratio_base
+msgid "Work Result Ratio"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_activity_norm_qty_base
+msgid "Work Result/Day"
+msgstr ""
+
+#. module: estate
+#: model:ir.model.fields,help:estate.field_estate_upkeep_activity_ratio_quantity_day
+#: model:ir.model.fields,help:estate.field_estate_upkeep_labour_ratio_quantity_day
+msgid "Work result within a work day."
+msgstr ""
+
+#. module: estate
+#: code:addons/estate/models/estate_upkeep.py:502
+#, python-format
+msgid "You are not authorized to approve all upkeep data"
+msgstr ""
+
+#. module: estate
+#: code:addons/estate/models/estate_upkeep.py:1305
+#, python-format
+msgid "You are not authorized to approve upkeep data"
+msgstr ""
+
+#. module: estate
+#: code:addons/estate/models/estate_upkeep.py:478
+#, python-format
+msgid "You are not authorized to confirm all upkeep data"
+msgstr ""
+
+#. module: estate
+#: code:addons/estate/models/estate_upkeep.py:1278
+#, python-format
+msgid "You are not authorized to confirm upkeep data"
+msgstr ""
+
+#. module: estate
+#: code:addons/estate/models/estate_upkeep.py:457
+#, python-format
+msgid "You are not authorized to redraft data"
+msgstr ""
+
+#. module: estate
+#: code:addons/estate/models/estate_upkeep.py:735
+#: code:addons/estate/models/estate_upkeep.py:1178
+#, python-format
+msgid "You must first select a Division!"
+msgstr ""
+
+#. module: estate
+#: code:addons/estate/models/estate_hr.py:111
+#, python-format
+msgid "You should not delete active team within the period."
+msgstr ""
+
+#. module: estate
+#: code:addons/estate/wizard/estate_hr.py:30
+#, python-format
+msgid "You should not move %s to %s.\n"
+"Moving team member only if there is no upkeep record."
+msgstr ""
+
+#. module: estate
+#: code:addons/estate/models/estate_activity.py:194
+#, python-format
+msgid "You should set standard work result/day if attendance code is standard quantity/contract based."
+msgstr ""
+
+#. module: estate
+#: code:addons/estate/models/estate_hr.py:115
+#, python-format
+msgid "You should use archive instead of delete."
+msgstr ""
+
+#. module: estate
+#: model:product.uom,name:estate.product_uom_bag
+msgid "bag"
+msgstr ""
+
+#. module: estate
+#: model:product.uom,name:estate.product_uom_bibit
+msgid "bbt"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.upkeep_activity_view_form
+msgid "currency/unit"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.upkeep_activity_view_form
+msgid "day/unit"
+msgstr ""
+
+#. module: estate
+#: model:ir.model,name:estate.model_estate_activity
+msgid "estate.activity"
+msgstr ""
+
+#. module: estate
+#: model:ir.model,name:estate.model_estate_activity_norm
+msgid "estate.activity.norm"
+msgstr ""
+
+#. module: estate
+#: model:ir.model,name:estate.model_estate_block
+msgid "estate.block"
+msgstr ""
+
+#. module: estate
+#: model:ir.model,name:estate.model_estate_block_parameter
+msgid "estate.block.parameter"
+msgstr ""
+
+#. module: estate
+#: model:ir.model,name:estate.model_estate_block_template
+msgid "estate.block.template"
+msgstr ""
+
+#. module: estate
+#: model:ir.model,name:estate.model_estate_config_settings
+msgid "estate.config.settings"
+msgstr ""
+
+#. module: estate
+#: model:ir.model,name:estate.model_estate_hr_attendance
+msgid "estate.hr.attendance"
+msgstr ""
+
+#. module: estate
+#: model:ir.model,name:estate.model_estate_hr_member
+msgid "estate.hr.member"
+msgstr ""
+
+#. module: estate
+#: model:ir.model,name:estate.model_estate_hr_team
+msgid "estate.hr.team"
+msgstr ""
+
+#. module: estate
+#: model:ir.model,name:estate.model_estate_labour_type
+msgid "estate.labour.type"
+msgstr ""
+
+#. module: estate
+#: model:ir.model,name:estate.model_estate_object
+msgid "estate.object"
+msgstr ""
+
+#. module: estate
+#: model:ir.model,name:estate.model_estate_object_type
+msgid "estate.object.type"
+msgstr ""
+
+#. module: estate
+#: model:ir.model,name:estate.model_estate_operation
+msgid "estate.operation"
+msgstr ""
+
+#. module: estate
+#: model:ir.model,name:estate.model_estate_parameter
+msgid "estate.parameter"
+msgstr ""
+
+#. module: estate
+#: model:ir.model,name:estate.model_estate_parameter_value
+msgid "estate.parameter.value"
+msgstr ""
+
+#. module: estate
+#: model:ir.model,name:estate.model_estate_parameter_weight
+msgid "estate.parameter.weight"
+msgstr ""
+
+#. module: estate
+#: model:ir.model,name:estate.model_estate_planted_year
+msgid "estate.planted.year"
+msgstr ""
+
+#. module: estate
+#: model:ir.model,name:estate.model_estate_stand_hectare
+msgid "estate.stand.hectare"
+msgstr ""
+
+#. module: estate
+#: model:ir.model,name:estate.model_estate_wage
+msgid "estate.wage"
+msgstr ""
+
+#. module: estate
+#: model:product.uom,name:estate.product_uom_hectare
+msgid "ha"
+msgstr ""
+
+#. module: estate
+#: model:product.uom,name:estate.product_uom_kecambah
+msgid "kcb"
+msgstr ""
+
+#. module: estate
+#: model:product.uom,name:estate.product_uom_lubang
+msgid "lbg"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.assistant_daily_report_view_form
+#: model:ir.ui.view,arch_db:estate.estate_division_report_view_form
+#: model:ir.ui.view,arch_db:estate.hr_member_wizard
+#: model:ir.ui.view,arch_db:estate.view_estate_configuration
+msgid "or"
+msgstr ""
+
+#. module: estate
+#: model:product.uom,name:estate.product_uom_pokok
+msgid "pkk (hapus)"
+msgstr ""
+
+#. module: estate
+#: model:ir.model,name:estate.model_report_estate_report_assistant_daily
+msgid "report.estate.report_assistant_daily"
+msgstr ""
+
+#. module: estate
+#: model:ir.model,name:estate.model_report_estate_report_estate_division
+msgid "report.estate.report_estate_division"
+msgstr ""
+
+#. module: estate
+#: model:product.uom,name:estate.product_uom_tp
+msgid "tp"
+msgstr ""
+
+#. module: estate
+#: model:ir.ui.view,arch_db:estate.upkeep_activity_view_form
+msgid "unit/day"
+msgstr ""
+

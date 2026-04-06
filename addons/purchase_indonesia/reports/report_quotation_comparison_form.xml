@@ -1,0 +1,1298 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        <template id="report_quotation_comparison_form_document_1">
+            <t t-call="report.html_container">
+                <t t-foreach="docs" t-as="o">
+           			<t t-call="report.internal_layout">
+	              		<div class="page">
+							<!-- Header -->
+							<div class="row" style="text-align:left;font-size:12pt;">
+								<div class="col-xs-12" >
+									<b>PT.<span t-field="o.company_id.name"/> </b>
+								</div>
+							</div>	
+							<div class="row" style="text-align:center; font-size:12pt;">
+								<div class="col-xs-12" >
+									<b>QUOTATION COMPARISON FORM</b>
+								</div>
+							</div>	
+							<div class="row" style="text-align:center; font-size:10pt;">
+								<div class="col-xs-12" >
+									<b>No. <span t-field="o.complete_name"/> </b>
+								</div>
+								<div class="col-xs-12" >
+									<b>Date : <span t-field="o.date_pp" t-field-options="{&quot;format&quot;: &quot;dd MMMM yyyy&quot;}"/> </b>
+								</div>
+							</div>
+							
+							<!-- Sub Header -->
+							<div class="row">
+								<div class="col-xs-6" style="text-align:left;font-size:10pt;">
+									<b>PP No. &amp; Date : <span t-field="o.origin"/> <span t-field="o.requisition_id.request_id.create_date" t-field-options="{&quot;format&quot;: &quot;dd/MM/yyyy&quot;}"/> </b>
+								</div>
+								<div class="col-xs-6" style="text-align:center;font-size:20pt;color:red;">
+								  	<t t-if="o.requisition_id.request_id.is_confirmation">
+		              					<b>CONFIRMED</b>
+		              				</t>  	
+								</div>
+							</div>
+							
+							<!-- global variabel -->
+							<t t-set="idx" t-value="0"/>
+							<t t-set="vendors" t-value="o.partner_ids"/>
+							<t t-set="vendors_count" t-value="len(vendors)"/>
+							
+							<t t-set="show_vendor1" t-value="0"/>
+							<t t-set="show_vendor2" t-value="0"/>
+							<t t-set="show_vendor3" t-value="0"/>
+							<t t-set="show_vendor4" t-value="0"/>
+							<t t-set="show_vendor5" t-value="0"/>
+							<t t-set="show_vendor6" t-value="0"/>
+							<t t-set="show_vendor7" t-value="0"/>
+							<t t-set="show_vendor8" t-value="0"/>
+							<t t-set="show_vendor9" t-value="0"/>
+							<t t-set="show_vendor10" t-value="0"/>
+							
+							<t t-foreach="o.v_quotation_comparison_line_ids" t-as="l">
+								<t t-if="l.isheader == 2">
+									
+									<!-- loop through vendor -->
+									<t t-foreach="vendors" t-as="i">
+										<t t-if="i.name == l.vendor1">
+											<t t-set="show_vendor1" t-value="1"/>
+										</t>
+										
+										<t t-if="i.name == l.vendor2">
+											<t t-set="show_vendor2" t-value="1"/>
+										</t>
+										<t t-if="i.name == l.vendor3">
+											<t t-set="show_vendor3" t-value="1"/>
+										</t>
+										<t t-if="i.name == l.vendor4">
+											<t t-set="show_vendor4" t-value="1"/>
+										</t>
+										<t t-if="i.name == l.vendor5">
+											<t t-set="show_vendor5" t-value="1"/>
+										</t>
+										<t t-if="i.name == l.vendor6">
+											<t t-set="show_vendor6" t-value="1"/>
+										</t>
+										<t t-if="i.name == l.vendor7">
+											<t t-set="show_vendor7" t-value="1"/>
+										</t>
+										<t t-if="i.name == l.vendor8">
+											<t t-set="show_vendor8" t-value="1"/>
+										</t>
+										<t t-if="i.name == l.vendor9">
+											<t t-set="show_vendor9" t-value="1"/>
+										</t>
+										<t t-if="i.name == l.vendor10">
+											<t t-set="show_vendor10" t-value="1"/>
+										</t>
+									</t>
+								</t>
+							</t>	
+							
+							<div class="row" style="text-align:left;font-size:10pt;">
+							    <style>
+		           			    	table thead { display: table-header-group; }
+									table tr { page-break-inside: avoid; }
+		           			    </style>
+								<table style="border: 1px solid;padding:10px;font-size:10pt;" width="100%">
+									<thead>        
+										<tr class="label_table_header">
+											<th rowspan="3" style="border-right:1px solid;border-bottom:2px solid;height:20px;text-align:center;" valign="center">
+											  No
+											</th>
+											<th rowspan="3" style="border-right:1px solid;border-bottom:2px solid;height:20px;text-align:center;" valign="center">
+											  Material/Item
+											</th>
+											<th rowspan="3" style="border-right:1px solid;border-bottom:2px solid;height:20px;text-align:center;" valign="center">
+											  Qty
+											</th>
+											<th rowspan="3" style="border-right:1px solid;border-bottom:2px solid;height:20px;text-align:center;" valign="center">
+											  Sat
+											</th>
+											<th t-att="{'colspan': vendors_count}" style="border-right:1px solid;border-bottom:1 solid;text-align:center;" valign="center">
+											  VENDOR
+											</th>
+											<th rowspan="3" style="border-bottom:2px solid;height:20px;text-align:center;" valign="center">
+											  Keterangan
+											</th>
+										</tr>
+										<tr class="label_table_header">
+											<t t-foreach="o.v_quotation_comparison_line_ids" t-as="l">
+												<t t-if="l.isheader == 2">
+													
+													<t t-if="show_vendor1 == 1">
+														<th style="border-right:1px solid;border-bottom:1px solid;height:20px;text-align:center;"  valign="center">
+															<span t-field="l.vendor1"/>
+														</th>
+													</t>    		    
+													
+													<t t-if="show_vendor2 == 1">	
+														<th style="border-right:1px solid;border-bottom:1px solid;height:20px;text-align:center;"  valign="center">
+															<span t-field="l.vendor2"/>
+														</th>
+													</t>    		    
+													
+													<t t-if="show_vendor3 == 1">
+														<th style="border-right:1px solid;border-bottom:1px solid;height:20px;text-align:center;"  valign="center">
+															<span t-field="l.vendor3"/>
+														</th>
+													</t>    		    
+													
+													<t t-if="show_vendor4 == 1">
+														<th style="border-right:1px solid;border-bottom:1px solid;height:20px;text-align:center;"  valign="center">
+															<span t-field="l.vendor4"/>
+														</th>
+													</t>    		    
+													
+													<t t-if="show_vendor5 == 1">
+														<th style="border-right:1px solid;border-bottom:1px solid;height:20px;text-align:center;"  valign="center">
+															<span t-field="l.vendor5"/>
+														</th>
+													</t>    		    
+													
+													<t t-if="show_vendor6 == 1">
+														<th style="border-right:1px solid;border-bottom:1px solid;height:20px;text-align:center;"  valign="center">
+															<span t-field="l.vendor6"/>
+														</th>
+													</t>    		    
+													
+													<t t-if="show_vendor7 == 1">
+														<th style="border-right:1px solid;border-bottom:1px solid;height:20px;text-align:center;"  valign="center">
+															<span t-field="l.vendor7"/>
+														</th>
+													</t>    		    
+													
+													<t t-if="show_vendor8 == 1">
+														<th style="border-right:1px solid;border-bottom:1px solid;height:20px;text-align:center;"  valign="center">
+															<span t-field="l.vendor8"/>
+														</th>
+													</t>    		    
+													
+													<t t-if="show_vendor9 == 1">
+														<th style="border-right:1px solid;border-bottom:1px solid;height:20px;text-align:center;"  valign="center">
+															<span t-field="l.vendor9"/>
+														</th>
+													</t>    		    
+													
+													<t t-if="show_vendor10 == 1">
+														<th style="border-right:1px solid;border-bottom:1px solid;height:20px;text-align:center;"  valign="center">
+															<span t-field="l.vendor10"/>
+														</th>
+													</t>
+												</t>
+											</t>
+										</tr>
+										<tr class="label_table_header">
+											<t t-if="show_vendor1 == 1">
+												<th style="border-right:1px solid;border-bottom:2px solid;height:20px;text-align:center;"  valign="center">
+												  Unit Price (Rp)
+												</th>
+											</t>
+											
+											<t t-if="show_vendor2 == 1">
+												<th style="border-right:1px solid;border-bottom:2px solid;height:20px;text-align:center;"  valign="center">
+												  Unit Price (Rp)
+												</th>
+											</t>
+											
+											<t t-if="show_vendor3 == 1">
+												<th style="border-right:1px solid;border-bottom:2px solid;height:20px;text-align:center;"  valign="center">
+												  Unit Price (Rp)
+												</th>
+											</t>
+											
+											<t t-if="show_vendor4 == 1">
+												<th style="border-right:1px solid;border-bottom:2px solid;height:20px;text-align:center;"  valign="center">
+												  Unit Price (Rp)
+												</th>
+											</t>
+											
+											<t t-if="show_vendor5 == 1">
+												<th style="border-right:1px solid;border-bottom:2px solid;height:20px;text-align:center;"  valign="center">
+												  Unit Price (Rp)
+												</th>
+											</t>
+											
+											<t t-if="show_vendor6 == 1">
+												<th style="border-right:1px solid;border-bottom:2px solid;height:20px;text-align:center;"  valign="center">
+												  Unit Price (Rp)
+												</th>
+											</t>
+											
+											<t t-if="show_vendor7 == 1">
+												<th style="border-right:1px solid;border-bottom:2px solid;height:20px;text-align:center;"  valign="center">
+												  Unit Price (Rp)
+												</th>
+											</t>
+											
+											<t t-if="show_vendor8 == 1">
+												<th style="border-right:1px solid;border-bottom:2px solid;height:20px;text-align:center;"  valign="center">
+												  Unit Price (Rp)
+												</th>
+											</t>
+											
+											<t t-if="show_vendor9 == 1">
+												<th style="border-right:1px solid;border-bottom:2px solid;height:20px;text-align:center;"  valign="center">
+												  Unit Price (Rp)
+												</th>
+											</t>
+											
+											<t t-if="show_vendor10 == 1">
+												<th style="border-right:1px solid;border-bottom:2px solid;height:20px;text-align:center;"  valign="center">
+												  Unit Price (Rp)
+												</th>
+											</t>
+										</tr>
+									</thead>
+									<tbody>
+										<t t-foreach="o.v_quotation_comparison_line_ids" t-as="l">
+											<t t-if="l.isheader > 2">
+												<t t-set="idx" t-value="idx+1"/>   	
+												<tr>
+													<t t-if="l.isheader == 3">
+														<td style="border-right:1px solid;border-bottom:1px solid;height:20px;" align="center"  valign="center">
+															<span t-esc="idx"/>
+														</td>
+														<td style="border-right:1px solid;border-bottom:1px solid;height:20px;" valign="center">
+															<span t-field="l.product_id.name"/>
+														</td>
+														<td style="border-right:1px solid;border-bottom:1px solid;height:20px;" align="right"  valign="center">
+															<span t-field="l.qty_request"/>
+														</td>
+														<td style="border-right:1px solid;border-bottom:1px solid;height:20px;" align="center"  valign="center">
+															<span t-field="l.product_uom"/>
+														</td>
+														
+														<t t-if="show_vendor1 == 1">
+															<td style="border-right:1px solid;border-bottom:1px solid;height:20px;" align="right"  valign="center">
+															   	<t t-if="l.vendor1 is not False">
+																   	<t t-if=" '*' in l.vendor1">
+																   	    <b><span t-field="l.vendor1"/></b>
+																  	</t> 	
+																	<t t-if=" '*' not in l.vendor1">
+																   	    <span t-field="l.vendor1"/>
+																  	</t>
+															  	</t> 
+															</td>
+														</t>
+														
+														<t t-if="show_vendor2 == 1">
+															<td style="border-right:1px solid;border-bottom:1px solid;height:20px;" align="right"  valign="center">
+															    <t t-if="l.vendor2 is not False">
+																    <t t-if=" '*' in l.vendor2">
+																   	    <b><span t-field="l.vendor2"/></b>
+																  	</t> 	
+																	<t t-if=" '*' not in l.vendor2">
+																   	    <span t-field="l.vendor2"/>
+																  	</t>
+															  	</t> 
+															</td>
+														</t>
+														
+														<t t-if="show_vendor3 == 1">
+															<td style="border-right:1px solid;border-bottom:1px solid;height:20px;" align="right"  valign="center">
+															   	<t t-if="l.vendor3 is not False">
+																   	<t t-if=" '*' in l.vendor3">
+																   	    <b><span t-field="l.vendor3"/></b>
+																  	</t> 	
+																	<t t-if=" '*' not in l.vendor3">
+																   	    <span t-field="l.vendor3"/>
+																  	</t>
+															  	</t>
+															</td>
+														</t>
+														
+														<t t-if="show_vendor4 == 1">
+															<td style="border-right:1px solid;border-bottom:1px solid;height:20px;" align="right"  valign="center">
+															    <t t-if="l.vendor4 is not False">
+																    <t t-if=" '*' in l.vendor4">
+																   	    <b><span t-field="l.vendor4"/></b>
+																  	</t> 	
+																	<t t-if=" '*' not in l.vendor4">
+																   	    <span t-field="l.vendor4"/>
+																  	</t>
+															  	</t>
+															</td>
+														</t>
+														
+														<t t-if="show_vendor5 == 1">
+															<td style="border-right:1px solid;border-bottom:1px solid;height:20px;" align="right"  valign="center">
+															    <t t-if="l.vendor5 is not False">
+																    <t t-if=" '*' in l.vendor5">
+																   	    <b><span t-field="l.vendor5"/></b>
+																  	</t> 	
+																	<t t-if=" '*' not in l.vendor5">
+																   	    <span t-field="l.vendor5"/>
+																  	</t>
+															  	</t>
+															</td>
+														</t>
+														
+														<t t-if="show_vendor6 == 1">
+															<td style="border-right:1px solid;border-bottom:1px solid;height:20px;" align="right"  valign="center">
+															    <t t-if="l.vendor6 is not False">
+																    <t t-if=" '*' in l.vendor6">
+																   	    <b><span t-field="l.vendor6"/></b>
+																  	</t> 	
+																	<t t-if=" '*' not in l.vendor6">
+																   	    <span t-field="l.vendor6"/>
+																  	</t>
+															  	</t>
+															</td>
+														</t>
+														
+														<t t-if="show_vendor7 == 1">
+															<td style="border-right:1px solid;border-bottom:1px solid;height:20px;" align="right"  valign="center">
+															    <t t-if="l.vendor7 is not False">
+																    <t t-if=" '*' in l.vendor7">
+																   	    <b><span t-field="l.vendor7"/></b>
+																  	</t> 	
+																	<t t-if=" '*' not in l.vendor7">
+																   	    <span t-field="l.vendor7"/>
+																  	</t>
+															  	</t>
+															</td>
+														</t>
+														
+														<t t-if="show_vendor8 == 1">
+															<td style="border-right:1px solid;border-bottom:1px solid;height:20px;" align="right"  valign="center">
+															    <t t-if="l.vendor8 is not False">
+																    <t t-if=" '*' in l.vendor8">
+																   	    <b><span t-field="l.vendor8"/></b>
+																  	</t> 	
+																	<t t-if=" '*' not in l.vendor8">
+																   	    <span t-field="l.vendor8"/>
+																  	</t>
+															  	</t>
+															</td>
+														</t>
+														
+														<t t-if="show_vendor9 == 1">
+															<td style="border-right:1px solid;border-bottom:1px solid;height:20px;" align="right"  valign="center">
+															    <t t-if="l.vendor9 is not False">
+																    <t t-if=" '*' in l.vendor9">
+																   	    <b><span t-field="l.vendor9"/></b>
+																  	</t> 	
+																	<t t-if=" '*' not in l.vendor9">
+																   	    <span t-field="l.vendor9"/>
+																  	</t>
+															  	</t>
+															</td>
+														</t>
+														
+														<t t-if="show_vendor10 == 1">
+															<td style="border-right:1px solid;border-bottom:1px solid;height:20px;" align="right"  valign="center">
+															    <t t-if="l.vendor10 is not False">
+																    <t t-if=" '*' in l.vendor10">
+																   	    <b><span t-field="l.vendor10"/></b>
+																  	</t> 	
+																	<t t-if=" '*' not in l.vendor10">
+																   	    <span t-field="l.vendor10"/>
+																  	</t>
+															  	</t>
+															</td>
+														</t>
+														
+														<td style="border-bottom:1px solid;height:20px;"  valign="center">
+															&#160;<!-- <span t-field="l.po_des_all_name"/> -->
+														</td>
+													</t>
+													<t t-if="l.isheader == 4">
+														<td style="border-right:1px solid;border-bottom:1px solid;border-top:2px solid;height:20px;" colspan="4"  valign="center">
+															Subtotal
+														</td>
+														
+														<t t-if="show_vendor1 == 1">
+															<td style="border-right:1px solid;border-bottom:1px solid;border-top:2px solid;height:20px;" align="right"  valign="center">
+																<span t-field="l.vendor1"/>
+															</td>
+														</t>
+														
+														<t t-if="show_vendor2 == 1">
+															<td style="border-right:1px solid;border-bottom:1px solid;border-top:2px solid;height:20px;" align="right"  valign="center">
+																<span t-field="l.vendor2"/>
+															</td>
+														</t>
+														
+														<t t-if="show_vendor3 == 1">
+															<td style="border-right:1px solid;border-bottom:1px solid;border-top:2px solid;height:20px;" align="right"  valign="center">
+																<span t-field="l.vendor3"/>
+															</td>
+														</t>
+														
+														<t t-if="show_vendor4 == 1">
+															<td style="border-right:1px solid;border-bottom:1px solid;border-top:2px solid;height:20px;" align="right"  valign="center">
+																<span t-field="l.vendor4"/>
+															</td>
+														</t>
+														
+														<t t-if="show_vendor5 == 1">
+															<td style="border-right:1px solid;border-bottom:1px solid;border-top:2px solid;height:20px;" align="right"  valign="center">
+																<span t-field="l.vendor5"/>
+															</td>
+														</t>
+														
+														<t t-if="show_vendor6 == 1">
+															<td style="border-right:1px solid;border-bottom:1px solid;border-top:2px solid;height:20px;" align="right"  valign="center">
+																<span t-field="l.vendor6"/>
+															</td>
+														</t>
+														
+														<t t-if="show_vendor7 == 1">
+															<td style="border-right:1px solid;border-bottom:1px solid;border-top:2px solid;height:20px;" align="right"  valign="center">
+																<span t-field="l.vendor7"/>
+															</td>
+														</t>
+														
+														<t t-if="show_vendor8 == 1">
+															<td style="border-right:1px solid;border-bottom:1px solid;border-top:2px solid;height:20px;" align="right"  valign="center">
+																<span t-field="l.vendor8"/>
+															</td>
+														</t>
+														
+														<t t-if="show_vendor9 == 1">
+															<td style="border-right:1px solid;border-bottom:1px solid;border-top:2px solid;height:20px;" align="right"  valign="center">
+																<span t-field="l.vendor9"/>
+															</td>
+														</t>
+														
+														<t t-if="show_vendor10 == 1">
+															<td style="border-right:1px solid;border-bottom:1px solid;border-top:2px solid;height:20px;" align="right"  valign="center">
+																<span t-field="l.vendor10"/>
+															</td>
+														</t>
+														
+														<td style="border-bottom:1px solid;border-top:2px solid;height:20px;">
+															<span t-field="l.po_des_all_name"/>
+														</td>
+													</t>
+													<t t-if="l.isheader == 5">
+														<td style="border-right:1px solid;border-bottom:1px solid;height:20px;" colspan="4"  valign="center">
+															Tax %
+														</td>
+														<t t-if="show_vendor1 == 1">
+															<td style="border-right:1px solid;border-bottom:1px solid;height:20px;" align="right"  valign="center">
+																<span t-field="l.vendor1"/>
+															</td>
+														</t>
+														
+														<t t-if="show_vendor2 == 1">
+															<td style="border-right:1px solid;border-bottom:1px solid;height:20px;" align="right"  valign="center">
+																<span t-field="l.vendor2"/>
+															</td>
+														</t>
+														
+														<t t-if="show_vendor3 == 1">	
+															<td style="border-right:1px solid;border-bottom:1px solid;height:20px;" align="right"  valign="center">
+																<span t-field="l.vendor3"/>
+															</td>
+														</t>
+														
+														<t t-if="show_vendor4 == 1">
+															<td style="border-right:1px solid;border-bottom:1px solid;height:20px;" align="right"  valign="center">
+																<span t-field="l.vendor4"/>
+															</td>
+														</t>
+														
+														<t t-if="show_vendor5 == 1">
+															<td style="border-right:1px solid;border-bottom:1px solid;height:20px;" align="right"  valign="center">
+																<span t-field="l.vendor5"/>
+															</td>
+														</t>
+														
+														<t t-if="show_vendor6 == 1">
+															<td style="border-right:1px solid;border-bottom:1px solid;height:20px;" align="right"  valign="center">
+																<span t-field="l.vendor6"/>
+															</td>
+														</t>
+														
+														<t t-if="show_vendor7 == 1">
+															<td style="border-right:1px solid;border-bottom:1px solid;height:20px;" align="right"  valign="center">
+																<span t-field="l.vendor7"/>
+															</td>
+														</t>
+														
+														<t t-if="show_vendor8 == 1">
+															<td style="border-right:1px solid;border-bottom:1px solid;height:20px;" align="right"  valign="center">
+																<span t-field="l.vendor8"/>
+															</td>
+														</t>
+														
+														<t t-if="show_vendor9 == 1">
+															<td style="border-right:1px solid;border-bottom:1px solid;height:20px;" align="right"  valign="center">
+																<span t-field="l.vendor9"/>
+															</td>
+														</t>
+														
+														<t t-if="show_vendor10 == 1">
+															<td style="border-right:1px solid;border-bottom:1px solid;height:20px;" align="right"  valign="center">
+																<span t-field="l.vendor10"/>
+															</td>
+														</t>
+																
+														<td style="border-bottom:1px solid;height:20px;"  valign="center">
+															<span t-field="l.po_des_all_name"/>
+														</td>
+													</t>
+													<t t-if="l.isheader == 6">
+														<td style="border-right:1px solid;border-bottom:2px solid;height:20px;" colspan="4"  valign="center">
+															GRAND TOTAL
+														</td>
+														<t t-if="show_vendor1 == 1">
+															<td style="border-right:1px solid;border-bottom:2px solid;height:20px;" align="right"  valign="center">
+																<span t-field="l.vendor1"/>
+															</td>
+														</t>
+														
+														<t t-if="show_vendor2 == 1">
+															<td style="border-right:1px solid;border-bottom:2px solid;height:20px;" align="right"  valign="center">
+																<span t-field="l.vendor2"/>
+															</td>
+														</t>
+														
+														<t t-if="show_vendor3 == 1">
+															<td style="border-right:1px solid;border-bottom:2px solid;height:20px;" align="right"  valign="center">
+																<span t-field="l.vendor3"/>
+															</td>
+														</t>
+														
+														<t t-if="show_vendor4 == 1">
+															<td style="border-right:1px solid;border-bottom:2px solid;height:20px;" align="right"  valign="center">
+																<span t-field="l.vendor4"/>
+															</td>
+														</t>
+														
+														<t t-if="show_vendor5 == 1">
+															<td style="border-right:1px solid;border-bottom:2px solid;height:20px;" align="right"  valign="center">
+																<span t-field="l.vendor5"/>
+															</td>
+														</t>
+														
+														<t t-if="show_vendor6 == 1">
+															<td style="border-right:1px solid;border-bottom:2px solid;height:20px;" align="right"  valign="center">
+																<span t-field="l.vendor6"/>
+															</td>
+														</t>
+														
+														<t t-if="show_vendor7 == 1">
+															<td style="border-right:1px solid;border-bottom:2px solid;height:20px;" align="right"  valign="center">
+																<span t-field="l.vendor7"/>
+															</td>
+														</t>
+														
+														<t t-if="show_vendor8 == 1">
+															<td style="border-right:1px solid;border-bottom:2px solid;height:20px;" align="right"  valign="center">
+																<span t-field="l.vendor8"/>
+															</td>
+														</t>
+														
+														<t t-if="show_vendor9 == 1">
+															<td style="border-right:1px solid;border-bottom:2px solid;height:20px;" align="right"  valign="center">
+																<span t-field="l.vendor9"/>
+															</td>
+														</t>
+														
+														<t t-if="show_vendor10 == 1">
+															<td style="border-right:1px solid;border-bottom:2px solid;height:20px;" align="right"  valign="center">
+																<span t-field="l.vendor10"/>
+															</td>
+														</t>
+															
+														<td style="border-bottom:2px solid;height:20px;"  valign="center">
+															<span t-field="l.po_des_all_name"/>
+														</td>
+													</t>
+													<t t-if="l.isheader == 7">
+														<td style="border-bottom:1px solid;height:20px;" colspan="2"  valign="center">
+															&#160;
+														</td>
+														<td style="border-right:1px solid;border-bottom:1px solid;height:20px;" colspan="2"  valign="center">
+															TOP
+														</td>
+														<t t-if="show_vendor1 == 1">
+															<td style="border-right:1px solid;border-bottom:1px solid;height:20px;" align="center" valign="center">
+																<span t-field="l.vendor1"/>
+															</td>
+														</t>
+														
+														<t t-if="show_vendor2 == 1">
+															<td style="border-right:1px solid;border-bottom:1px solid;height:20px;" align="center" valign="center">
+																<span t-field="l.vendor2"/>
+															</td>
+														</t>
+														
+														<t t-if="show_vendor3 == 1">
+															<td style="border-right:1px solid;border-bottom:1px solid;height:20px;" align="center" valign="center">
+																<span t-field="l.vendor3"/>
+															</td>
+														</t>
+														
+														<t t-if="show_vendor4 == 1">
+															<td style="border-right:1px solid;border-bottom:1px solid;height:20px;" align="center" valign="center">
+																<span t-field="l.vendor4"/>
+															</td>
+														</t>
+														
+														<t t-if="show_vendor5 == 1">
+															<td style="border-right:1px solid;border-bottom:1px solid;height:20px;" align="center" valign="center">
+																<span t-field="l.vendor5"/>
+															</td>
+														</t>
+														
+														<t t-if="show_vendor6 == 1">
+															<td style="border-right:1px solid;border-bottom:1px solid;height:20px;" align="center" valign="center">
+																<span t-field="l.vendor6"/>
+															</td>
+														</t>
+														
+														<t t-if="show_vendor7 == 1">
+															<td style="border-right:1px solid;border-bottom:1px solid;height:20px;" align="center" valign="center">
+																<span t-field="l.vendor7"/>
+															</td>
+														</t>
+														
+														<t t-if="show_vendor8 == 1">
+															<td style="border-right:1px solid;border-bottom:1px solid;height:20px;" align="center" valign="center">
+																<span t-field="l.vendor8"/>
+															</td>
+														</t>
+														
+														<t t-if="show_vendor9 == 1">
+															<td style="border-right:1px solid;border-bottom:1px solid;height:20px;" align="center" valign="center">
+																<span t-field="l.vendor9"/>
+															</td>
+														</t>
+														
+														<t t-if="show_vendor10 == 1">
+															<td style="border-right:1px solid;border-bottom:1px solid;height:20px;" align="center" valign="center">
+																<span t-field="l.vendor10"/>
+															</td>
+														</t>
+															
+														<td style="border-bottom:1px solid;height:20px;">
+															<span t-field="l.po_des_all_name"/>
+														</td>
+													</t>
+													<t t-if="l.isheader == 8">
+														<td style="border-bottom:1px solid;height:20px;" colspan="2">
+															&#160;
+														</td>
+														<td style="border-right:1px solid;border-bottom:1px solid;height:20px;" colspan="2">
+															Delivery
+														</td>
+														<t t-if="show_vendor1 == 1">
+															<td style="border-right:1px solid;border-bottom:1px solid;height:20px;" align="center" valign="center">
+																<span t-field="l.vendor1"/>
+															</td>
+														</t>
+														
+														<t t-if="show_vendor2 == 1">
+															<td style="border-right:1px solid;border-bottom:1px solid;height:20px;" align="center" valign="center">
+																<span t-field="l.vendor2"/>
+															</td>
+														</t>
+														
+														<t t-if="show_vendor3 == 1">
+															<td style="border-right:1px solid;border-bottom:1px solid;height:20px;" align="center" valign="center">
+																<span t-field="l.vendor3"/>
+															</td>
+														</t>
+														
+														<t t-if="show_vendor4 == 1">
+															<td style="border-right:1px solid;border-bottom:1px solid;height:20px;" align="center" valign="center">
+																<span t-field="l.vendor4"/>
+															</td>
+														</t>
+														
+														<t t-if="show_vendor5 == 1">
+															<td style="border-right:1px solid;border-bottom:1px solid;height:20px;" align="center" valign="center">
+																<span t-field="l.vendor5"/>
+															</td>
+														</t>
+														
+														<t t-if="show_vendor6 == 1">
+															<td style="border-right:1px solid;border-bottom:1px solid;height:20px;" align="center" valign="center">
+																<span t-field="l.vendor6"/>
+															</td>
+														</t>
+														
+														<t t-if="show_vendor7 == 1">
+															<td style="border-right:1px solid;border-bottom:1px solid;height:20px;" align="center" valign="center">
+																<span t-field="l.vendor7"/>
+															</td>
+														</t>
+														
+														<t t-if="show_vendor8 == 1">
+															<td style="border-right:1px solid;border-bottom:1px solid;height:20px;" align="center" valign="center">
+																<span t-field="l.vendor8"/>
+															</td>
+														</t>
+														
+														<t t-if="show_vendor9 == 1">
+															<td style="border-right:1px solid;border-bottom:1px solid;height:20px;" align="center" valign="center">
+																<span t-field="l.vendor9"/>
+															</td>
+														</t>
+														
+														<t t-if="show_vendor10 == 1">
+															<td style="border-right:1px solid;border-bottom:1px solid;height:20px;" align="center" valign="center">
+																<span t-field="l.vendor10"/>
+															</td>
+														</t>
+														
+														<td style="border-bottom:1px solid;height:20px;">
+															<span t-field="l.po_des_all_name"/>
+														</td>
+													</t>
+													<t t-if="l.isheader == 9">
+														<td style="border-bottom:1px solid;height:20px;" colspan="2">
+															&#160;
+														</td>
+														<td style="border-right:1px solid;border-bottom:1px solid;height:20px;" colspan="2">
+															Incoterm
+														</td>
+														<t t-if="show_vendor1 == 1">
+															<td style="border-right:1px solid;border-bottom:1px solid;height:20px;" align="center" valign="center">
+																<span t-field="l.vendor1"/>
+															</td>
+														</t>
+														
+														<t t-if="show_vendor2 == 1">
+															<td style="border-right:1px solid;border-bottom:1px solid;height:20px;" align="center" valign="center">
+																<span t-field="l.vendor2"/>
+															</td>
+														</t>
+														
+														<t t-if="show_vendor3 == 1">
+															<td style="border-right:1px solid;border-bottom:1px solid;height:20px;" align="center" valign="center">
+																<span t-field="l.vendor3"/>
+															</td>
+														</t>
+														
+														<t t-if="show_vendor4 == 1">
+															<td style="border-right:1px solid;border-bottom:1px solid;height:20px;" align="center" valign="center">
+																<span t-field="l.vendor4"/>
+															</td>
+														</t>
+														
+														<t t-if="show_vendor5 == 1">
+															<td style="border-right:1px solid;border-bottom:1px solid;height:20px;" align="center" valign="center">
+																<span t-field="l.vendor5"/>
+															</td>
+														</t>
+														
+														<t t-if="show_vendor6 == 1">
+															<td style="border-right:1px solid;border-bottom:1px solid;height:20px;" align="center" valign="center">
+																<span t-field="l.vendor6"/>
+															</td>
+														</t>
+														
+														<t t-if="show_vendor7 == 1">
+															<td style="border-right:1px solid;border-bottom:1px solid;height:20px;" align="center" valign="center">
+																<span t-field="l.vendor7"/>
+															</td>
+														</t>
+														
+														<t t-if="show_vendor8 == 1">
+															<td style="border-right:1px solid;border-bottom:1px solid;height:20px;" align="center" valign="center">
+																<span t-field="l.vendor8"/>
+															</td>
+														</t>
+														
+														<t t-if="show_vendor9 == 1">
+															<td style="border-right:1px solid;border-bottom:1px solid;height:20px;" align="center" valign="center">
+																<span t-field="l.vendor9"/>
+															</td>
+														</t>
+														
+														<t t-if="show_vendor10 == 1">
+															<td style="border-right:1px solid;border-bottom:1px solid;height:20px;" align="center" valign="center">
+																<span t-field="l.vendor10"/>
+															</td>
+														</t>
+														
+														<td style="border-bottom:1px solid;height:20px;" valign="center">
+															<span t-field="l.po_des_all_name"/>
+														</td>
+													</t>
+												</tr>
+											</t>
+										</t>
+									</tbody>	
+								</table>
+								<!--Remarks-->
+								<table width="100%" class="noborder" style="text-align:left;font-size:10pt;">
+									<tr>
+										<td colspan="6" class="noborder"> Recommendation/Remarks</td>
+									</tr>
+									<tr>
+										<td class="noborder">
+											<span t-field="o.remarks"/>
+										</td>
+									</tr>
+								</table>
+							</div>
+
+							<!-- Tanda Tangan -->
+							<!-- 
+							<div class="row">
+								<div class="col-xs-12">	
+									<table width="100%" class="noborder">
+										<tr>
+											<td colspan="2" class="noborder" style="text-align:left;font-size:10pt;">
+											  Proposed By
+											</td>
+											<td colspan="4" class="noborder" style="text-align:left;font-size:10pt;">
+											  Approved By
+											</td>
+										</tr>
+										<tr>
+											<td class="noborder" style="text-align:left;font-size:10pt;">
+												<t t-foreach="o.message_ids" t-as="mids">
+													<t t-foreach="mids.tracking_value_ids" t-as="mids_tracking">
+														<t t-if="mids_tracking.field == 'state' and mids_tracking.old_value_char == 'Draft'">
+															Pengaju
+														</t>
+													</t>
+												</t>
+											</td>
+											<td class="noborder" style="text-align:left;font-size:10pt;">
+												<t t-foreach="o.message_ids" t-as="mids">
+													<t t-foreach="mids.tracking_value_ids" t-as="mids_tracking">
+														<t t-if="mids_tracking.field == 'state' and mids_tracking.old_value_char == 'Draft'">
+															<u>
+																<span t-field="mids.author_id"/>&#160;
+															</u>
+															<br/>
+																<span t-field="mids.date"/>&#160;
+															[
+																<span t-field="mids_tracking.old_value_char"/>&#160;to
+																<span t-field="mids_tracking.new_value_char"/>
+															]
+														</t>
+													</t>
+												</t>
+											</td>
+											<td class="noborder" style="text-align:left;font-size:10pt;">
+												<t t-foreach="o.message_ids" t-as="mids">
+													<t t-foreach="mids.tracking_value_ids" t-as="mids_tracking">
+														<t t-if="mids_tracking.field == 'state' and mids_tracking.old_value_char == 'Approval Head of the Representative Office'">
+															RO Head
+														</t>
+													</t>
+												</t>	
+											</td>
+											<td class="noborder" style="text-align:left;font-size:10pt;">
+												 <t t-foreach="o.message_ids" t-as="mids">
+													<t t-foreach="mids.tracking_value_ids" t-as="mids_tracking">
+														<t t-if="mids_tracking.field == 'state' and mids_tracking.old_value_char == 'Approval Head of the Representative Office'">
+															<u>
+																<span t-field="mids.author_id"/>&#160;
+															</u>
+															<br/>
+																<span t-field="mids.date"/>&#160;
+															[
+																<span t-field="mids_tracking.old_value_char"/>&#160;to
+																<span t-field="mids_tracking.new_value_char"/>
+															]
+														</t>
+													</t>
+												</t>
+											</td>
+											
+											<t t-set="is_director_approval" t-value="0"/>
+											<t t-foreach="o.message_ids" t-as="mids">
+												<t t-foreach="mids.tracking_value_ids" t-as="mids_tracking">
+												    <t t-if="mids_tracking.field == 'state' and (mids_tracking.old_value_char == 'Approval President Director' and (mids_tracking.new_value_char == 'Done' or mids_tracking.new_value_char == 'selesai'))">
+													    <t t-set="is_director_approval" t-value="1"/>
+												    </t>
+												</t>
+											</t>
+											
+											<td class="noborder" style="text-align:left;font-size:10pt;">
+												<t t-foreach="o.message_ids" t-as="mids">
+													<t t-foreach="mids.tracking_value_ids" t-as="mids_tracking">
+														<t t-if="mids_tracking.field == 'state' and mids_tracking.old_value_char == 'Approval Director'">
+															Director
+														</t>
+													</t>
+												</t>
+											</td>
+											<td class="noborder" style="text-align:left;font-size:10pt;">
+												<t t-foreach="o.message_ids" t-as="mids">
+													<t t-foreach="mids.tracking_value_ids" t-as="mids_tracking">
+														<t t-if="mids_tracking.field == 'state' and mids_tracking.old_value_char == 'Approval Director'">
+															<u>
+																<span t-field="mids.author_id"/>&#160;
+															</u>
+															<br/>
+																<span t-field="mids.date"/>&#160;
+															[
+																<span t-field="mids_tracking.old_value_char"/>&#160;to
+																<span t-field="mids_tracking.new_value_char"/>
+															]
+														</t>
+													</t>
+												</t>
+											</td>
+										</tr>
+										<tr>
+											<td colspan="2" class="noborder" style="text-align:left;font-size:10pt;">
+												&#160;
+											</td>
+											<td class="noborder" style="text-align:left;font-size:10pt;">
+												<t t-foreach="o.message_ids" t-as="mids">
+													<t t-foreach="mids.tracking_value_ids" t-as="mids_tracking">
+														<t t-if="mids_tracking.field == 'state' and mids_tracking.old_value_char == 'Approval Finance'">
+															Proc &amp; Log Div Head
+														</t>
+													</t>
+												</t>
+											</td>
+											<td class="noborder" style="text-align:left;font-size:10pt;">
+												<t t-foreach="o.message_ids" t-as="mids">
+													<t t-foreach="mids.tracking_value_ids" t-as="mids_tracking">
+														<t t-if="mids_tracking.field == 'state' and mids_tracking.old_value_char == 'Approval Finance'">
+															<u>
+																<span t-field="mids.author_id"/>&#160;
+															</u>
+															<br/>
+																<span t-field="mids.date"/>&#160;
+															[
+																<span t-field="mids_tracking.old_value_char"/>&#160;to
+																<span t-field="mids_tracking.new_value_char"/>
+															]
+														</t>
+													</t>
+												</t>
+											</td>
+											
+											<t t-foreach="o.message_ids" t-as="mids">
+												<t t-foreach="mids.tracking_value_ids" t-as="mids_tracking">
+													<t t-if="mids_tracking.field == 'state' and mids_tracking.old_value_char == 'Approval Director'">
+														<t t-if="is_director_approval == 0">
+													    	<td style="border-right: 1px solid; border-left: 1px solid; border-top: 1px solid; text-align:center;font-size:10pt;" colspan="2">
+							                                    Disetujui oleh President Director
+															</td>   
+													    </t>
+													</t>
+												</t>
+											</t>
+											<t t-if="is_director_approval == 1">		    
+												<td class="noborder" style="text-align:left;font-size:10pt;">
+													<t t-foreach="o.message_ids" t-as="mids">
+														<t t-foreach="mids.tracking_value_ids" t-as="mids_tracking">
+															<t t-if="mids_tracking.field == 'state' and mids_tracking.old_value_char == 'Approval President Director'">
+																President Director
+															</t>
+														</t>
+													</t>
+												</td>
+												<td class="noborder" style="text-align:left;font-size:10pt;">
+													<t t-foreach="o.message_ids" t-as="mids">
+														<t t-foreach="mids.tracking_value_ids" t-as="mids_tracking">
+															<t t-if="mids_tracking.field == 'state' and mids_tracking.old_value_char == 'Approval President Director'">
+																<u>
+																	<span t-field="mids.author_id"/>&#160;
+																</u>
+																<br/>
+																	<span t-field="mids.date"/>&#160;
+																[
+																	<span t-field="mids_tracking.old_value_char"/>&#160;to
+																	<span t-field="mids_tracking.new_value_char"/>
+																]
+															</t>
+														</t>
+													</t>
+												</td>
+											</t>
+										</tr>
+										<tr>
+											<td colspan="2" class="noborder" style="text-align:left;font-size:10pt;">
+												&#160;
+											</td>
+											<td class="noborder" style="text-align:left;font-size:10pt;">
+												<t t-foreach="o.message_ids" t-as="mids">
+													<t t-foreach="mids.tracking_value_ids" t-as="mids_tracking">
+														<t t-if="mids_tracking.field == 'state' and mids_tracking.old_value_char == 'Approval GM Finance'">
+															Finance Div Head
+														</t>
+													</t>
+												</t>
+											</td>
+											<td class="noborder" style="text-align:left;font-size:10pt;">
+												<t t-foreach="o.message_ids" t-as="mids">
+													<t t-foreach="mids.tracking_value_ids" t-as="mids_tracking">
+														<t t-if="mids_tracking.field == 'state' and mids_tracking.old_value_char == 'Approval GM Finance'">
+															<u>
+																<span t-field="mids.author_id"/>&#160;
+															</u>
+															<br/>
+																<span t-field="mids.date"/>&#160;
+															[
+																<span t-field="mids_tracking.old_value_char"/>&#160;to
+																<span t-field="mids_tracking.new_value_char"/>
+															]
+														</t>
+													</t>
+												</t>
+											</td>
+											<t t-foreach="o.message_ids" t-as="mids">
+												<t t-foreach="mids.tracking_value_ids" t-as="mids_tracking">
+													<t t-if="mids_tracking.field == 'state' and mids_tracking.old_value_char == 'Approval Director'">
+														<t t-if="is_director_approval == 0">
+													    	<td style="border-right: 1px solid; border-left: 1px solid; border-bottom: 1px solid; text-align:center;font-size:10pt;" colspan="2">
+							                                    <br/>
+							                                    <br/>
+							                                    <br/>
+							                                    <u>
+															        &#160;Stanley Atmadja&#160;
+																</u>
+																<br/>
+																	&#160;President Director&#160;
+															</td>   
+													    </t>
+													</t>
+												</t>
+											</t>
+										</tr>
+									</table>
+								</div>
+								 -->
+							<div class="row">
+							    <table width="100%" class="noborder">
+							    	<tr>
+							    	    <td valign="top">
+							    	   		<table width="100%" class="noborder">
+												<tr>
+													<td colspan="2" class="noborder" style="text-align:left;font-size:10pt;">
+													  Proposed By
+													</td>
+												</tr>
+												
+											    <t t-set="has_shown" t-value="0"/>
+												<t t-foreach="o.message_ids" t-as="mids">
+													<t t-foreach="mids.tracking_value_ids" t-as="mids_tracking">
+														<t t-if="mids_tracking.field == 'state' and mids_tracking.old_value_char == 'Draft'">
+															<tr>
+																<td class="noborder" style="text-align:left;font-size:10pt;">
+																	<t t-if="has_shown == 0">
+																	    Pengaju
+																		<t t-set="has_shown" t-value="1"/>
+																	</t>
+																</td>
+																<td class="noborder" style="text-align:left;font-size:10pt;">
+																	<u>
+																		<span t-field="mids.author_id"/>&#160;
+																	</u>
+																	<br/>
+																		<span t-field="mids.date"/>&#160;
+																	[
+																		<span t-field="mids_tracking.old_value_char"/>&#160;to
+																		<span t-field="mids_tracking.new_value_char"/>
+																	]
+																</td>
+															</tr>
+														</t>
+													</t>
+												</t>
+											</table>     
+							    	    </td>
+							    	    <td valign="top">
+							    	    	<table width="100%" class="noborder">
+												<tr>
+													<td colspan="2" class="noborder" style="text-align:left;font-size:10pt;">
+													  Approved By
+													</td>
+												</tr>
+												
+												<t t-set="has_shown" t-value="0"/>
+												<t t-foreach="o.message_ids" t-as="mids">
+													<t t-foreach="mids.tracking_value_ids" t-as="mids_tracking">
+														<t t-if="mids_tracking.field == 'state' and mids_tracking.old_value_char == 'Approval Head of the Representative Office'">
+															<tr>
+																<td class="noborder" style="text-align:left;font-size:10pt;">
+																	<t t-if="has_shown == 0">
+																	    RO Head
+																		<t t-set="has_shown" t-value="1"/>
+																	</t>
+																</td>		    
+																<td class="noborder" style="text-align:left;font-size:10pt;">
+																	<u>
+																		<span t-field="mids.author_id"/>&#160;
+																	</u>
+																	<br/>
+																		<span t-field="mids.date"/>&#160;
+																	[
+																		<span t-field="mids_tracking.old_value_char"/>&#160;to
+																		<span t-field="mids_tracking.new_value_char"/>
+																	]
+																</td>
+															</tr>
+														</t>
+													</t>
+												</t>
+												
+												<t t-set="has_shown" t-value="0"/>
+												<t t-foreach="o.message_ids" t-as="mids">
+													<t t-foreach="mids.tracking_value_ids" t-as="mids_tracking">
+														<t t-if="mids_tracking.field == 'state' and mids_tracking.old_value_char == 'Approval Finance'">
+															<tr>
+																<td class="noborder" style="text-align:left;font-size:10pt;">
+																	<t t-if="has_shown == 0">
+																	    Proc &amp; Log Div Head
+																		<t t-set="has_shown" t-value="1"/>
+																	</t>
+																</td>		    
+																<td class="noborder" style="text-align:left;font-size:10pt;">
+																	<u>
+																		<span t-field="mids.author_id"/>&#160;
+																	</u>
+																	<br/>
+																		<span t-field="mids.date"/>&#160;
+																	[
+																		<span t-field="mids_tracking.old_value_char"/>&#160;to
+																		<span t-field="mids_tracking.new_value_char"/>
+																	]
+																</td>
+															</tr>
+														</t>
+													</t>
+												</t>
+												
+												<t t-set="has_shown" t-value="0"/>
+												<t t-foreach="o.message_ids" t-as="mids">
+													<t t-foreach="mids.tracking_value_ids" t-as="mids_tracking">
+														<t t-if="mids_tracking.field == 'state' and mids_tracking.old_value_char == 'Approval GM Finance'">
+															<tr>
+																<td class="noborder" style="text-align:left;font-size:10pt;">
+																	<t t-if="has_shown == 0">
+																	    Finance Div Head
+																		<t t-set="has_shown" t-value="1"/>
+																	</t>
+																</td>		    
+																<td class="noborder" style="text-align:left;font-size:10pt;">
+																	<u>
+																		<span t-field="mids.author_id"/>&#160;
+																	</u>
+																	<br/>
+																		<span t-field="mids.date"/>&#160;
+																	[
+																		<span t-field="mids_tracking.old_value_char"/>&#160;to
+																		<span t-field="mids_tracking.new_value_char"/>
+																	]
+																</td>
+															</tr>
+														</t>
+													</t>
+												</t>
+												
+											</table>      
+							    	    </td>
+							    	    <td valign="top">
+							    	        <table width="100%" class="noborder">
+												<tr>
+													<td colspan="2" class="noborder" style="text-align:left;font-size:10pt;">
+													  &#160;
+													</td>
+												</tr>
+												
+												<t t-set="is_director_approval" t-value="0"/>
+												<t t-foreach="o.message_ids" t-as="mids">
+													<t t-foreach="mids.tracking_value_ids" t-as="mids_tracking">
+													    <t t-if="mids_tracking.field == 'state' and (mids_tracking.old_value_char == 'Approval President Director' and (mids_tracking.new_value_char == 'Done' or mids_tracking.new_value_char == 'selesai'))">
+														    <t t-set="is_director_approval" t-value="1"/>
+													    </t>
+													</t>
+												</t>
+												
+												<t t-set="has_shown" t-value="0"/>
+												<t t-foreach="o.message_ids" t-as="mids">
+													<t t-foreach="mids.tracking_value_ids" t-as="mids_tracking">
+														<t t-if="mids_tracking.field == 'state' and mids_tracking.old_value_char == 'Approval Director'">
+															<tr>
+																<td class="noborder" style="text-align:left;font-size:10pt;">
+																	<t t-if="has_shown == 0">
+																	    Director
+																		<t t-set="has_shown" t-value="1"/>
+																	</t>
+																</td>		    
+																<td class="noborder" style="text-align:left;font-size:10pt;">
+																	<u>
+																		<span t-field="mids.author_id"/>&#160;
+																	</u>
+																	<br/>
+																		<span t-field="mids.date"/>&#160;
+																	[
+																		<span t-field="mids_tracking.old_value_char"/>&#160;to
+																		<span t-field="mids_tracking.new_value_char"/>
+																	]
+																</td>
+															</tr>
+														</t>
+													</t>
+												</t>
+												
+												<t t-if="is_director_approval == 1">
+													<t t-set="has_shown" t-value="0"/>
+													<t t-foreach="o.message_ids" t-as="mids">
+														<t t-foreach="mids.tracking_value_ids" t-as="mids_tracking">
+															<t t-if="mids_tracking.field == 'state' and mids_tracking.old_value_char == 'Approval President Director'">
+																<tr>
+																	<td class="noborder" style="text-align:left;font-size:10pt;">
+																		<t t-if="has_shown == 0">
+																		    President Director
+																			<t t-set="has_shown" t-value="1"/>
+																		</t>
+																	</td>		    
+																	<td class="noborder" style="text-align:left;font-size:10pt;">
+																		<u>
+																			<span t-field="mids.author_id"/>&#160;
+																		</u>
+																		<br/>
+																			<span t-field="mids.date"/>&#160;
+																		[
+																			<span t-field="mids_tracking.old_value_char"/>&#160;to
+																			<span t-field="mids_tracking.new_value_char"/>
+																		]
+																	</td>
+																</tr>
+															</t>
+														</t>
+													</t>
+												</t>
+												
+												<t t-if="is_director_approval == 0 and o.state == 'approve3'">
+												    <tr>
+												      	<td style="border-right: 1px solid; border-left: 1px solid; border-top: 1px solid; border-bottom: 1px solid; text-align:center;font-size:10pt;" colspan="2">
+						                                    Disetujui oleh President Director
+						                                    <br/>
+						                                    <br/>
+						                                    <br/>
+						                                    <br/>
+						                                    <u>
+														        &#160;Stanley Atmadja&#160;
+															</u>
+															<br/>
+																&#160;President Director&#160;
+														</td>   
+												    </tr>
+												</t>
+											</table>
+							    	    </td>
+							    	</tr>    
+							  	</table>
+							</div>
+	             		</div>
+	             		
+	             	</t>
+            	</t>
+            </t>
+        </template>
+    </data>
+</openerp>

@@ -1,0 +1,870 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<openerp>
+    <data>
+
+        <!-- Inherit view stock.pack.operation -->
+        <record model="ir.ui.view" id="view_stock_packaging_form_inherited">
+            <field name="name">Stock - Seed  Variety Tree Extension</field>
+            <field name="model">stock.pack.operation</field>
+            <field name="inherit_id" ref="stock.view_pack_operation_details_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='qty_done']" position="after">
+                     <field name="is_seed" string="Seed"/>
+                     <field name="variety_id" string="Variety"/>
+                 </xpath>
+            </field>
+        </record>
+
+        <!-- View Menu product ul-->
+        <record id="product_ul_form_view" model="ir.ui.view">
+            <field name="name">product.ul.form.view</field>
+            <field name="model">product.ul</field>
+            <field name="arch" type="xml">
+                <form string="Logistic Units">
+                    <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="type"/>
+                    </group>
+                    <group>
+                        <field name="height"/>
+                        <field name="width"/>
+                        <field name="length"/>
+                        <field name="weight"/>
+                    </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="product_ul_tree" model="ir.ui.view">
+            <field name="name">product.ul.tree</field>
+            <field name="model">product.ul</field>
+            <field name="arch" type="xml">
+                <tree string="Logistic Units">
+                    <field name="name"/>
+                    <field name="type"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="product_ul_form_action" model="ir.actions.act_window">
+            <field name="name">Logistic Units</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">product.ul</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+              <p class="oe_view_nocontent_create">
+                Click to add a new Logistic Unit
+              </p><p>
+                The logistic unit defines the container used for the package.
+                It has a type (e.g. pallet, box, ...) and you can specify its
+                size.
+              </p>
+            </field>
+        </record>
+
+        <menuitem
+            action="product_ul_form_action" groups="product.group_stock_packaging" id="menu_product_ul_form_action" parent="product.prod_config_main" sequence="5"/>
+
+        <!--Extend View Product Packaging -->
+        <record model="ir.ui.view" id="view_product_packaging_tree_inherited">
+            <field name="name">Product - Product Packaging Tree Extension</field>
+            <field name="model">product.packaging</field>
+            <field name="inherit_id" ref="product.product_packaging_tree_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='qty']" position="after">
+                     <field name="ul"/>
+                     <field name="ul_qty"/>
+                     <field name="ul_container"/>
+                 </xpath>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="view_product_packaging_form_inherited">
+            <field name="name">Product - Product Packaging Form Extension</field>
+            <field name="model">product.packaging</field>
+            <field name="inherit_id" ref="product.product_packaging_form_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='qty']" position="after">
+                     <field name="ul"/>
+                     <field name="ul_qty"/>
+                     <field name="ul_container"/>
+                     <field name="ean"/>
+                     <field name="rows"/>
+                     <field name="code"/>
+                     <field name="weight"/>
+                 </xpath>
+            </field>
+        </record>
+
+        <!-- Extend View -->
+        <record model="ir.ui.view" id="view_form_location_inherited">
+            <field name="name">Location - Estate Extension</field>
+            <field name="model">stock.location</field>
+            <field name="inherit_id" ref="stock.view_location_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//group[1]/group[1]" position="after">
+                      <group string="Nursery Location Information">
+                        <field name="stage_id"/>
+                    </group>
+                 </xpath>
+                <!--<group string="Additional Information" position="after">-->
+                   <!-- -->
+                <!--</group>-->
+            </field>
+        </record>
+
+        <!-- Extend Form to include Nursery fields -->
+        <record model="ir.ui.view" id="product_seed_form_inherited">
+            <field name="name">Product - Nursery Extension</field>
+            <field name="model">product.template</field>
+            <field name="inherit_id" ref="product.product_template_form_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//notebook/page[4]" position="after">
+                    <page string="Plantation">
+                        <group>
+                            <field name="seed"/>
+                            <field name="variety_id"/>
+                        </group>
+                    </page>
+                 </xpath>
+                <!--<field name="type" position="after">-->
+                <!--</field>-->
+                <!--<page string="Sales" position="after">-->
+                    <!-- -->
+                <!--</page>-->
+            </field>
+        </record>
+
+
+        <!-- View, Nursery Stage -->
+        <record model="ir.ui.view" id="view_tree_nursery_stage">
+            <field name="name">Nursery Stage Tree</field>
+            <field name="model">estate.nursery.stage</field>
+            <field name="arch" type="xml">
+                <tree string="Nursery Stage View">
+                    <field name="name"/>
+                    <field name="code"/>
+                    <field name="sequence"/>
+                    <field name="age_minimum"/>
+                    <field name="age_maximum"/>
+                </tree>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="view_form_nursery_stage">
+            <field name="name">Nursery Stage Tree</field>
+            <field name="model">estate.nursery.stage</field>
+            <field name="arch" type="xml">
+                <form string="Nursery Stage View">
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="code"/>
+                        </group>
+                        <group>
+                            <field name="sequence"/>
+                            <field name="age_minimum"/>
+                            <field name="age_maximum"/>
+                        </group>
+                    </group>
+                </form>
+            </field>
+        </record>
+
+        <!-- View, Nursery Step Recovery -->
+        <record model="ir.ui.view" id="view_tree_nursery_step">
+            <field name="name">Nursery Step Recovery</field>
+            <field name="model">estate.nursery.steprecovery</field>
+            <field name="arch" type="xml">
+                <tree string="Nursery Step View">
+                    <field name="name"/>
+                    <field name="stage_id"/>
+                </tree>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="view_form_nursery_step">
+            <field name="name">Nursery Step Tree</field>
+            <field name="model">estate.nursery.steprecovery</field>
+            <field name="arch" type="xml">
+                <form string="Nursery Step View">
+                    <group>
+                        <group>
+                            <field name="name"/>
+                        </group>
+                        <group>
+                             <field name="stage_id"/>
+                        </group>
+                    </group>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="view_tree_nursery_stage">
+            <field name="name">Bag Selection</field>
+            <field name="model">estate.nursery.selectionline</field>
+            <field name="arch" type="xml">
+                <tree string="Nursery Stage View">
+                    <field name="qty"/>
+                    <field name="cause_id"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- View, Extend Stock Picking -->
+        <!--<record model="ir.ui.view" id="view_form_selection">-->
+            <!--<field name="name">Form - Seed Selection</field>-->
+            <!--<field name="model">stock.picking</field>-->
+            <!--<field name="inherit_id" ref="stock.view_picking_form"/>-->
+            <!--<field name="arch" type="xml">-->
+                 <!--<xpath expr="//notebook/page[3]" position="after">-->
+                    <!--<page string="Receiving Selection">-->
+                        <!--<group string="Seed Packaging">-->
+                            <!--Quantity Bag/Box-->
+                            <!--Quantity Seed/Bag-->
+                        <!--</group>-->
+                        <!--<group string="Receiving">-->
+                            <!--Box-->
+                            <!--Bag/Box | Quantity | Cause | Type-->
+                        <!--</group>-->
+                    <!--</page>-->
+                 <!--</xpath>-->
+                <!--&lt;!&ndash;<page string="Additional Info" position="after">&ndash;&gt;-->
+
+                <!--&lt;!&ndash;</page>&ndash;&gt;-->
+            <!--</field>-->
+        <!--</record>-->
+
+        <!-- View, Seed Batch -->
+         <record id="view_graph_batch" model ="ir.ui.view">
+            <field name="name">diffrent normal and abnormal graph</field>
+            <field name="model">estate.nursery.batch</field>
+            <field name="arch" type="xml">
+                   <graph string="Graph Selection stage" type="pivot">
+                       <field name="name" string="number batch"/>
+                       <field name="qty_abnormal" type="measure"/>
+                       <field name="qty_normal" type="measure"/>
+                   </graph>
+            </field>
+        </record>
+
+        <record id="view_graph_batchline" model ="ir.ui.view">
+            <field name="name">Abnormal seed graph</field>
+            <field name="model">estate.nursery.batchline</field>
+            <field name="arch" type="xml">
+                   <graph string="Graph Selection stage" type="pivot">
+                       <field name="batch_id" string="number batch"/>
+                       <field name="qty_dead" type="measure"/>
+                       <field name="qty_broken" type="measure"/>
+                       <field name="qty_fungus" type="measure"/>
+                   </graph>
+            </field>
+        </record>
+
+        <record id="view_graph_double_batchline" model ="ir.ui.view">
+            <field name="name">Seed double graph</field>
+            <field name="model">estate.nursery.batchline</field>
+            <field name="arch" type="xml">
+                   <graph string="Graph Selection stage" type="pivot">
+                       <field name="batch_id" string="number batch"/>
+                       <field name="seed_qty" type="measure"/>
+                       <field name="qty_double" type="measure"/>
+                       <field name="qty_single" type="measure"/>
+                   </graph>
+            </field>
+        </record>
+
+        <record id="view_graph_ageseed_batch" model ="ir.ui.view">
+            <field name="name">age seed graph</field>
+            <field name="model">estate.nursery.batch</field>
+            <field name="arch" type="xml">
+                   <graph string="Graph Selection stage" type="bar">
+                       <field name="name" string="number batch"/>
+                       <field name="age_seed_range" type="measure"/>
+                       <field name="month" type="measure" colors="white"/>
+                   </graph>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="view_seed_batch_tree">
+            <field name="name">Seed Batch List</field>
+            <field name="model">estate.nursery.batch</field>
+            <field name="arch" type="xml">
+                <tree string="Seed Batch List" version="9.0" create="false" colors="red:state in ('draft')">
+                    <field name="name"/>
+                    <field name="variety_id"/>
+                    <field name="date_received"/>
+                    <field name="qty_received" string="Qty DO" sum="Total"/>
+                    <field name="qty_planted" string="Qty Planted" sum="Total"/>
+                    <field name="state"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- View Form, Seed Batch -->
+        <record model="ir.ui.view" id="view_seed_batch_form">
+            <field name="name">Seed Batch</field>
+            <field name="model">estate.nursery.batch</field>
+            <field name="priority">100</field>
+            <field name="arch" type="xml">
+                <form string="Seed Batch Form" version="9.0" create="false">
+                    <header>
+                        <!--
+                        <button name="draft" type="workflow"
+                                string="Submit"
+                                class="oe_highlight"/>
+                        -->
+                        <button name="signal_draft" type="workflow"
+                                string="Reject"
+                                class="oe_highlight"
+                                states="confirmed"
+                                groups="estate.group_assistant"/>
+
+                        <button name="signal_confirmed" type="workflow"
+                                string="Confirmed"
+                                class="oe_highlight"
+                                states="draft"
+                                groups="estate.group_assistant"/>
+
+                        <button name="signal_approved" type="workflow"
+                                string="Approved"
+                                class="oe_highlight"
+                                states="confirmed"
+                                groups="estate.group_manager"/>
+
+                        <field name="state" widget="statusbar"
+                               statusbar_visible="draft,confirmed,done"
+                               statusbar_colors='{"draft" :"blue","confirm":"blue","done":"blue"}'/>
+                    </header>
+                    <sheet>
+                         <div class="oe_right oe_button_box">
+
+                         </div>
+                        <group name="top" string="Batch Information">
+                            <group name="top_left">
+                                <field name="name"/>
+                                <field name="date_received" />
+                                <field name="date_planted" attrs="{'required': [('state','=','draft')], 'readonly': [('state','=','done')]}"/>
+                                <field name="stage_id" invisible="True" readonly="True"/>
+                                <field name="status" invisible="1" context="{'default_status' : False}"/>
+                                <field name="status_age" invisible="1" context="{'default_status' : False}"/>
+                            </group>
+                            <group name="top_right">
+                                <field name="picking_id" />
+                                <field name="culling_location_id"
+                                       attrs="{'required': [('state','=','draft')],
+                                        'readonly': [('state','!=','draft')]}" options="{'no_create_edit': True}"/>
+                            </group>
+                        </group>
+
+                            <notebook>
+                                <page string="Detail Information">
+                                    <group name="top" string="Information">
+                                        <group name="top_left">
+                                            <field name="age_seed_range" string="Seed Age" readonly="1"/>
+                                            <field name="age_seed_planted" string="Seed Age Planted" readonly="1" invisible="1"/>
+                                            <field name="qty_planted_temp" invisible="1" readonly="1">{‘readonly_by_pass’: True}</field>
+                                            <field name="age_seed" readonly="1">{‘readonly_by_pass’: True}</field>
+                                        </group>
+                                        <group name="top_right">
+                                            <field name="product_id" readonly="1" options="{'no_create_edit': True}">{‘readonly_by_pass’: True}</field>
+                                            <field name="variety_id" readonly="1" options="{'no_create_edit': True}">{‘readonly_by_pass’: True}</field>
+                                            <field name="selection_count" invisible="1"/>
+                                        </group>
+                                    </group>
+
+                                    <group name="bottom" string="Information Quantity Seed">
+                                         <group name="bottom_left">
+                                             <field name="kebun_location_id" attrs="{'required': [('state','=','draft')],
+                                            'readonly': [('state','=','done')]}" options="{'no_create_edit': True}"/>
+                                             <field name="qty_received" string="Received Seed Quantity" readonly="1"/>
+                                             <field name="qty_normal" readonly="1"/>
+                                             <field name="qty_abnormal" readonly="1"/>
+                                        </group>
+                                        <group name="bottom_right">
+                                            <field name="qty_single" string="Single Seed Quantity" readonly="1"/>
+                                            <field name="qty_double"  string="Double Seed Quantity" readonly="1" />
+                                            <field name="qty_planted"  string="Planted Seed Quantity" attrs="{'readonly': [('state','!=','draft')]}" invisible="0"/>
+                                            <field name="qty_recovery" string="Recovery Seed Quantity" />
+                                        </group>
+                                    </group>
+                                </page>
+
+                                <page string="Delivery (Box/Bags)">
+                                    <field name="batchline_ids" attrs="{'readonly' : [('state', '!=', 'draft')]}"
+                                        context="{'flag_bag': True,'tree_view_ref' : 'estate_nursery.view_seed_batchline_tree'}"/>
+                                </page>
+
+                                <page string="Selection" attrs="{'readonly' : ['|',('selection_count', 'like', 6),('selection_count', '>', 6)],
+                                'invisible' : [('state','!=','done')]}">
+                                    <field name="selection_ids"  string="Selection"
+                                           context="{'tree_view_ref' : 'estate_nursery.view_tree_selection_nursery',
+                                           'default_batch_id':id,
+                                           'default_qty_plante': qty_planted, 'default_date_plant': date_planted,
+                                           'default_age_seed': age_seed_range}"/>
+                                </page>
+
+                                <page string="Transfer Mn" attrs="{'invisible' : [('age_seed_range','&lt;',2)]}">
+                                    <field name="transfermn_ids"  string="Transfer MN"
+                                           context="{'tree_view_ref' : 'estate_nursery.view_tree_transfermn',
+                                           'default_batch_id':id}"/>
+                                </page>
+
+                                <page string="Cleaving Polytone" attrs="{'invisible' : [('qty_double', '=',0)],}">
+                                    <field name="cleaving_ids" string="Create Cleaving Polytone" attrs="{
+                                    'readonly' : ['|',('status','=',True),
+                                    ('age_seed_range','&lt;',3),('status_age','!=',True)]}"
+                                           context="{'tree_view_ref' : 'estate_nursery.view_tree_cleaving_polytone',
+                                           'default_batch_id':id,
+                                           'default_qty_plante': qty_planted,'default_date_planted' : date_planted,
+                                           'default_age_seed' : age_seed_range}"/>
+                                </page>
+
+                                <page string="Recovery Seed" attrs="{'invisible' : [('qty_recovery','&lt;=',0)]}">
+                                    <field name="recovery_ids" string="Create Recovery Seed"
+                                           context="{'tree_view_ref' : 'estate_nursery.view_tree_recovery_seed',
+                                           'default_batch_id':id,
+                                           'default_qty_plante': qty_planted,'default_date_planted' : date_planted,
+                                           'default_age_seed' : age_seed_range,'default_qty_recovery': qty_recovery}"/>
+                                </page>
+
+                                <page string="Additional Information">
+                                    <group name="bottom" string="Information">
+                                        <field name="comment"/>
+                                    </group>
+                                </page>
+                            </notebook>
+                        <div class="oe_chatter">
+                                <field name="message_follower_ids" widget="mail_followers"/>
+                                <field name="message_ids" widget="mail_thread" options='{"thread_level": 1}'/>
+                        </div>
+                    </sheet>
+                       <!--<footer>-->
+                            <!--<button name="show_history" string="_Show" class="oe_highlight"/>-->
+                        <!--</footer>-->
+                        <!--<script>-->
+                            <!--jQuery('footer button:first').click(function() { alert('hello pagi oza'); });-->
+                        <!--</script>-->
+                </form>
+            </field>
+        </record>
+
+
+        <record model="ir.ui.view" id="view_seed_batchline_tree">
+            <field name="name">Seed Batchline</field>
+            <field name="model">estate.nursery.batchline</field>
+            <field name="arch" type="xml">
+                <tree string="Seed Batch List"
+                      create="false" editable="bottom"
+                      colors="blue:flag_bag!=True,black:flag_bag!=False" delete="false">
+                    <field name="name" readonly="1"/>
+                    <field name="flag_bag" invisible="1"/>
+                    <field name="total_qty_parent" attrs="{'invisible' : [('flag_bag','=',True)]}" string="Qty Box" readonly="1">{‘readonly_by_pass’: True}</field>
+                    <field name="seed_qty" attrs="{'invisible' : [('flag_bag','=',False)]}" string="Qty DO" sum="Qty DO" readonly="1">{‘readonly_by_pass’: True}</field>
+                    <field name="qty_single" string="Sgl." attrs="{'readonly' : [('flag_bag','=',False)]}"/>
+                    <field name="qty_double" string="Dbl." attrs="{'readonly' : [('flag_bag','=',False)]}"/>
+                    <field name="subtotal_normal" string="&#931; Nor." sum="Qty Normal"/>
+                    <field name="percentage_normal" string="% Nor."
+                           groups="estate.group_assistant"/>
+                    <field name="qty_broken" string="Bro." attrs="{'readonly' : [('flag_bag','=',False)]}"/>
+                    <field name="qty_dead" string="Dd." attrs="{'readonly' : [('flag_bag','=',False)]}"/>
+                    <field name="qty_fungus" string="Fgs." attrs="{'readonly' : [('flag_bag','=',False)]}"/>
+                    <field name="subtotal_abnormal" string="&#931;  Abn." sum="Qty Abnormal" />
+                    <field name="percentage_abnormal" string="% Abn."
+                           groups="estate.group_assistant"/>
+                    <field name="qty_planted" string="&#931; Plt." sum="Qty Planted"/>
+                    <field name="location_id" string="Loc." options="{'no_create_edit': True}"
+                           attrs="{'readonly' : [('flag_bag','=',False)]}"/>
+                    <field name="selection_do_var" string="Var DO"
+                           groups="estate.group_assistant"/>
+                    <field name="planting_selection_var" string="Var Plt."
+                           groups="estate.group_assistant"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- View Form, Seed Batchline -->
+        <record model="ir.ui.view" id="view_seed_batchline_form">
+            <field name="name">Seed Batchline</field>
+            <field name="model">estate.nursery.batchline</field>
+            <field name="arch" type="xml">
+                <form string="Seed Batchline">
+                    <sheet>
+                        <group>
+                            <group string=" Information  Seed">
+                                <field name="name" readonly="1"/>
+                                <field name="flag_bag" invisible="1"/>
+                                <field name="complete_name" invisible="1"/>
+                                <field name="parent_id" readonly="1"/>
+                                <field name="total_qty_parent" attrs="{'invisible' : [('flag_bag','=',True)]}"
+                                       string="Qty Box" readonly="1">{‘readonly_by_pass’: True}</field>
+                                <field name="qty_planted" string="&#931; Plt."
+                                       sum="Qty Planted" readonly="1">{‘readonly_by_pass’: True}</field>
+                                <field name="location_id" string="Loc." attrs="{'invisible' : [('flag_bag','=',False)]}"
+                                       options="{'no_create_edit': True}" />
+                            </group>
+                            <group string="Selection Normal and Double">
+                                <field name="seed_qty" readonly="1" attrs="{'invisible' : [('flag_bag','=',False)]}"/>
+                                <field name="qty_single" string="Sgl." attrs="{'readonly' : [('flag_bag','=',False)]}"/>
+                                <field name="qty_double" string="Dbl." attrs="{'readonly' : [('flag_bag','=',False)]}"/>
+                                <field name="subtotal_normal" string="&#931; Nor." sum="Qty Normal" readonly="1"/>
+                                <field name="percentage_normal" string="% Nor."
+                                    groups="estate.group_assistant"  readonly="1"/>
+                            </group>
+                            <group string="Selection Abnormal and Dead">
+                                <field name="qty_broken" string="Bro." attrs="{'readonly' : [('flag_bag','=',False)]}"/>
+                                <field name="qty_dead" string="Dd." attrs="{'readonly' : [('flag_bag','=',False)]}"/>
+                                <field name="qty_fungus" string="Fgs." attrs="{'readonly' : [('flag_bag','=',False)]}"/>
+                                <field name="subtotal_abnormal" string="&#931;  Abn." sum="Qty Abnormal" readonly="1" />
+                                <field name="percentage_abnormal" string="% Abn."
+                                    groups="estate.group_assistant"  readonly="1" />
+                            </group>
+
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!--view selection line-->
+         <record model="ir.ui.view" id="view_selectionline">
+            <field name="name">Selection line</field>
+            <field name="model">estate.nursery.selectionline</field>
+            <field name="arch" type="xml">
+                <tree string="Seed Selection Line">
+                    <field name="cause_id"/>
+                    <field name="qty" string="&#931; Quantity ." sum="Qty" colors="green:qty &gt; 200;"/>
+                    <field name="location_id" />
+                </tree>
+            </field>
+         </record>
+
+        <!-- View, Extend Stock Transfer todo create separate view for next release -->
+        <!--stock.view_stock_enter_transfer_details-->
+        <record model="ir.ui.view" id="view_form_transfer_picking">
+            <field name="name">Enter Transfers Picking Extended</field>
+            <field name="model">stock.picking</field>
+            <field name="inherit_id" ref="stock.view_picking_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='partner_id']" position="after">
+                        <field name="age_seed" attrs="{'invisible': [('not_seed', '=', True)]}"/>
+                 </xpath>
+            </field>
+        </record>
+
+
+        <!-- View, Batch Planting Form -->
+        <record model="ir.ui.view" id="view_seed_batch_planting_form">
+            <field name="name">Seed Batch Planting</field>
+            <field name="model">estate.nursery.batch</field>
+            <field name="priority">100</field>
+            <field name="arch" type="xml">
+                <form string="Seed Batch Planting Form">
+                    <header>
+                        <button name="action_planted" type="object"
+                                string="Planted"
+                                states="confirmed"
+                                class="oe_highlight"/>
+                    </header>
+                    <group name="top" string="Batch Information">
+                        <group name="top_left">
+                            <field name="name"/>
+                            <field name="date_received" attrs="{'readonly': [('state','!=','draft')],
+                            'required': [('state','!=','draft')]}"/>
+                            <field name="date_planted" attrs="{'readonly': [('state','not in',('draft','confirmed'))],
+                             'required': [('state','not in',('draft','confirmed'))]}"/>
+                            <field name="qty_received" attrs="{'readonly': [('state','!=','draft')]}"/>
+                            <field name="qty_normal" attrs="{'readonly': [('state','!=','draft')]}"/>
+                            <field name="qty_abnormal" attrs="{'readonly': [('state','!=','draft')]}"/>
+                            <field name="qty_planted" attrs="{'readonly': [('state','!=','draft')]}"/>
+                            <field name="state"/>
+                        </group>
+                        <group name="top_right">
+                            <field name="product_id"/>
+                            <field name="variety_id"/>
+                            <field name="age_seed"/> month
+                            <field name="picking_id"/>
+                        </group>
+                    </group>
+                    <group name="bottom" string="Information">
+                        <field name="comment"/>
+                    </group>
+                    <field name="batchline_ids" attrs="{'readonly' : [('state', '!=', 'confirmed')]}"
+                               context="{'tree_view_ref' : 'estate_nursery.view_seed_batchline_planting_tree'}"/>
+                </form>
+            </field>
+        </record>
+
+        <!-- View, Seed Batchline Planting @deprecated -->
+        <record model="ir.ui.view" id="view_seed_batchline_planting_tree">
+            <field name="name">Seed Batchline</field>
+            <field name="model">estate.nursery.batchline</field>
+            <field name="arch" type="xml">
+                <tree string="Seed Batch List" editable='top' colors="red:planting_selection_var &lt; 0; red:planting_selection_var &gt; 0">
+                    <field name="name"/>
+                    <field name="complete_name" string="ID"/>
+                    <field name="qty_planted" sum="Total Planted"/>
+                    <field name="location_id"/>
+                    <field name="planting_selection_var" sum="Average Planted" groups="estate.group_assistant"/>
+                    <field name="selection_do_var" invisible="True"/>
+                    <field name="subtotal_normal" string="&#931; Nor." sum="Qty Normal" invisible="True"/>
+                </tree>
+            </field>
+        </record>
+
+        <!--View, Variety -->
+        <record model="ir.ui.view" id="view_seed_variety_form">
+            <field name="name">Seed Variety</field>
+            <field name="model">estate.nursery.variety</field>
+            <field name="arch" type="xml">
+                <form string="Seed Variety">
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="code"/>
+                            <field name="active"/>
+                        </group>
+                        <group>
+                            <field name="comment"/>
+                        </group>
+                    </group>
+
+                </form>
+            </field>
+        </record>
+
+
+        <!--Inherit Stock Quant-->
+        <record model="ir.ui.view" id="view_form_inherit_search_template">
+             <field name="name">Inherit Search QuantTemplate</field>
+             <field name="model">stock.quant</field>
+             <field name="inherit_id" ref="stock.quant_search_view"/>
+             <field name="arch" type="xml">
+                     <xpath expr="//group[1]" position="inside">
+                         <filter name="product_name" string="Product Seed" domain="[('product_id.seed','=',True)]"
+                                context="{'group_by' : 'product_id'}" />
+                     </xpath>
+             </field>
+        </record>
+
+        <record model="ir.ui.view" id="view_form_inherit_search_groupbytemplate">
+             <field name="name">Inherit Search QuantTemplate</field>
+             <field name="model">stock.quant</field>
+             <field name="inherit_id" ref="stock.quant_search_view"/>
+             <field name="arch" type="xml">
+                 <xpath expr="//group[2]" position="replace">
+                          <filter name="productgroup" string="Product" context="{'group_by' : 'product_id'}" invisible="0"/>
+                       <filter string="Owner" context="{'group_by' : 'owner_id'}" groups="stock.group_tracking_owner" invisible="1"/>
+                       <filter string="Lot" context="{'group_by' : 'lot_id'}" groups="stock.group_production_lot"/>
+                       <filter name="locationgroup" string="Location" icon="terp-stock_symbol-selection" domain="[]" context="{'group_by' : 'location_id'}"/>
+                       <filter string="Package" icon="terp-stock_symbol-selection" domain="[]" context="{'group_by' : 'package_id'}" groups="stock.group_tracking_lot"/>
+                       <filter string="Packaging" icon="terp-stock_symbol-selection" domain="[]" context="{'group_by' : 'packaging_type_id'}" groups="stock.group_tracking_lot"/>
+                       <filter string="Company" icon="terp-go-home" domain="[]" context="{'group_by' : 'company_id'}" groups="base.group_multi_company" />
+                 </xpath>
+             </field>
+        </record>
+
+        <record model="ir.ui.view" id="view_form_inherit_search_move_template">
+             <field name="name">Inherit Search MoveTemplate</field>
+             <field name="model">stock.production.lot</field>
+             <field name="inherit_id" ref="stock.search_product_lot_filter"/>
+             <field name="arch" type="xml">
+                  <xpath expr="//group[1]" position="inside">
+                         <filter name="product_name" string="Product Seed" icon="terp-accessories-archiver"
+                             domain="[('product_id.seed','=',True)]"
+                                context="{'group_by':'product_id'}" />
+                  </xpath>
+             </field>
+        </record>
+
+        <!-- Action -->
+        <record model="ir.actions.act_window" id="action_list_stage">
+            <field name="name">Nursery Stage</field>
+            <field name="res_model">estate.nursery.stage</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <record model="ir.actions.act_window" id="action_list_step">
+            <field name="name">Nursery Step</field>
+            <field name="res_model">estate.nursery.steprecovery</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <record model="ir.actions.act_window" id="action_list_variety">
+            <field name="name">Seed Variety</field>
+            <field name="res_model">estate.nursery.variety</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <record model="ir.actions.act_window" id="action_list_progeny">
+            <field name="name">Seed Progeny</field>
+            <field name="res_model">estate.nursery.progeny</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <record model="ir.actions.act_window" id="action_list_receiving_selection">
+            <field name="name">Seed Receiving</field>
+            <field name="res_model">stock.picking</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[('product_id.seed','=','True')]</field>
+        </record>
+
+        <record model="ir.actions.act_window" id="action_list_batch">
+            <field name="name">Seed Batch</field>
+            <field name="res_model">estate.nursery.batch</field>
+            <field name="view_mode">tree,form,graph</field>
+        </record>
+
+        <!--Action-->
+        <record model="ir.actions.act_window" id="action_list_transfermn" >
+            <field name="name">Transfer MN</field>
+            <field name="res_model">estate.nursery.transfermn</field>
+            <field name="view_mode">tree,form</field>
+            <field name="context">{'search_default_by_Date': 1,'readonly_by_pass': True}</field>
+            <field name="view_search_recovery" ref="estate_nursery.view_form_transferto_mn"/>
+        </record>
+
+
+        <!-- Single model, different tree and form view -->
+
+        <record model="ir.actions.act_window" id="action_list_batch_planting">
+            <field name="name">Planting</field>
+            <field name="res_model">estate.nursery.batch</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">form,tree</field>
+            <field name="domain">[('state','!=','draft')]</field>
+            <field name="context">{'readonly_by_pass': True}</field>
+        </record>
+
+        <record id="action_list_batch_planting_tree" model="ir.actions.act_window.view">
+            <field eval="0" name="sequence"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="view_seed_batch_tree"/>
+            <field name="act_window_id" ref="action_list_batch_planting"/>
+        </record>
+
+
+        <record id="action_list_batch_planting_form" model="ir.actions.act_window.view">
+            <field eval="1" name="sequence"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="view_seed_batch_planting_form"/>
+            <field name="act_window_id" ref="action_list_batch_planting"/>
+        </record>
+
+        <!--inherit button action-->
+        <record model="ir.ui.view" id="view_form_inherit_button_template">
+             <field name="name">Inherit Block Template</field>
+             <field name="model">estate.nursery.batch</field>
+             <field name="inherit_id" ref="estate_nursery.view_seed_batch_form"/>
+             <field name="arch" type="xml">
+                 <button name="signal_approved" position="after">
+                     <button name="%(reportplantation_seedreceived_batch)d"
+                                string="Print Seed Receive" states="done" type="action" icon="gtk-print"/>
+                 </button>
+             </field>
+         </record>
+
+        <record model="ir.ui.view" id="view_form_inherit_button_tracability">
+             <field name="name">Button Traceability</field>
+             <field name="model">estate.nursery.batch</field>
+             <field name="inherit_id" ref="estate_nursery.view_seed_batch_form"/>
+             <field name="arch" type="xml">
+                 <xpath expr="//div[@class='oe_right oe_button_box']" position="inside">
+                     <button name="%(stock.quantsact)d"
+                                string="Seed Quants"  class="oe_stat_button" type="action" icon="fa-arrow-up"/>
+                     <button name="%(stock.action_production_lot_form)d"
+                                string="Seed Move"  class="oe_stat_button" type="action" icon="fa-arrow-up"/>
+                     <button name="return_action_to_open"
+                                type="object"
+                                class="oe_stat_button"
+                                string="Selection"
+                                icon="fa-arrow-up"
+                                context="{'xml_id':'action_list_selection'}"
+                                groups="estate.group_agronomi">
+                     </button>
+                     <button name="return_action_to_open"
+                                type="object"
+                                class="oe_stat_button"
+                                string="Cleaving"
+                                icon="fa-arrow-up"
+                                context="{'xml_id':'action_list_cleaving'}"
+                                groups="estate.group_agronomi">
+                     </button>
+                     <button name="return_action_to_open"
+                                type="object"
+                                class="oe_stat_button"
+                                string="Transfer MN"
+                                icon="fa-arrow-up"
+                                context="{'xml_id':'action_list_transfermn'}"
+                                groups="estate.group_agronomi">
+                     </button>
+                      <button name="return_action_to_open"
+                                type="object"
+                                class="oe_stat_button"
+                                string="Recovery"
+                                icon="fa-arrow-up"
+                                context="{'xml_id':'action_list_recovery'}"
+                                groups="estate.group_agronomi">
+                     </button>
+                 </xpath>
+             </field>
+         </record>
+
+
+        <!-- Menu -->
+        <!--<menuitem id="estate_nursery_menu" parent='estate.estate_config_menu'  name='Nursery'/>-->
+        <menuitem id="estate_nursery_menu"
+                  name="Nursery"
+                  parent="estate.main_estate_menu"
+                  sequence="9"/>
+
+        <menuitem id="nursery_seed_statement"
+                  name="Nursery Statement"
+                  parent="estate_nursery_menu"
+                  sequence="11"/>
+
+        <menuitem id="nursery_receiving_selection"
+                  name="Seed Receiving"
+                  parent="estate_nursery_menu"
+                  action="action_list_receiving_selection"
+                  sequence="12"
+                  groups="estate.group_user"/>
+
+        <menuitem id="nursery_seed_batch" name="Seed Batch"
+                  parent="estate_nursery_menu"
+                  action="action_list_batch"
+                  sequence="13"/>
+
+
+
+
+        <menuitem id="estate_seed_menu" name="Nursery" sequence="10" parent="estate.estate_config_menu"/>
+        <menuitem id="config_seed_variety"
+                  name="Seed Variety"
+                  parent="estate_seed_menu"
+                  action="action_list_variety"
+                  groups="estate.group_agronomi"/>
+
+        <menuitem id="config_seed_progeny"
+                  name="Seed Progeny"
+                  parent="estate_seed_menu"
+                  action="action_list_progeny"
+                  groups="estate.group_agronomi"/>
+
+        <menuitem id="config_nursery_stage"
+                  name="Nursery Stage"
+                  parent="estate_seed_menu"
+                  action="action_list_stage"
+                  groups="estate.group_agronomi"/>
+
+        <menuitem id="config_nursery_step"
+                  name="Nursery Step Recovery"
+                  parent="estate_seed_menu"
+                  action="action_list_step"
+                  groups="estate.group_agronomi"/>
+    </data>
+</openerp>

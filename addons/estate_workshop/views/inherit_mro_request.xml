@@ -1,0 +1,273 @@
+<openerp>
+    <data>
+        <record model="ir.ui.view" id="view_form_inherit_field_type_asset_request">
+             <field name="name">Inherit type_service Template</field>
+             <field name="model">mro.request</field>
+             <field name="inherit_id" ref="mro.mro_request_form_view"/>
+             <field name="arch" type="xml">
+                 <xpath expr="//field[@name='asset_id']" position="after">
+                     <field name="category_unit_id" invisible="1" options="{'no_create_edit': True}" string="Category id"/>
+                     <field name="category_name" readonly="1" string="Category"/>
+                     <field name="type_asset" string="Service Type"/>
+                 </xpath>
+             </field>
+        </record>
+
+        <record model="ir.ui.view" id="view_form_inherit_field_image">
+             <field name="name">Inherit Image Template</field>
+             <field name="model">mro.request</field>
+             <field name="inherit_id" ref="mro.mro_request_form_view"/>
+             <field name="arch" type="xml">
+                 <xpath expr="//field[@name='location_id']" position="after">
+                     <field name="image" string="Accident Image" height="64" widget="image" filename="image_filename"/>
+                     <field name="image_filename" string="file name" invisible="1"/>
+                 </xpath>
+             </field>
+        </record>
+
+        <record model="ir.ui.view" id="view_field_inherit_form_type_task">
+             <field name="name">Inherit Type Task Template</field>
+             <field name="model">mro.task</field>
+             <field name="inherit_id" ref="mro.mro_task_form_view"/>
+             <field name="arch" type="xml">
+                 <xpath expr="//field[@name='asset_id']" position="after">
+                      <field name="typetask_id" options="{'no_create_edit': True}" string="Maintenance Type"/>
+                 </xpath>
+             </field>
+        </record>
+
+        <record model="ir.ui.view" id="view_field_inherit_form_category_task">
+             <field name="name">Inherit category Template</field>
+             <field name="model">mro.task</field>
+             <field name="inherit_id" ref="mro.mro_task_form_view"/>
+             <field name="arch" type="xml">
+                 <xpath expr="//field[@name='asset_id']" position="before">
+                      <field name="category_unit_id" required="1" options="{'no_create_edit': True}" string="Category"/>
+                 </xpath>
+             </field>
+        </record>
+
+        <record model="ir.ui.view" id="view_inherit_typetask_form_mrorequest">
+             <field name="name">Inherit Type Request Template</field>
+             <field name="model">mro.request</field>
+             <field name="inherit_id" ref="mro.mro_request_form_view"/>
+             <field name="arch" type="xml">
+                 <xpath expr="//field[@name='maintenance_type']" position="before">
+                    <field name="typetask_id" options="{'no_create_edit': True}" string="Maintenance Type"/>
+                 </xpath>
+             </field>
+        </record>
+
+        <record model="ir.ui.view" id="view_inherit_typetask_tree_mrorequest">
+             <field name="name">Inherit Type Request Template</field>
+             <field name="model">mro.request</field>
+             <field name="inherit_id" ref="mro.mro_request_tree_view"/>
+             <field name="arch" type="xml">
+                 <xpath expr="//field[@name='cause']" position="before">
+                     <field name="code_id" options="{'no_create_edit': True}" string="Cause Failure"
+                            attrs="{'readonly': [('state','!=','draft')]}"/>
+                     <field name="typetask_id" options="{'no_create_edit': True}" string="Maintenance Type"
+                           attrs="{'readonly': [('state','!=','draft')]}"/>
+                 </xpath>
+             </field>
+        </record>
+
+        <record model="ir.ui.view" id="view_field_inherit_tree_type_task">
+             <field name="name">Inherit Type Task tree</field>
+             <field name="model">mro.task</field>
+             <field name="inherit_id" ref="mro.mro_task_tree_view"/>
+             <field name="arch" type="xml">
+                 <xpath expr="//field[@name='name']" position="after">
+                    <field name="typetask_id" options="{'no_create_edit': True}" string="Maintenance Type"/>
+                 </xpath>
+             </field>
+        </record>
+
+         <record model='ir.ui.view' id='master_task_form'>
+            <field name="name">master task form</field>
+            <field name="model">estate.workshop.mastertask</field>
+            <field name="arch" type="xml">
+                <form string="Master Task">
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>Master Task Name <field name="name" required='1' class="oe_inline"/></h1>
+                        </div>
+                        <group col="2">
+                            <group string="Master Task">
+                                <field name="category_unit_id" required="1" options="{'no_create_edit': True}" string="Category"/>
+                                <field name="asset_id" options="{'no_create_edit': True}" string="Asset"/>
+                                <field name="planned_hour" string="Planned Hour's"/>
+                                <field name="planned_manpower" string="Planned Manpower"/>
+                            </group>
+                            <group string="Master Details">
+                                <field name="type_task1" options="{'no_create_edit': True}" string="Type Task"/>
+                                <field name="type_subtask" options="{'no_create_edit': True}"
+                                       attrs="{'invisible': [('type_task1','=',False)]}" string="Sub Task"/>
+                                <field name="type_list_task" options="{'no_create_edit': True}"
+                                       attrs="{'invisible': [('type_subtask','=',False)]}" string="List Task"/>
+                            </group>
+                        </group>
+                        <group>
+                             <field name="mastertaskline_ids" nolabel="1" context="{'tree_view_ref' : 'master_task_line_tree'}"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record model='ir.ui.view' id='master_task_line_tree'>
+            <field name="name">master task line tree</field>
+            <field name="model">estate.workshop.mastertaskline</field>
+            <field name="arch" type="xml">
+                <tree string="Master Task line" editable="bottom" nolabel="1">
+                    <field name="task_id" options="{'no_create_edit': True}" string="Maintenance Task"/>
+                </tree>
+            </field>
+        </record>
+
+        <record model='ir.ui.view' id='master_task_tree'>
+            <field name="name">master task tree</field>
+            <field name="model">estate.workshop.mastertask</field>
+            <field name="arch" type="xml">
+                <tree string="Master Task">
+                    <field name="name" />
+                    <field name="asset_id" options="{'no_create_edit': True}" string="Asset"/>
+                    <field name="type_task1" string="Type Task"/>
+                    <field name="planned_hour" string="Planned Hour's" readonly="True"/>
+                    <field name="planned_manpower" string="Planned Manpower" readonly="True"/>
+                </tree>
+            </field>
+        </record>
+
+        <record model='ir.ui.view' id='master_task_type_tree'>
+            <field name="name">master task type tree</field>
+            <field name="model">estate.master.type.task</field>
+            <field name="arch" type="xml">
+                <tree string="Master Task">
+                    <field name="complete_name" />
+                    <field name="type_task" string="Type Task" invisible="1"/>
+                    <field name="description" string="Description"/>
+                </tree>
+            </field>
+        </record>
+
+         <record model='ir.ui.view' id='master_task_type_form'>
+            <field name="name">master task form</field>
+            <field name="model">estate.master.type.task</field>
+            <field name="arch" type="xml">
+                <form string="Master Task">
+                    <sheet>
+                        <group col="2">
+                            <group string="Master Task Type">
+                                <field name="name" />
+                                <field name="parent_id"/>
+                                <field name="type_task" string="Type Task" invisible="1"/>
+                                <field name="type" string="Type View"/>
+                            </group>
+                            <group string="Details">
+                                 <field name="description" string="Description"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record model='ir.ui.view' id='master_task_search'>
+            <field name="name">master task search</field>
+            <field name="model">estate.workshop.mastertask</field>
+            <field name="arch" type="xml">
+                <search string="Master Task" >
+                    <field name="name" />
+                    <field name="type_task1"/>
+                    <field name="asset_id"/>
+                    <field name="type_list_task"/>
+                    <field name="category_unit_id"/>
+                    <group expand="0" string="Group By">
+                        <filter name="groupby_typetask" context="{'group_by' : 'type_task1'}" string="Type Task"/>
+                        <filter name="groupby_subtask" context="{'group_by' : 'asset_id'}" string="Asset"/>
+                        <filter name="groupby_listtask" context="{'group_by' : 'type_list_task'}" string="list Task"/>
+                        <filter name="groupby_category_unit" context="{'group_by':'category_unit_id'}" string="Category" />
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record model='ir.actions.act_window' id='master_task_act'>
+            <field name="name">Master Task Action</field>
+            <field name="res_model">estate.workshop.mastertask</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="context">{"search_default_groupby_category_unit" : True}</field>
+            <field name="help" type="html">
+              <p class="oe_view_nocontent_create">
+                Click to create a new master task.
+              </p><p>
+                Here you can add Master Task
+              </p>
+            </field>
+        </record>
+
+        <record model='ir.actions.act_window' id='master_task_type_act'>
+            <field name="name">Task Type</field>
+            <field name="res_model">estate.master.type.task</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+              <p class="oe_view_nocontent_create">
+                Click to create a new master task.
+              </p><p>
+                Here you can add Master Task
+              </p>
+            </field>
+        </record>
+
+         <record model='ir.actions.act_window' id='master_plannedtask_type_act'>
+            <field name="name">Master Planned Task</field>
+            <field name="res_model">estate.workshop.plannedtask</field>
+            <field name="view_type">tree</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+              <p class="oe_view_nocontent_create">
+                Click to create a new master task.
+              </p><p>
+                Here you can add Master Task
+              </p>
+            </field>
+        </record>
+
+         <record model='ir.actions.act_window' id='master_actualtask_type_act'>
+            <field name="name">Master Actual Type</field>
+            <field name="res_model">estate.workshop.actualtask</field>
+            <field name="view_type">tree</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+              <p class="oe_view_nocontent_create">
+                Click to create a new master task.
+              </p><p>
+                Here you can add Master Task
+              </p>
+            </field>
+        </record>
+
+        <menuitem name="Maintenance Tasks"
+            id="mro.menu_maintenance_tasks"
+            sequence="9"/>
+
+        <menuitem id="estate_master_maintenance_task_config" name="Maintenance Task"
+                  parent="asset.menu_maintenance_config"
+                 />
+
+        <menuitem action="estate_workshop.master_task_act" parent="estate_master_maintenance_task_config" id="master_task_menu"
+                  groups="asset.group_mro_planner" sequence="99"/>
+
+        <menuitem action="estate_workshop.master_task_type_act" parent="asset.menu_maintenance_config"
+                  id="master_task_type_menu" groups="asset.group_mro_planner" sequence="99"/>
+
+        <menuitem name="Maintenance Tasks"
+            action="mro.action_tasks"
+            id="mro.menu_maintenance_tasks_tasks"
+            parent="estate_workshop.estate_master_maintenance_task_config"
+            sequence="100"/>
+    </data>
+</openerp>

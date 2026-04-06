@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        <!-- View Tree: Team -->
+        <record id="view_tree_estate_team" model="ir.ui.view" >
+            <field name="name">Estate Team Tree</field>
+            <field name="model">estate.hr.team</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_team_search" model="ir.ui.view">
+            <field name="name">Estate Team Search</field>
+            <field name="model">estate.hr.team</field>
+            <field name="arch" type="xml">
+                <search>
+                    <filter string="Archived" name="inactive" domain="[('active','=',False)]"/>
+                </search>
+            </field>
+        </record>
+
+        <record id="view_team_form" model="ir.ui.view" >
+            <field name="name">Estate Team Form</field>
+            <field name="model">estate.hr.team</field>
+            <field name="priority" eval="1"/>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box" groups="base.group_system,estate.group_agronomi">
+                            <button name="toggle_active" type="object" class="oe_stat_button" icon="fa-archive">
+                                <field name="active" widget="boolean_button" options="{&quot;terminology&quot;: &quot;archive&quot;}"/>
+                            </button>
+                        </div>
+                        <group>
+                            <field name="name"/>
+                            <field name="date_effective"/>
+                            <field name="employee_id"/>
+                            <field name="division_id"/>
+                            <field name="assistant_id"/>
+                        </group>
+                        <field name="member_ids"/>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="estate_hr_member_view_search" model="ir.ui.view">
+            <field name="name">Team Member Search</field>
+            <field name="model">estate.hr.member</field>
+            <field name="priority" eval="1"/>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="employee_id"/>
+                    <field name="team_id"/>
+                    <group string="Group By">
+                        <filter name="by_team_id" string="Estate Team"
+                                context="{'group_by': 'team_id'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="view_member_tree" model="ir.ui.view" >
+            <field name="name">Member Tree</field>
+            <field name="model">estate.hr.member</field>
+            <field name="priority" eval="1"/>
+            <field name="arch" type="xml">
+                <tree editable="True">
+                    <field name="employee_id"/>
+                    <field name="nik_number" readonly="True"/>
+                    <field name="contract_type" readonly="True"/>
+                    <field name="contract_period" readonly="True"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- View Attendance -->
+        <record id="attendance_code_view_tree" model="ir.ui.view">
+            <field name="name">Attendance Code Tree</field>
+            <field name="model">estate.hr.attendance</field>
+            <field name="priority" eval="1"/>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name"/>
+                    <field name="code"/>
+                    <field name="contract" string="Ctr."/>
+                    <field name="unit_amount"/>
+                    <field name="qty_ratio"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="attendance_code_view_form" model="ir.ui.view">
+            <field name="name">Attendance Code Form</field>
+            <field name="model">estate.hr.attendance</field>
+            <field name="priority" eval="2"/>
+            <field name="arch" type="xml">
+                <form>
+                    <group>
+                        <group id="att_code" name="Attendance">
+                            <field name="name"/>
+                            <field name="code"/>
+                            <field name="contract"/>
+                            <field name="piece_rate"/>
+                        </group>
+                        <group id="att_hour" name="Worked Hours">
+                            <field name="qty_ratio" attrs="{'invisible': [('contract', '=', True)]}"/>
+                            <field name="unit_amount" attrs="{'invisible': [('contract', '=', True)]}"/>
+                        </group>
+                    </group>
+                </form>
+            </field>
+        </record>
+
+
+        <!-- Regional Wage -->
+        <record id="estate_wage_view_tree" model="ir.ui.view">
+            <field name="name">Regional wage Tree</field>
+            <field name="model">estate.wage</field>
+            <field name="priority" eval="1"/>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="estate_id"/>
+                    <field name="date_start"/>
+                    <field name="name"/>
+                    <field name="wage"/>
+                    <field name="number_of_days" string="Day(s)"/>
+                    <field name="daily_wage"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="estate_wage_view_form" model="ir.ui.view">
+            <field name="name">Regional Wage Form</field>
+            <field name="model">estate.wage</field>
+            <field name="priority" eval="1"/>
+            <field name="arch" type="xml">
+                <form>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="estate_id"/>
+                        </group>
+                        <group>
+                            <field name="date_start"/>
+                            <field name="wage"/>
+                            <field name="number_of_days"/>
+                            <field name="daily_wage"/>
+                            <field name="overtime_amount"/>
+                        </group>
+                    </group>
+                    <separator string="Additional Information"/>
+                    <field name="comment"/>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+        
+        <record id="hr_member_wizard" model="ir.ui.view">
+            <field name="name">Team Member Wizard</field>
+            <field name="model">estate.hr.member.wizard</field>
+            <field name="priority" eval="1"/>
+            <field name="arch" type="xml">
+                <form>
+                    <group>
+                        <field name="team_id"/>
+                    </group>
+                    <footer>
+                        <button name="move_team_member" type="object"
+                                string="Move" class="oe_highlight"/>
+                        or
+                        <button special="cancel" string="Cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+
+        <!-- Action -->
+        <record id="action_list_estate_team" model="ir.actions.act_window" >
+            <field name="name">Estate Team</field>
+            <field name="res_model">estate.hr.team</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <record id="action_list_attendance_code" model="ir.actions.act_window" >
+            <field name="name">Estate Attendance</field>
+            <field name="res_model">estate.hr.attendance</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <record id="estate_wage_action" model="ir.actions.act_window" >
+            <field name="name">Regional Wage</field>
+            <field name="res_model">estate.wage</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <record id="action_list_estate_team_member" model="ir.actions.act_window" >
+            <field name="name">Estate Team Member</field>
+            <field name="res_model">estate.hr.member</field>
+            <field name="view_mode">tree,form</field>
+            <field name="context">{'search_default_by_team_id': 1}</field>
+        </record>
+
+        <act_window id="move_team_member"
+            name="Move Member"
+            src_model="estate.hr.member"
+            res_model="estate.hr.member.wizard"
+            view_mode="form"
+            target="new"
+            key2="client_action_multi"/>
+        <!-- /action -->
+
+        <!-- Menu -->
+        <menuitem id="estate_labour_menu"
+                  sequence="40"
+                  name="Labour"
+                  parent="estate_config_menu"
+                  groups="base.group_system,estate.group_assistant,base.group_user"/>
+
+        <menuitem id="estate_estate_team_menu" name="Estate Team"
+                  sequence="10"
+                  parent="estate_labour_menu"
+                  action="action_list_estate_team"
+                  groups="base.group_system,estate.group_assistant,base.group_user"/>
+
+        <menuitem id="hr_member_menu" name="Team Member"
+                  sequence="20"
+                  parent="estate_operation_menu"
+                  groups="estate.group_user"
+                  action="action_list_estate_team_member"/>
+
+        <menuitem id="estate_estate_attendance_menu" name="Estate Attendance"
+                  sequence="30"
+                  parent="estate_labour_menu"
+                  action="action_list_attendance_code"
+                  groups="base.group_system,estate.group_agronomi,base.group_user"/>
+
+        <menuitem id="estate_estate_wage" name="Regional Wage"
+                  sequence="40"
+                  parent="estate_labour_menu"
+                  action="estate_wage_action"
+                  groups="base.group_system,estate.group_agronomi,base.group_user"/>
+        <!-- /menu -->
+
+
+    </data>
+</openerp>

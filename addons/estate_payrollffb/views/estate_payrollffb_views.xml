@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data noupdate="0">
+        <!-- Estate FFB Payroll -->
+        <record id="ffb_view_search" model="ir.ui.view">
+            <field name="name">Daily Payroll FFB Search</field>
+            <field name="model">estate.payrollffb</field>
+            <field name="priority" eval="1"/>
+            <field name="arch" type="xml">
+                <search default_order="date desc">
+                    <field name="name" string="Daily Payroll FFB"/>
+                    <field name="team_id"/>
+                    <field name="division_id"/>
+                    <separator/>
+                    <field name="date"/>
+                    <filter name="filter_new" string="Draft"
+                            domain="[('state', '=', 'draft')]"/>
+                    <filter name="filter_approved" string="Agronomy Assistant Approved"
+                            domain="[('state', '=', 'agr_asst_approved')]"/>
+                    <filter name="filter_approved" string="Agromony Head Assistant Approved"
+                            domain="[('state', '=', 'agr_head_approved')]"/>
+                    <filter name="filter_approved" string="Estate Manager Approved"
+                            domain="[('state', '=', 'estate_mgr_approved')]"/>
+                    <filter name="filter_approved" string="Full Approved"
+                            domain="[('state', '=', 'approved')]"/>
+                    <filter name="filter_correction" string="Rejected"
+                            domain="[('state', '=', 'rejected')]"/>
+                    <separator/>
+                    <filter icon="terp-go-month" string="This Month"
+                            domain="[('date','&lt;=',(context_today()+relativedelta(day=31)).strftime('%%Y-%%m-%%d')),
+                            ('date','&gt;=',(context_today()-relativedelta(day=1)).strftime('%%Y-%%m-%%d'))]"/>
+                    <separator/>
+                    <filter icon="terp-go-month" string="Previous Month"
+                            domain="[('date','&lt;=',(context_today()+relativedelta(months=0,day=1,days=-1)).strftime('%Y-%m-%d')),
+                            ('date','&gt;=',(context_today()+relativedelta(months=-1,day=1)).strftime('%Y-%m-%d'))]"/>
+                    <!-- Relativedelta required weeks, days and weekday -->
+                    <filter icon="terp-go-month" string="Previous Week"
+                            domain="[('date','&lt;=',(context_today()+relativedelta(weeks=-2, days=7, weekday=6)).strftime('%Y-%m-%d')),
+                            ('date','&gt;=',(context_today()+relativedelta(weeks=-2, days=1, weekday=0)).strftime('%Y-%m-%d'))]"/>
+                    <group string="Group By">
+                        <filter name="by_division" string="Division"
+                                context="{'group_by': 'division_id'}"/>
+                        <separator/>
+                        <filter name="by_month" string="Month"
+                                context="{'group_by': 'date:month'}"/>
+                        <filter name="by_week" string="Week"
+                                context="{'group_by': 'date:week'}"/>
+                        <filter name="by_date" string="Date"
+                                context="{'group_by': 'date:day'}"/>
+                        <separator/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="ffb_view_tree" model="ir.ui.view" >
+            <field name="name">Daily Payroll FFB Tree</field>
+            <field name="model">estate.payrollffb</field>
+            <field name="priority" eval="1"/>
+            <field name="arch" type="xml">
+                <tree colors="red:state in ('draft','confirmed')" default_order="date desc">
+                    <field name="name"/>
+                    <field name="date"/>
+                    <field name="team_id"/>
+                    <field name="company_id"/>
+                    <field name="division_id"/>
+                    <field name="approver_id"/>
+                    <field name="state" invisible="True"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="ffb_view_form" model="ir.ui.view" >
+            <field name="name">Daily Payroll FFB</field>
+            <field name="model">estate.payrollffb</field>
+            <field name="priority" eval="1"/>
+            <field name="arch" type="xml">
+                <form string="Daily Payroll FFB">
+                    <header>
+                        <button name="action_sync" string="Sync" type="object"
+                                groups="estate.group_assistant" icon="fa-refresh"
+                                class="oe_highlight"/>
+                        <button name="button_redraft" string="Redraft" type="workflow"
+                                groups="estate.group_manager"
+                                class="oe_highlight" states="approved"/>
+                        <button name="button_confirm" string="Confirm" type="workflow"
+                                groups="estate.group_assistant"
+                                attrs="{'invisible': ['|',('state','!=','draft'), ('validation_confirm','not in',True)]}"
+                                class="oe_highlight"/>
+                        <button name="button_approve" string="Approve" type="workflow"
+                                groups="estate.group_assistant"
+                                attrs="{'invisible': ['|',('state','!=','confirmed'), ('validation_confirm','not in',True)]}"
+                                class="oe_highlight"/>
+                        <button name="button_approve_mgr" string="Approve" type="workflow"
+                                groups="estate.group_manager"
+                                attrs="{'invisible': [('state','!=','estate_mgr_approved')]}"
+                                class="oe_highlight"/>
+                        <button name="button_reject" string="Reject" type="workflow"
+                                groups="estate.group_manager"
+                                class="oe_highlight" states="estate_mgr_approved"/>
+                      	<button name="button_revert" string="Revert" type="workflow"
+                                groups="estate.group_manager"
+                                attrs="{'invisible': [('state','=','draft')]}"
+                                class="oe_highlight"/>
+                        <field name="state" widget="statusbar"
+                               statusbar_visible="draft,confirmed,agr_asst_approved,agr_head_approved,estate_mgr_approved,approved"/>
+                    </header>
+                    <sheet string="Daily Payroll FFB">
+                        <div class="oe_button_box" name="button_box">
+                            <button class="oe_stat_button" name="action_open_harvester_summary" icon="fa-leaf"
+                                type="object" help="(X / Y): X is sum of Harvester, Y is sum of TPH.">
+                                <div class="o_form_field o_stat_info ">
+                                    <span class="o_stat_value">
+                                        <field name="ffb_detail_amount" widget="statinfo" nolabel="1"/>
+                                    </span>
+                                    <span class="o_stat_text">FFB Detail</span>
+                                </div>
+                            </button>
+                            <button class="oe_stat_button" name="action_open_upkeep_labour" icon="fa-wrench"
+                                type="object" help="X: X is the sum of Estate Labour Lines records.">
+                                <div class="o_form_field o_stat_info ">
+                                    <span class="o_stat_value">
+                                        <field name="upkeep_labour_lines" widget="statinfo" nolabel="1"/>
+                                    </span>
+                                    <span class="o_stat_text">Upkeep</span>
+                                </div>
+                            </button>
+                        </div>
+                        <div class="oe_title">
+                            <label string="Payroll FFB Draft " attrs="{'invisible': [('state','!=','draft')]}"/>
+                            <label string="Payroll FFB " attrs="{'invisible': [('state','=', 'draft')]}"/>
+                            <h1>
+                                <field name="name" readonly="1"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group name="team_work">
+                                <field name="date" attrs="{'readonly': [('state','not in',('draft','confirmed'))]}"/>
+                                <field name="team_id" string="Team" options="{'no_create_edit': True}"
+                                       attrs="{'readonly': [('state','not in',('draft','confirmed'))]}"/>
+                                <field name="approver_id" options="{'no_create_edit': True}" readonly="True"/>
+                                <field name="validation_confirm" readonly="True" invisible="False"/>
+                            </group>
+                            <group name="division_information">
+                                <field name="company_id" options="{'no_create_edit': True}"
+                                        attrs="{'readonly': [('state','not in',('draft','confirmed'))]}"/>
+                                <field name="estate_id" options="{'no_create_edit': True}"
+                                        attrs="{'readonly': [('state','not in',('draft','confirmed'))]}"/>
+                                <field name="division_id" options="{'no_create_edit': True}"
+                                        attrs="{'readonly': [('state','not in',('draft','confirmed'))]}"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Payroll FFB Labour">
+                                <!-- <field name="team_member_ids" widget="selection" string="Payroll FFBer"/> -->
+                                <field name="labour_line_ids" attrs="{'readonly': [('state','not in',('draft','confirmed'))]}">
+                                    <tree editable="True" >
+                                        <field name="payrollffb_id" invisible="1"/>
+                                        <field name="division_id" invisible="1"/>
+                                        <field name="employee_id" string="Employee" options="{'no_create_edit': True}"/>
+                                        <field name="employee_nik" string="NIK" readonly="True"/>
+                                        <field name="attendance_code_id" string="Attendance" options="{'no_create_edit': True}"/>
+                                        <field name="cross_team" string="CT"/>
+                                        <field name="location_id" string="Block" options="{'no_create_edit': True}"/>
+                                        <field name="planted_year_id" string="PY" readonly="True"/>
+                                        <field name="qty_ffb" sum="qty_ffb"/>
+                                        <field name="qty_ffb_clerk" sum="qty_ffb" readonly="True"/>
+                                        <field name="qty_loose_ffb" sum="qty_loose_ffb"/>
+                                        <field name="qty_loose_ffb_clerk" sum="qty_loose_ffb_clerk" readonly="True"/>
+                                        <field name="qty_penalty" sum="qty_penalty"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+        
+        <record id="action_list_payrollffb" model="ir.actions.act_window" >
+            <field name="name">Daily Payroll FFB Labour</field>
+            <field name="res_model">estate.payrollffb</field>
+            <field name="view_mode">tree,form</field>
+            <field name="context">{'search_default_filter_new': 0}</field>
+        </record>
+
+        <menuitem id="estate_payrollffb" name="Daily Payroll FFB Labour"
+                  parent="estate_ffb.estate_harvest_menu"
+                  action="action_list_payrollffb"
+                  sequence="21"
+                  groups="estate_ffb.group_ffb_user"/>
+    </data>
+</openerp>

@@ -1,0 +1,512 @@
+<openerp>
+    <data>
+        <record model="ir.ui.view" id="inherit_purchase_request_location">
+             <field name="name">Inherit purchase request</field>
+             <field name="model">purchase.request</field>
+             <field name="inherit_id" ref="purchase_request.view_purchase_request_form"/>
+             <field name="arch" type="xml">
+                 <xpath expr="//field[@name='company_id']" position="after">
+                      <field name="type_location" string="Office Level" readonly="1"/>
+                      <field name="type_functional" string="Unit Functional" required="1" attrs="{'readonly': [('state','!=','draft')]}"/>
+                      <field name="department_id" string="Department" required="1" options="{'no_create_edit': True}" attrs="{'readonly': [('state','!=','draft')]}"/>
+                      <field name="type_budget" widget="radio" string="Budget" attrs="{'invisible': [('state','not in', ['budget','approval3','approval4','approval5','approval6'])]}"/>
+                      <field name="pta_code" string="PTA Reference"
+                             attrs="{'invisible': [('state','not in', ['budget','approval3','approval4','approval5','approval6'])]}"/>
+                      <field name="currency_id" invisible="1"/>
+                      <field name="employee_id" string="Employee" invisible="1" required="0" options="{'no_create_edit': True}"/>
+                 </xpath>
+                 <xpath expr="//field[@name='company_id']" position="replace">
+                     <field name="company_id" string="Company" attrs="{'readonly': [('state','!=','draft')]}"/>
+                 </xpath>
+                 <xpath expr="//field[@name='requested_by']" position="replace">
+                     <field name="requested_by" string="Requested By" attrs="{'readonly': [('state','!=','draft')]}"/>
+                 </xpath>
+                 <xpath expr="//field[@name='assigned_to']" position="replace">
+                     <field name="assigned_to" string="Approver" attrs="{'invisible':[('state','=','draft')],'readonly': [('state','!=','draft')]}"/>
+                 </xpath>
+             </field>
+         </record>
+
+         <record model="ir.ui.view" id="inherit_purchase_request">
+             <field name="name">Inherit purchase request</field>
+             <field name="model">purchase.request</field>
+             <field name="inherit_id" ref="purchase_request.view_purchase_request_form"/>
+             <field name="arch" type="xml">
+                 <xpath expr="//field[@name='assigned_to']" position="after">
+                          <field name="type_product" string="Product Type" attrs="{'readonly': [('state','!=','draft')]}"/>
+                          <field name="validation_user" invisible="1"/>
+                          <field name="validation_reject" invisible="1"/>
+                          <field name="validation_finance" invisible="1"/>
+                          <field name="validation_correction" invisible="1"/>
+                          <field name="validation_technic" invisible="1"/>
+                          <field name="validation_state_budget" invisible="1"/>
+                          <field name="type_purchase" string="Purchase Type" required="1" options="{'no_create_edit': True}" attrs="{'readonly': [('state','!=','draft')]}"/>
+                          <field name="validation_requester" invisible="1"/>
+                          <field name="validation_div_financial" invisible="1"/>
+                          <field name="is_confirmation" string="PP Confirmation"/>
+                 </xpath>
+             </field>
+         </record>
+
+        <record model="ir.ui.view" id="inherit_purchase_request_line_group2">
+             <field name="name">Inherit purchase request</field>
+             <field name="model">purchase.request</field>
+             <field name="inherit_id" ref="purchase_request.view_purchase_request_form"/>
+             <field name="arch" type="xml">
+                 <xpath expr="//h1/field[@name='is_editable']" position="after">
+                           <field name="complete_name" class="oe_inline" invisible="0"
+                               readonly="1"/>
+                 </xpath>
+             </field>
+         </record>
+
+        <record model="ir.ui.view" id="inherit_purchase_tree_request_line_group2">
+             <field name="name">Inherit purchase request tree</field>
+             <field name="model">purchase.request</field>
+             <field name="inherit_id" ref="purchase_request.view_purchase_request_tree"/>
+             <field name="arch" type="xml">
+                 <xpath expr="//field[@name='name']" position="replace">
+                           <field name="complete_name" class="oe_inline" invisible="0"
+                               readonly="1" string="Request Reference"/>
+                           <field name="type_product" string="Product Type"/>
+                 </xpath>
+                 <xpath expr="//field[@name='state']" position="after">
+                     <field name="description" string="Description"/>
+                     <field name="count_po" string="PO"/>
+                     <field name="count_po_done" string="PO Dn"/>
+                     <field name="count_po_partial" string="PO Partial"/>
+                     <field name="count_grn" string="GRN/SRN"/>
+                     <field name="count_grn_assigned" string="GRN/SRN Av"/>
+                     <field name="count_grn_done" string="GRN/SRN Dn"/>
+                 </xpath>
+             </field>
+         </record>
+
+        <record model="ir.ui.view" id="inherit_purchase_request_line">
+             <field name="name">Inherit purchase request</field>
+             <field name="model">purchase.request</field>
+             <field name="inherit_id" ref="purchase_request.view_purchase_request_form"/>
+             <field name="arch" type="xml">
+                 <xpath expr="//field[@name='line_ids']//tree//field[@name='analytic_account_id']" position="before">
+                     <field name="price_per_product" invisible="0" string="Est Price"/>
+                     <field name="total_price" invisible="0" string="Total Price" sum="Total Price"/>
+                 </xpath>
+                 <xpath expr="//field[@name='line_ids']//tree//field[@name='analytic_account_id']" position="after">
+                     <field name="validation_budget" invisible="1"/>
+                     <field name="control_unit" string="Unit Control" attrs="{'readonly': [('validation_budget','!=',True)]}"/>
+                     <field name="budget_available" string="Budget Price" sum="Budget Price"
+                                 attrs="{'readonly': [('validation_budget','!=',True)]}"/>
+                 </xpath>
+             </field>
+         </record>
+
+
+        <record model="ir.ui.view" id="inherit_purchase_request_line1">
+             <field name="name">Inherit purchase request</field>
+             <field name="model">purchase.request</field>
+             <field name="inherit_id" ref="purchase_request.view_purchase_request_form"/>
+             <field name="arch" type="xml">
+                 <xpath expr="//field[@name='line_ids']//form//group[@name='group6']//div" position="after">
+                          <field name="price_per_product" string="Est Price " attrs="{'invisible': [('is_editable','=', True)],'readonly': [('is_editable','=', False)]}"/>
+                          <field name="price_per_product_label" string="Est Price " attrs="{'invisible': [('is_editable','=', False)]}"/>
+                          <field name="total_price" string="Total Price"/>
+                 </xpath>
+             </field>
+         </record>
+
+        <record model="ir.ui.view" id="inherit_purchase_request_line_origin2">
+             <field name="name">Inherit purchase request</field>
+             <field name="model">purchase.request</field>
+             <field name="inherit_id" ref="purchase_request.view_purchase_request_form"/>
+             <field name="arch" type="xml">
+                 <xpath expr="//field[@name='line_ids']//form//field[@name='analytic_account_id']" position="after">
+                     <field name="validation_budget" invisible="1"/>
+                     <label for="control_unit" attrs="{'invisible': [('validation_budget','!=',True)]}"/>
+                     <div attrs="{'invisible': [('validation_budget','!=',True)]}">
+                        <field name="control_unit" class="oe_inline" string="Unit Control"/>
+                     </div>
+                     <label for="budget_available" attrs="{'invisible': [('validation_budget','!=',True)]}"/>
+                     <div attrs="{'invisible': [('validation_budget','!=',True)]}">
+                        <field name="budget_available" class="oe_inline" string="Budget Price"/>
+                     </div>
+                 </xpath>
+             </field>
+         </record>
+
+        <record id="action_purchase_request_reject" model="ir.actions.act_window">
+            <field name="name">Reject Purchase Request</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">purchase.request.reject</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+
+
+        <record model="ir.ui.view" id="inherit_purchase_request_line_origin8">
+             <field name="name">Inherit purchase request</field>
+             <field name="model">purchase.request</field>
+             <field name="inherit_id" ref="purchase_request.view_purchase_request_form"/>
+             <field name="arch" type="xml">
+                <xpath expr="//button[@name='button_rejected']" position="replace">
+                     <button name="%(action_purchase_request_reject)d"
+                             attrs="{'invisible': [('validation_reject','!=',True)]}"
+                             string="Reject Purchase Request" type="action"
+                             />
+                 </xpath>
+
+                 <xpath expr="//button[@name='button_to_approve']" position="replace">
+                     <button name="button_to_approve" states="button_to_approve"
+                            string="Approve" type="object"
+                            class="oe_highlight"/>
+
+                 </xpath>
+
+                 <xpath expr="//button[@name='button_draft']" position="replace">
+                     <button name="button_draft"
+                            states="confirm"
+                            string="Reset"
+                            type="object"
+                            groups="purchase_request.group_purchase_request_manager"/>
+                 </xpath>
+
+                 <xpath expr="//button[@name='button_approved']" position="replace">
+                       <button name="button_approved"
+                            states="to_approve"
+                            string="Approve"
+                            type="object"
+                            class="oe_highlight"
+                            groups="purchase_request.group_purchase_request_manager"/>
+                 </xpath>
+
+                 <xpath expr="//field[@name='date_start']" position="replace">
+                    <field name="date_start" string="Request Date"
+                                    readonly="1" invisible="0"/>
+                 </xpath>
+
+                 <xpath expr="//field[@name='state']" position="replace">
+                     <field name="state" widget="statusbar"
+                           statusbar_visible="draft"
+                           statusbar_colors='{"approved":"blue"}'/>
+                 </xpath>
+
+                 <xpath expr="//button[@name='button_draft']" position="after">
+                     <button name="check_wkf_requester"
+                            string="Confirm Purchase" type="object"
+                            attrs="{'invisible': [('validation_requester','!=',True)]}"
+                            class="oe_highlight"
+                             />
+                     
+                     <button name="action_confirm1"
+                            string="Approve" type="object"
+                            attrs="{'invisible': [('validation_user','!=',True)]}"
+                            class="oe_highlight" />
+                     
+                     <!-- approval2 div head -->
+                     <button name="action_confirm2" states="approval2"
+                            string="Approve" type="object"
+                            class="oe_highlight" 
+                            groups="purchase_request.group_purchase_request_div_head"/>
+                     
+                     <button name="action_budget" states="budget"
+                            string="Approve" type="object"
+                            class="oe_highlight" groups="purchase_request.group_purchase_request_budget"/>
+                     
+                     <button name="action_technic"
+                            string="Approve" type="object"
+                            class="oe_highlight" attrs="{'invisible': [('validation_technic','!=',True)]}"/>
+                     
+                     <!-- approval3 dept head -->
+                     <button name="action_financial_approval1"
+                             attrs="{'invisible': [('validation_finance','!=',True)]}"
+                             string="Approve" type="object"
+                            class="oe_highlight" />
+                     
+                     <!-- approval4 div head financial -->
+                     <button name="action_financial_approval2"
+                         	string="Approve" type="object"
+                            class="oe_highlight"
+                            attrs="{'invisible': [('validation_div_financial','!=',True)]}"/>
+                     
+                     <button name="action_financial_approval3" states="approval5"
+                             string="Approve" type="object"
+                            class="oe_highlight" groups="purchase_indonesia.group_purchase_request_director"/>
+
+                     <button name="action_financial_approval4" states="approval6"
+                             string="Approve" type="object"
+                            class="oe_highlight" groups="purchase_indonesia.group_purchase_request_president_director"/>
+
+                     <button name="action_revert" attrs="{'invisible': [('validation_correction','!=',True)]}"
+                             string="Correction" type="object"
+                            class="oe_highlight" />
+
+                     <button name="action_ro_head_approval" states="approval7"
+                             string="Approve" type="object"
+                            class="oe_highlight" groups="purchase_indonesia.group_purchase_request_head_of_ro"/>
+                 </xpath>
+
+                 <xpath expr="//button[@name='button_approved']" position="after">
+                     <button name="print_purchase_request" string="Print PR/PP" type="object" states="approved" groups="purchase_request.group_purchase_request_procstaff"/>
+                 </xpath>
+
+                 <xpath expr="//field[@name='description']" position="before">
+                     <group class="oe_subtotal_footer oe_right">
+                            <div class="oe_subtotal_footer_separator oe_inline">
+                                <label for="total_estimate_price"/>
+                            </div>
+                        <field name="total_estimate_price" nolabel="1" class="oe_subtotal_footer_separator"
+                            widget="monetary" readonly="1" options="{'currency_field': 'currency_id'}"/>
+                    </group>
+                 </xpath>
+
+                 <xpath expr="//field[@name='description']" position="after">
+                     <separator string="Product And Purchase Order " attrs="{'invisible': [('state','not in', ('done','approved'))]}"/>
+                     <notebook>
+                         <page string="Product">
+                              <field name="line_product_ids" readonly="1" attrs="{'invisible': [('state','not in',  ('done','approved'))]}">
+                                    <tree string="Product Line">
+                                        <field name="product_id" on_change="onchange_product_id(product_id,product_uom_id,parent.account_analytic_id,account_analytic_id,parent.schedule_date,schedule_date)"/>
+                                        <field name="product_qty" string="QTY"/>
+                                        <field name="qty_received" string="QTY Received" class="oe_inline" invisible="0"
+                                               readonly="1"/>
+                                        <field name="qty_outstanding" string="QTY Outstanding" class="oe_inline" invisible="0"
+                                               readonly="0"/>
+                                        <field name="check_missing_product" class="oe_inline" invisible="1"
+                                               readonly="0"/>
+                                        <field name="product_uom_id" string="UOM" groups="product.group_uom"/>
+                                    </tree>
+                              </field>
+                         </page>
+                         <page string="Purchase Order">
+                             <field name="purchase_ids" readonly="1" attrs="{'invisible': [('state','not in',  ('done','approved'))]}">
+                                    <tree string="Purchase Order">
+                                        <field name="complete_name" string="Purchase Order No"/>
+                                        <field name="date_order" string="Order Date"/>
+                                        <field name="partner_id" string="Vendor"/>
+                                        <field name="state" string="Status"/>
+                                        <field name="count_grn_assigned" widget="statinfo"  string="GRN/SRN Av Mgr"/>
+                                        <field name="count_grn_assigned_user" widget="statinfo"  string="GRN/SRN Av Usr"/>
+                                    </tree>
+                                    <form>
+                                            <sheet>
+                                                <div class="oe_right oe_button_box" name="buttons">
+                                                    <button type="object"
+                                                        name="action_view_picking"
+                                                        class="oe_stat_button"
+                                                        icon="fa-truck" >
+                                                        <field name="count_grn_done" widget="statinfo" string="Dn"/>
+                                                        <field name="count_grn_assigned" widget="statinfo"  string="Mgr"/>
+                                                        <field name="count_grn_assigned_user" widget="statinfo"  string="Usr"/>
+                                                    </button>
+                                                </div>
+                                                <group>
+                                                    <group name="group6">
+                                                         <field name="complete_name" string="Reference"/>
+                                                         <field name="date_order" string="Order Date"/>
+                                                    </group>
+                                                    <group name="group7">
+                                                         <field name="partner_id"/>
+                                                         <field name="state"/>
+                                                    </group>
+                                                </group>
+                                            </sheet>
+                                        </form>
+                             </field>
+                         </page>
+                     </notebook>
+                 </xpath>
+             </field>
+         </record>
+
+        <record model="ir.ui.view" id="inherit_purchase_request_tree">
+             <field name="name">Inherit purchase request Tree</field>
+             <field name="model">purchase.request</field>
+             <field name="inherit_id" ref="purchase_request.view_purchase_request_tree"/>
+             <field name="arch" type="xml">
+                 <xpath expr="//tree" position="attributes">
+                          <attribute name='decoration-info'></attribute>
+                          <attribute name='decoration-danger'>state in ('draft','approval1','approval2','to_approve','budget','technic1','technic2','technic3','technic4','technic5','approval3','approval4','approval5','approval6')</attribute>
+                 </xpath>
+             </field>
+         </record>
+        <record id="purchase_request.view_purchase_request_search" model="ir.ui.view">
+            <field name="name">purchase.request.list.select</field>
+            <field name="model">purchase.request</field>
+            <field name="arch" type="xml">
+                <search string="Search Purchase Request">
+                    <field name="name" string="Purchase Request"/>
+                    <separator/>
+                    <field name="state"/>
+                    <filter name="unassigned" string="Unassigned"
+                            domain="[('assigned_to','=', False)]"
+                            help="Unassigned Request"/>
+                    <filter name="state_draft" string="Draft"
+                            domain="[('state','=','draft')]"
+                            help="Request is to be approved"/>
+                    <filter name="state_to_approve" string="To Approve"
+                            domain="[('state','=','to_approve')]"
+                            help="Request is to be approved"/>
+                    <filter name="state_approved" string="Approved"
+                            domain="[('state','=','approved')]"
+                            help="Request is approved"/>
+                    <filter name="state_rejected" string="Rejected"
+                            domain="[('state','=','rejected')]"
+                            help="Request is rejected"/>
+                    <filter string="Unread Messages"
+                            name="message_needaction"
+                            domain="[('message_needaction','=',True)]"/>
+                    <filter domain="[('assigned_to','=', uid)]"
+                            help="Assigned to me"/>
+                    <filter domain="[('requested_by','=', uid)]"
+                            help="My requests"/>
+                    <filter name= 'assigned_approve' domain="['|',('requested_by','=', uid),('assigned_to','=', uid)]"
+                            help="My Requests and My Approval"/>
+                    <field name="requested_by" />
+                    <field name="assigned_to" />
+                    <field name="picking_type_id"/>
+                    <separator/>
+                    <filter name="filter_month" icon="terp-go-month" string="This Month"
+                            domain="[('date_start','&lt;=',(context_today()+relativedelta(day=31)).strftime('%%Y-%%m-%%d')),
+                            ('date_start','&gt;=',(context_today()-relativedelta(day=1)).strftime('%%Y-%%m-%%d'))]"/>
+                    <filter name="filter_year" icon="terp-go-year" string="This Year"
+                            domain="[('date_start','&lt;=',(context_today()+relativedelta(day=31, month=12)).strftime('%%Y-%%m-%%d')),
+                            ('date_start','&gt;=',(context_today()-relativedelta(day=1, month=1)).strftime('%%Y-%%m-%%d'))]"/>
+                    <separator/>
+                    <filter icon="terp-go-month" string="Previous Month"
+                            domain="[('date_start','&lt;=',(context_today()+relativedelta(months=0,day=1,days=-1)).strftime('%Y-%m-%d')),
+                            ('date_start','&gt;=',(context_today()+relativedelta(months=-1,day=1)).strftime('%Y-%m-%d'))]"/>
+                    <!-- Relativedelta required weeks, days and weekday -->
+                    <filter icon="terp-go-month" string="Previous Week"
+                            domain="[('date_start','&lt;=',(context_today()+relativedelta(weeks=-2, days=7, weekday=6)).strftime('%Y-%m-%d')),
+                            ('date_start','&gt;=',(context_today()+relativedelta(weeks=-2, days=1, weekday=0)).strftime('%Y-%m-%d'))]"/>
+                    <separator/>
+                    <group expand="0" string="Group By...">
+                        <filter name="by_month" string="Month"
+                                context="{'group_by': 'date_start:month'}"/>
+                        <filter name="by_week" string="Week"
+                                context="{'group_by': 'date_start:week'}"/>
+                        <filter name="by_date" string="Date"
+                                context="{'group_by': 'date_start:day'}"/>
+                        <filter string="Requested by" icon="terp-personal"
+                                domain="[]"
+                                context="{'group_by':'requested_by'}"/>
+                        <filter string="Assigned to" icon="terp-personal"
+                                name="group_assigned_to"
+                                domain="[]"
+                                context="{'group_by':'assigned_to'}"/>
+                        <filter name="by_product_type" string="Product Type"
+                                context="{'group_by': 'type_product'}"/>
+
+                        <filter string="Source" icon="terp-gtk-jump-to-rtl" domain="[]" context="{'group_by':'origin'}"/>
+                        <filter string="Start Date" icon="terp-go-month" domain="[]" context="{'group_by':'date_start'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="purchase_request.purchase_request_line_search" model="ir.ui.view">
+            <field name="name">purchase.request.line.search</field>
+            <field name="model">purchase.request.line</field>
+            <field name="arch" type="xml">
+                <search string="Search Purchase Request">
+                    <field name="request_id"/>
+                    <field name="product_id"/>
+                    <field name="requested_by"/>
+                    <field name="assigned_to"/>
+                    <field name="date_start"/>
+                    <field name="date_required"/>
+                    <field name="analytic_account_id"/>
+                    <field name="procurement_id"/>
+                    <filter name="request_state_draft" string="Draft"
+                            domain="[('request_state','=','draft')]"
+                            help="Request is to be approved"/>
+                    <filter name="request_state_to_approve" string="To Approve"
+                            domain="[('request_state','=','to_approve')]"
+                            help="Request is to be approved"/>
+                    <filter name="request_state_approved" string="Approved"
+                            domain="[('request_state','=','approved')]"
+                            help="Request is approved"/>
+                    <filter name="request_state_rejected" string="Rejected"
+                            domain="[('request_state','=','rejected')]"
+                            help="Request is rejected"/>
+                    <filter domain="[('assigned_to','=', uid)]"
+                            help="Assigned to me"/>
+                    <filter domain="[('requested_by','=', uid)]"
+                            help="My requests"/>
+                    <separator/>
+                    <filter name="filter_month" icon="terp-go-month" string="This Month"
+                            domain="[('date_start','&lt;=',(context_today()+relativedelta(day=31)).strftime('%%Y-%%m-%%d')),
+                            ('date_start','&gt;=',(context_today()-relativedelta(day=1)).strftime('%%Y-%%m-%%d'))]"/>
+                    <filter name="filter_year" icon="terp-go-year" string="This Year"
+                            domain="[('date_start','&lt;=',(context_today()+relativedelta(day=31, month=12)).strftime('%%Y-%%m-%%d')),
+                            ('date_start','&gt;=',(context_today()-relativedelta(day=1, month=1)).strftime('%%Y-%%m-%%d'))]"/>
+                    <separator/>
+                    <filter icon="terp-go-month" string="Previous Month"
+                            domain="[('date_start','&lt;=',(context_today()+relativedelta(months=0,day=1,days=-1)).strftime('%Y-%m-%d')),
+                            ('date_start','&gt;=',(context_today()+relativedelta(months=-1,day=1)).strftime('%Y-%m-%d'))]"/>
+                    <!-- Relativedelta required weeks, days and weekday -->
+                    <filter icon="terp-go-month" string="Previous Week"
+                            domain="[('date_start','&lt;=',(context_today()+relativedelta(weeks=-2, days=7, weekday=6)).strftime('%Y-%m-%d')),
+                            ('date_start','&gt;=',(context_today()+relativedelta(weeks=-2, days=1, weekday=0)).strftime('%Y-%m-%d'))]"/>
+                    <separator/>
+                    <group expand="0" string="Group By...">
+                        <filter name="by_month" string="Month"
+                                context="{'group_by': 'date_start:month'}"/>
+                        <filter name="by_week" string="Week"
+                                context="{'group_by': 'date_start:week'}"/>
+                        <filter name="by_date" string="Date"
+                                context="{'group_by': 'date_start:day'}"/>
+                        <filter string="Product"
+                                domain="[]" context="{'group_by' : 'product_id'}" />
+                        <filter string="Requested by"
+                                domain="[]"
+                                context="{'group_by':'requested_by'}"/>
+                        <filter string="Assigned to"
+                                domain="[]"
+                                context="{'group_by':'assigned_to'}"/>
+                        <filter string="Request status"
+                                domain="[]"
+                                context="{'group_by':'request_state'}"/>
+                        <filter string="Analytic Account"
+                                domain="[]"
+                                context="{'group_by':'analytic_account_id'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="purchase_request.purchase_request_form_action">
+            <field name="name">Purchase Requests</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">purchase.request</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="search_view_id" ref="purchase_request.view_purchase_request_search"/>
+            <field name="context">{"search_default_assigned_approve":1}</field>
+            <field name="help" type="html">
+              <p class="oe_view_nocontent_create">
+                Click to start a new purchase request process.
+              </p><p>
+                A purchase request is an instruction to Purchasing to procure
+                a certain quantity of materials services, so that they are
+                available at a certain point in time.
+              </p>
+            </field>
+        </record>
+
+        <menuitem
+            action="purchase_request.purchase_request_line_form_action"
+            id="menu_purchase_request_line"
+            parent="purchase.menu_procurement_management" sequence="16"/>
+
+        <menuitem
+            id="menu_purchase_request_line_act"
+            sequence="20"
+            parent="purchase_request.menu_purchase_request"
+            action="purchase_request.purchase_request_line_form_action"
+            />
+
+
+
+    </data>
+</openerp>

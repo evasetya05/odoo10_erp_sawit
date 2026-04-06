@@ -1,0 +1,17 @@
+"id","name","model_id:id","group_id:id","perm_read","perm_write","perm_create","perm_unlink"
+"estate_hr_attendance_estate_payroll_officer","estate.hr.attendance.estate.payroll.officer","estate.model_estate_hr_attendance","estate_payroll.estate_payroll_officer",1,1,1,1
+"hr_contract_estate_payroll_officer","hr.contract.estate.payroll.officer","hr_contract.model_hr_contract","estate_payroll.estate_payroll_officer",1,1,1,1
+"hr_contract_type_estate_payroll_officer","hr.contract.type.estate.payroll.officer","hr_contract.model_hr_contract_type","estate_payroll.estate_payroll_officer",1,0,0,0
+"hr_contribution_register_estate_payroll_officer","hr.contribution.register.estate.payroll.officer","hr_payroll.model_hr_contribution_register","estate_payroll.estate_payroll_officer",1,0,0,0
+"hr_payroll_structure_estate_payroll_officer","hr.payroll.structure.estate.payroll.officer","hr_payroll.model_hr_payroll_structure","estate_payroll.estate_payroll_officer",1,0,0,0
+"hr_payslip_estate_payroll_officer","hr.payslip.estate.payroll.officer","hr_payroll.model_hr_payslip","estate_payroll.estate_payroll_officer",1,1,1,1
+"hr_payslip_employees_estate_payroll_officer","hr.payslip.employees.estate.payroll.officer","hr_payroll.model_hr_payslip_employees","estate_payroll.estate_payroll_officer",1,1,1,1
+"hr_payslip_input_estate_payroll_officer","hr.payslip.input.estate.payroll.officer","hr_payroll.model_hr_payslip_input","estate_payroll.estate_payroll_officer",1,1,1,1
+"hr_payslip_line_estate_payroll_officer","hr.payslip.line.estate.payroll.officer","hr_payroll.model_hr_payslip_line","estate_payroll.estate_payroll_officer",1,1,1,1
+"hr_payslip_run_estate_payroll_officer","hr.payslip.run.estate.payroll.officer","hr_payroll.model_hr_payslip_run","estate_payroll.estate_payroll_officer",1,1,1,1
+"hr_payslip_worked_days_estate_payroll_officer","hr.payslip.worked_days.estate.payroll.officer","hr_payroll.model_hr_payslip_worked_days","estate_payroll.estate_payroll_officer",1,1,1,1
+"hr_rule_input_estate_payroll_officer","hr.rule.input.estate.payroll.officer","hr_payroll.model_hr_rule_input","estate_payroll.estate_payroll_officer",1,1,1,1
+"hr_salary_rule_estate_payroll_officer","hr.salary.rule.estate.payroll.officer","hr_payroll.model_hr_salary_rule","estate_payroll.estate_payroll_officer",1,0,0,0
+"hr_salary_rule_category_estate_payroll_officer","hr.salary.rule.category.estate.payroll.officer","hr_payroll.model_hr_salary_rule_category","estate_payroll.estate_payroll_officer",1,0,0,0
+"estate_ukeep_labour_estate_payroll_officer","estate.ukeep.labour.estate.payroll.officer","estate.model_estate_upkeep_labour","estate_payroll.estate_payroll_officer",1,0,0,0
+"estate_ukeep_estate_payroll_officer","estate.ukeep.estate.payroll.officer","estate.model_estate_upkeep","estate_payroll.estate_payroll_officer",1,0,0,0

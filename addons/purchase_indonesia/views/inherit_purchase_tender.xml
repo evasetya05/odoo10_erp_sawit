@@ -1,0 +1,634 @@
+<openerp>
+    <data>
+        <record model="ir.ui.view" id="view_form_inherit_button_comparison_tracability">
+             <field name="name">Button comparison Traceability</field>
+             <field name="model">purchase.requisition</field>
+             <field name="inherit_id" ref="purchase_requisition.view_purchase_requisition_form"/>
+             <field name="arch" type="xml">
+                 <xpath expr="//div[@class='oe_button_box']" position="inside">
+                 	<button name="set_is_confirmation_true"
+                                type="object"
+                                class="oe_stat_button"
+                                string="Conf. PP"
+                                icon="fa-list-alt"
+                                attrs="{'invisible': [('is_pp_confirmation', '=', True)]}"
+                                >
+                  	</button>
+                  	<button name="set_is_confirmation_false"
+                                type="object"
+                                class="oe_stat_button"
+                                string="Unconfirmed Conf. PP"
+                                icon="fa-list-alt"
+                                attrs="{'invisible': [('is_pp_confirmation', '!=', True)]}"
+                                >
+                  	</button>    
+                   	<button name="return_action_to_open"
+                                type="object"
+                                class="oe_stat_button"
+                                string="QCF"
+                                icon="fa-list-alt"
+                                context="{'xml_id':'quotation_comparison_action'}"
+                                attrs="{'invisible': [('validation_qcf', '!=', True)]}"
+                                >
+                     </button>
+                     <button name="purchase_request_correction" type="object"
+                                class="oe_stat_button"
+                                string="Corection PP"
+                                icon ="fa-reply"
+                             attrs="{'invisible': [('validation_button_correction','=',False)]}"
+                             >
+                     </button>
+                 </xpath>
+
+
+             </field>
+         </record>
+
+        <record id="purchase_requisition.action_purchase_requisition_partner" model="ir.actions.act_window">
+               <field name="name">Choose Vendor</field>
+               <field name="type">ir.actions.act_window</field>
+               <field name="res_model">purchase.requisition.partner</field>
+               <field name="view_type">form</field>
+               <field name="view_mode">form</field>
+               <field name="context">{'record_id' : active_id}</field>
+               <field name="target">new</field>
+        </record>
+
+        <record model="ir.ui.view" id="view_form_inherit_comparison_tracability">
+             <field name="name">Button comparison Traceability</field>
+             <field name="model">purchase.requisition</field>
+             <field name="inherit_id" ref="purchase_requisition.view_purchase_requisition_form"/>
+             <field name="arch" type="xml">
+
+                 <xpath expr="//header/button[@name='generate_po']" position="after">
+                     <button name="tender_state_closed" states="done" string="PP Close" type="object" class="oe_highlight"/>
+                 </xpath>
+
+                 <xpath expr="//field[@name='state']" position="replace">
+                     <field name="state" widget="statusbar" statusbar_visible="draft,in_progress" statusbar_colors='{"in_progress":"blue"}'/>
+                 </xpath>
+
+                 <xpath expr="//h1/field[@name='name']" position="replace">
+                    	<field name="request_id" class="oe_inline" invisible="0" readonly="1"/>
+                 </xpath>
+
+                 <xpath expr="//field[@name='origin']" position="replace">
+                     <field name="origin" placeholder="e.g. PO0025"
+                            invisible="1"/>
+                 </xpath>
+
+                 <xpath expr="//button[@name='open_product_line']" position="replace">
+                     <button name="open_product_line" type="object" string="Product Lines" class="oe_stat_button" icon="fa-list"
+                        invisible="1" groups="purchase.group_advance_bidding"/>
+                 </xpath>
+
+                  <xpath expr="//button[@name='open_rfq']" position="replace">
+                     <button name="open_rfq" type="object" string="RFQs/Bids" class="oe_stat_button" icon="fa-list-alt"
+                        invisible="1"/>
+                 </xpath>
+
+                 <xpath expr="//button[@name='generate_po']" position="replace">
+                     <button name="set_done" states="open" string="Done" type="object" class="oe_highlight"/>
+                 </xpath>
+
+
+                 <xpath expr="//field[@name='schedule_date']" position="after">
+                     <field name="quotation_state" string="Status QCF"
+                            invisible="0"/>
+                 </xpath>
+
+                 <xpath expr="//field[@name='origin']" position="after">
+                     <field name="complete_name" readonly="1" string="Purchase Tender"/>
+                     <field name="is_spec_not_clear"/>
+                 </xpath>
+
+                 <xpath expr="//field[@name='schedule_date']" position="replace">
+                     <field name="schedule_date" string="Due Date" invisible="1" attrs="{'readonly': [('state','not in',('draft'))]}"/>
+                 </xpath>
+
+                 <xpath expr="//field[@name='schedule_date']" position="after">
+                     <field name="due_date" string="Due Date" attrs="{'readonly': [('state','not in',('draft'))]}"/>
+                     <field name="validation_due_date" invisible="1"/>
+                 </xpath>
+                 
+                 <xpath expr="//field[@name='user_id']" position="before">
+                 	<field name="total_estimate_price"/>
+                 </xpath>
+
+                 <xpath expr="//field[@name='user_id']" position="after">
+                     <field name="is_qcf_draft" invisible="1"/>
+                     <field name="is_pp_confirmation" invisible="0"/>
+                     <field name="validation_button_correction" invisible="1"/>
+                     <field name="validation_correction" invisible="1"/>
+                     <field name="validation_missing_product" invisible="1"/>
+                     <field name="comparison_id" invisible="1"/>
+                     <field name="check_missing_product" invisible="1"/>
+                     <field name="validation_qcf" invisible="1"/>
+                     <field name="check_backorder" invisible="1"/>
+                     <field name="companys_id" string="Company" attrs="{'readonly': [('state','not in',('draft'))]}"/>
+                     <field name="type_location" string="Location" invisible="1"/>
+                     <field name="location" string="Location" attrs="{'readonly': [('state','not in',('draft'))]}"/>
+                     <field name="force_closing" string="Force Close Tender" attrs="{'readonly': [('state','not in',('done'))]}" invisible="1"/>
+                     <field name="validation_check_backorder" string="Back Order" invisible="1"/>
+                 </xpath>
+
+                 <xpath expr="//tree/field[@name='product_id']" position="after">
+                           <field name="est_price" string="Est Price" class="oe_inline" invisible="0"
+                               readonly="1"/>
+                 </xpath>
+
+                 <xpath expr="//sheet/notebook/page/field[@name='line_ids']" position="attributes">
+                      <attribute name="attrs">{'readonly': True}</attribute>
+                 </xpath>
+
+                 <xpath expr="//tree/field[@name='product_qty']" position="after">
+                           <field name="qty_received" class="oe_inline" invisible="0"
+                               readonly="1"/>
+                           <field name="qty_outstanding" class="oe_inline" invisible="1"
+                               readonly="0"/>
+                           <field name="qty_outstanding_comp" class="oe_inline" invisible="0"
+                               readonly="0"/>
+                            <field name="qty_po" class="oe_inline" invisible="0" readonly="1" />
+                            <field name="check_missing_product" class="oe_inline" invisible="1"
+                               readonly="0"/>
+                 </xpath>
+
+                 <xpath expr="//tree/field[@name='account_analytic_id']" position="after">
+                     <field name="date_cancel" string="Date Cancel" />
+                     <field name="enable_cancel" invisible="1"/>
+                     <button icon="gtk-cancel" name="action_cancel_product" string="Cancel this product!" type="object"
+                            attrs="{'invisible': [('enable_cancel', '=', False)]}"/>
+
+                 </xpath>
+
+                 <xpath expr="//tree/field[@name='schedule_date']" position="replace">
+                           <field name="schedule_date" string="Due Date" invisible="1"/>
+                 </xpath>
+                 <xpath expr="//form/group/field[@name='schedule_date']" position="replace">
+                           <field name="schedule_date" string="Due Date" invisible="1"/>
+                 </xpath>
+                 <xpath expr="//tree/field[@name='name']" position="replace">
+                        <field name="name" invisible="1" string="Reference"/>
+                 </xpath>
+                 <xpath expr="//tree/field[@name='name']" position="after">
+                         <field name="complete_name" invisible="0"
+                               string="Reference"/>
+                         <field name="po_no" invisible="1"
+                               readonly="1"/>
+                         <field name="hide" invisible="1"/>
+                 </xpath>
+
+                 <xpath expr="//button[@name='%(purchase_requisition.action_purchase_requisition_partner)d']" position="replace">
+                         <button name="%(purchase_requisition.action_purchase_requisition_partner)d" type="action"
+                        string="Request a Quotation" icon="fa-cogs"
+                        attrs="{'invisible': [('is_qcf_draft','!=',True)]}"/>
+                 </xpath>
+
+                 <xpath expr="//button[@name='%(purchase_requisition.action_purchase_requisition_partner)d']" position="after">
+                        <button name="create_backorder_quotation_comparison_form" type="object"
+                                string="Back Order PO"
+                                icon ="fa-reply"
+                             attrs="{'invisible': [('check_backorder','=',True)]}"
+                             />
+                 </xpath>
+
+                 <xpath expr="//button[@name='%(purchase_requisition.action_purchase_requisition_partner)d']" position="after">
+                        <button name="create_missing_product_quotation_comparison_form" type="object"
+                                string="Order Outstanding Product"
+                                icon ="fa-reply"
+                             attrs="{'invisible': [('validation_missing_product','=',False)]}"
+                             />
+                 </xpath>
+
+                 <xpath expr="//field/tree[1]/field[@name='name']" position="before">
+                     <field name="validation_check_confirm_vendor" string="QR"/>
+                 </xpath>
+                 
+                 <xpath expr="//field[@name='multiple_rfq_per_supplier']" position="replace">
+                     <field name="multiple_rfq_per_supplier" invisible="1"/>
+                 </xpath>
+                 
+              	<xpath expr="//button[@name='button_cancel']" position="replace">
+	            	<button name="button_cancel" states="draft,sent,to approve,purchase" string="Cancel Purchase Order" type="object" icon="fa-times" groups="purchase.group_purchase_manager" />
+              	</xpath>
+              	
+              	<xpath expr="//button[@name='button_confirm']" position="replace">
+              	    <button name="button_confirm" states="draft" string="Confirm Purchase Order" type="object" icon="fa-check" invisible="1"/>
+              	</xpath>
+              	
+              	<xpath expr="//button[@name='button_approve']" position="replace">
+              	    <button name="button_approve" states="to approve" string="Approved by Vendor" type="object" icon="fa-check-square-o" invisible="1"/>
+              	</xpath>
+				
+             </field>
+         </record>
+
+        <record model="ir.ui.view" id="inherit_purchase_requisition_tree">
+             <field name="name">Inherit purchase requisition Tree</field>
+             <field name="model">purchase.requisition</field>
+             <field name="inherit_id" ref="purchase_requisition.view_purchase_requisition_tree"/>
+             <field name="arch" type="xml">
+                 <xpath expr="//tree" position="attributes">
+                          <attribute name='colors'>red:validation_due_date==True</attribute>
+                 </xpath>
+
+                 <xpath expr="//field[@name='state']" position="after">
+                     <field name="first_product_name"/>
+                     <field name="quotation_state" string="Status QCF" invisible="1"/>
+                     <field name="is_qcf_done" string="Quotation"/>
+                     <field name="is_po_done" string="PO"/>
+                     <field name="is_grn_done" string="GRN/SRN"/>
+                     <field name="is_inv_done" string="Invoice"/>
+                 </xpath>
+             </field>
+         </record>
+
+        <record model="ir.ui.view" id="view_form_inherit_purchase_requisition_tree">
+             <field name="name">Inherit Purchase Requisition Tree</field>
+             <field name="model">purchase.requisition</field>
+             <field name="inherit_id" ref="purchase_requisition.view_purchase_requisition_tree"/>
+             <field name="arch" type="xml">
+                 <xpath expr="//field[@name='origin']" position="replace">
+                     <field name="origin" invisible="1"/>
+                 </xpath>
+                  <xpath expr="//field[@name='date_end']" position="replace">
+                     <field name="date_end" invisible="1"/>
+                 </xpath>
+                 <xpath expr="//field[@name='name']" position="replace">
+                     <field name="origin" invisible="0" string="Request Reference"/>
+                 </xpath>
+                 <xpath expr="//field[@name='ordering_date']" position="after">
+                     <field name="due_date" string="Due Date"/>
+                     <field name="max_grn_date"/>
+                     <field name="validation_due_date" invisible="1"/>
+                 </xpath>
+
+             </field>
+         </record>
+
+        <record id="purchase_requisition.view_purchase_requisition_filter" model="ir.ui.view">
+            <field name="name">purchase.requisition.list.select</field>
+            <field name="model">purchase.requisition</field>
+            <field name="arch" type="xml">
+                <search string="Search Call for Tenders">
+                    <!--  field name="name" string="Call for Tenders"/-->
+                    <!--  field name="exclusive" /-->
+                    <field name="request_id" string="Purchase Request"/>
+                    <filter string="Active PP" domain="[('request_id.active','=',True)]" help="Active PP"/>
+                    <filter string="New" domain="[('state','=','draft')]" help="New Call for Tenders"/>
+                    <filter string="Confirmed" domain="[('state','=','in_progress')]" help="Call for Tenders in negotiation"/>
+                    <filter string="Closed Tenders" domain="[('state','=','closed')]" help="Call for Tenders where tenders are closed"/>
+                    <filter string="Quotation Yet" domain="['|',('is_qcf_done','!=','True'),('is_qcf_done','=',False)]" help="Call for Tenders where all product have not been quoted"/>
+                    <filter string="PO Yet" domain="['|',('is_po_done','!=','True'),('is_po_done','=',False)]" help="Call for Tenders where all product have not been PO'ed"/>
+                    <filter string="GRN/SRN Yet" domain="['|',('is_grn_done','!=','True'),('is_grn_done','=',False)]" help="Call for Tenders where all product have not been received"/>
+                    <filter string="Invoice Yet" domain="['|',('is_inv_done','!=','True'),('is_inv_done','=',False)]" help="Call for Tenders where all product have not been invoiced -validate"/>
+                    <filter string="PP Done" domain="[('is_qcf_done','=','True'),('is_po_done','=','True'),('is_grn_done','=','True'),('is_inv_done','=','True')]" help="Call for Tenders where all product have been invoiced -validate"/>
+                    <separator/>
+                    <filter string="Unassigned"  domain="[('state','=','draft')]" help="Unassigned  Requisition"/>
+                    <!--<filter name="due_date" string="Due Date" domain="[('state','!=','done'),('schedule_date','&lt;',ordering_date)]"/>-->
+                    <field name="user_id" />
+                    <separator/>
+                    <filter name="filter_month" icon="terp-go-month" string="This Month"
+                            domain="[('ordering_date','&lt;=',(context_today()+relativedelta(day=31)).strftime('%%Y-%%m-%%d')),
+                            ('ordering_date','&gt;=',(context_today()-relativedelta(day=1)).strftime('%%Y-%%m-%%d'))]"/>
+                    <filter name="filter_year" icon="terp-go-year" string="This Year"
+                            domain="[('ordering_date','&lt;=',(context_today()+relativedelta(day=31, month=12)).strftime('%%Y-%%m-%%d')),
+                            ('ordering_date','&gt;=',(context_today()-relativedelta(day=1, month=1)).strftime('%%Y-%%m-%%d'))]"/>
+                    <separator/>
+                    <filter icon="terp-go-month" string="Previous Month"
+                            domain="[('ordering_date','&lt;=',(context_today()+relativedelta(months=0,day=1,days=-1)).strftime('%Y-%m-%d')),
+                            ('ordering_date','&gt;=',(context_today()+relativedelta(months=-1,day=1)).strftime('%Y-%m-%d'))]"/>
+                    <!-- Relativedelta required weeks, days and weekday -->
+                    <filter icon="terp-go-month" string="Previous Week"
+                            domain="[('ordering_date','&lt;=',(context_today()+relativedelta(weeks=-2, days=7, weekday=6)).strftime('%Y-%m-%d')),
+                            ('ordering_date','&gt;=',(context_today()+relativedelta(weeks=-2, days=1, weekday=0)).strftime('%Y-%m-%d'))]"/>
+                    <separator/>
+                    <group expand="0" string="Group By">
+                        <filter name="by_month" string="Month"
+                                context="{'group_by': 'ordering_date:month'}"/>
+                        <filter name="by_week" string="Week"
+                                context="{'group_by': 'ordering_date:week'}"/>
+                        <filter name="by_date" string="Date"
+                                context="{'group_by': 'ordering_date:day'}"/>
+                        <filter string="Responsible" domain="[]" context="{'group_by':'user_id'}"/>
+                        <filter string="Source" domain="[]" context="{'group_by':'origin'}"/>
+                        <filter string="Status" domain="[]" context="{'group_by':'state'}"/>
+                        <filter string="Ordering Date" domain="[]" context="{'group_by':'ordering_date'}"/>
+                        <filter string="End Month" domain="[]" context="{'group_by':'date_end'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+		<!--pivot-->
+        <record id="purchase_requisition_view_pivot" model="ir.ui.view">
+            <field name="name">Purchase Requisition Pivot</field>
+            <field name="model">purchase.requisition</field>
+            <field name="arch" type="xml">
+                <pivot>
+                    <field name="ordering_date" interval="month" type="row"/>
+                    <field name="is_qcf_done" type="col"/>
+                    <field name="is_po_done" type="col"/>
+                    <field name="is_grn_done" type="col"/>
+                    <field name="is_inv_done" type="col"/>
+                </pivot>
+            </field>
+        </record>
+        <!--/pivot-->
+
+        <!--graph-->
+        <record id="purchase_requisition_view_graph" model="ir.ui.view">
+            <field name="name">Purchase Requisition Graph</field>
+            <field name="model">purchase.requisition</field>
+            <field name="arch" type="xml">
+                <graph type="line" string="Purchase Request Chart">
+                    <field name="ordering_date" interval="month" type="row"/>
+                    <field name="is_qcf_done" type="col"/>
+                    <field name="is_po_done" type="col"/>
+                    <field name="is_grn_done" type="col"/>
+                    <field name="is_inv_done" type="col"/>
+                </graph>
+            </field>
+        </record>
+        <!--/graph-->
+        
+        <record model="ir.actions.act_window" id="purchase_requisition.action_purchase_requisition">
+	        <field name="name">Purchase Tenders</field>
+	        <field name="res_model">purchase.requisition</field>
+	        <field name="view_mode">tree,pivot,graph,form</field>
+	    </record>
+		
+        <menuitem id="purchase_summary_report" name="Summary Reports" parent="base.menu_purchase_root" sequence="99"
+        	groups="purchase_request.group_purchase_request_user"/>
+        
+        <menuitem id="purchase_request_summary_report" parent="purchase_request.parent_menu_purchase_request" name="Summary Reports" sequence="99"
+            groups="purchase_request.group_purchase_request_user"/>
+        
+        <!-- summary progress pp -->
+		<record id="view_summary_progress_pp_report_tree" model="ir.ui.view">
+			<field name="name">Summary Progress Purchase Request</field>
+			<field name="model">v.summary.progress.pp.report</field>
+			<field name="priority" eval="1"/>
+			<field name="arch" type="xml">
+			    <tree decoration-bf="id in (1,2,12,14,19)">
+			        <field name="company_name"/>
+			        <field name="category_name"/>
+			        <field name="ho"/>
+			        <field name="ro"/>
+			        <field name="po_done"/>
+			        <field name="po_undone"/>
+			    </tree>
+			</field>
+	   	</record>
+	   	
+		<record model="ir.actions.act_window" id="summary_progress_pp_report_action">
+            <field name="name">Summary Progress PP</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">v.summary.progress.pp.report</field>
+            <field name="view_mode">tree</field>
+        </record>
+	   	
+		<menuitem parent="purchase_summary_report"
+	        id="menu_summary_progress_pp_report"
+	        sequence="712"
+	        action="summary_progress_pp_report_action"/>
+		
+		<!-- purchase requisition line -->
+		<record id="v_purchase_requisition_line_tree" model="ir.ui.view">
+			<field name="name">Summary Tender Line</field>
+			<field name="model">v.purchase.requisition.line</field>
+			<field name="priority" eval="1"/>
+			<field name="arch" type="xml">
+			    <tree>
+			        <field name="requested_by"/>
+			        <field name="department_id"/>	
+			        <field name="create_date"/>
+			        <field name="approve_date"/>
+			        <field name="request_id"/>
+			        <field name="company_id"/>
+			        <field name="category"/>
+			        <field name="product_id"/>
+			        <field name="product_qty"/>
+			        <field name="qty_received"/>
+			        <field name="qty_outstanding"/>
+			        <field name="product_uom_id"/>
+			        <field name="is_po_done"/>
+			        <field name="pic"/>
+			        <field name="qcf_id"/>
+			        <field name="po_approve_date"/>
+			        <field name="po_id"/>
+			        <field name="partner_id"/>
+			        <field name="price_unit"/>
+			        <field name="price_tax"/>
+			        <field name="price_subtotal"/>
+			        <field name="completion_date"/>
+			        <field name="grn_id"/>
+			        <field name="is_inv_done"/>
+			    </tree>
+			</field>
+	   	</record>
+	   	
+		<record id="v_purchase_requisition_line_tree_filter" model="ir.ui.view">
+            <field name="name">v.purchase.requisition.line.select</field>
+            <field name="model">v.purchase.requisition.line</field>
+            <field name="arch" type="xml">
+                <search string="Search Purchase Request">
+                    <field name="request_id"/>
+                    <filter name="filter_month" icon="terp-go-month" string="This Month"
+                            domain="[('approve_date','&lt;=',(context_today()+relativedelta(day=31)).strftime('%%Y-%%m-%%d')),
+                            ('approve_date','&gt;=',(context_today()-relativedelta(day=1)).strftime('%%Y-%%m-%%d'))]"/>
+                    <filter name="filter_year" icon="terp-go-year" string="This Year"
+                            domain="[('approve_date','&lt;=',(context_today()+relativedelta(day=31, month=12)).strftime('%%Y-%%m-%%d')),
+                            ('approve_date','&gt;=',(context_today()-relativedelta(day=1, month=1)).strftime('%%Y-%%m-%%d'))]"/>
+              		<separator/>
+	          		<filter icon="terp-go-month" string="Previous Month"
+		                	domain="[('approve_date','&lt;=',(context_today()+relativedelta(months=0,day=1,days=-1)).strftime('%Y-%m-%d')),
+		                  	('approve_date','&gt;=',(context_today()+relativedelta(months=-1,day=1)).strftime('%Y-%m-%d'))]"/>
+                    <group string="Group By">
+                        <filter name="company" string="Company"
+                                context="{'group_by': 'company_id'}"/>
+                        <filter name="by_month" string="Month"
+                                context="{'group_by': 'approve_date:month'}"/>
+                    </group>
+           		</search>
+           	</field>
+	 	</record>
+	 	
+		<record model="ir.actions.act_window" id="v_purchase_requisition_line_action">
+            <field name="name">Summary Tender Line</field>
+            <field name="context">{'search_default_filter_month':1}</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">v.purchase.requisition.line</field>
+            <field name="view_mode">tree</field>
+        </record>
+	   	
+		<menuitem parent="purchase_summary_report"
+	        id="menu_v_purchase_requisition_line"
+	        sequence="712"
+	        action="v_purchase_requisition_line_action"/>
+		
+		<menuitem parent="purchase_request_summary_report"
+	        id="menu_v_purchase_requisition_line_1"
+	        sequence="713"
+	        action="v_purchase_requisition_line_action"/>
+		
+		<!-- purchase requisition -->
+		<record id="v_purchase_requisition_tree" model="ir.ui.view">
+			<field name="name">Summary Tender</field>
+			<field name="model">v.purchase.requisition</field>
+			<field name="priority" eval="1"/>
+			<field name="arch" type="xml">
+			    <tree>
+			        <field name="create_date"/>
+			        <field name="approve_date"/>
+			        <field name="request_id"/>
+			        <field name="company_id"/>
+			        <field name="category"/>
+			        <field name="pr_state"/>
+			        <field name="is_po_done"/>
+			        <field name="pic"/>
+			        <field name="qcf_id"/>
+			        <field name="po_approve_date"/>
+			        <field name="po_id"/>
+			        <field name="completion_date"/>
+			        <field name="grn_id"/>
+			        <field name="is_inv_done"/>
+			    </tree>
+			</field>
+	   	</record>
+	   	
+		<record id="v_purchase_requisition_tree_filter" model="ir.ui.view">
+            <field name="name">v.purchase.requisition.select</field>
+            <field name="model">v.purchase.requisition</field>
+            <field name="arch" type="xml">
+                <search string="Search Purchase Request">
+                    <field name="request_id"/>
+                    <filter name="filter_month" icon="terp-go-month" string="This Month"
+                            domain="[('approve_date','&lt;=',(context_today()+relativedelta(day=31)).strftime('%%Y-%%m-%%d')),
+                            ('approve_date','&gt;=',(context_today()-relativedelta(day=1)).strftime('%%Y-%%m-%%d'))]"/>
+                    <filter name="filter_year" icon="terp-go-year" string="This Year"
+                            domain="[('approve_date','&lt;=',(context_today()+relativedelta(day=31, month=12)).strftime('%%Y-%%m-%%d')),
+                            ('approve_date','&gt;=',(context_today()-relativedelta(day=1, month=1)).strftime('%%Y-%%m-%%d'))]"/>
+              		<separator/>
+	          		<filter icon="terp-go-month" string="Previous Month"
+		                	domain="[('approve_date','&lt;=',(context_today()+relativedelta(months=0,day=1,days=-1)).strftime('%Y-%m-%d')),
+		                  	('approve_date','&gt;=',(context_today()+relativedelta(months=-1,day=1)).strftime('%Y-%m-%d'))]"/>
+                    <group string="Group By">
+                        <filter name="company" string="Company"
+                                context="{'group_by': 'company_id'}"/>
+                        <filter name="by_month" string="Month"
+                                context="{'group_by': 'approve_date:month'}"/>
+                    </group>
+           		</search>
+           	</field>
+	 	</record>
+	   	
+        <record id="v_purchase_requisition_tree_pivot" model="ir.ui.view">
+            <field name="name">Summary Tender</field>
+            <field name="model">v.purchase.requisition</field>
+            <field name="arch" type="xml">
+                <pivot>
+                    <field name="ordering_date" interval="month" type="row"/>
+                    <field name="status" type="col"/>
+                </pivot>
+            </field>
+        </record>
+	   	
+		<record model="ir.actions.act_window" id="v_purchase_requisition_action">
+            <field name="name">Summary Tender</field>
+            <field name="context">{'search_default_filter_month':1}</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">v.purchase.requisition</field>
+            <field name="view_mode">tree,pivot</field>
+        </record>
+	   	
+		<menuitem parent="purchase_summary_report"
+	        id="menu_v_purchase_requisition"
+	        sequence="713"
+	        action="v_purchase_requisition_action"/>
+		
+		<menuitem parent="purchase_request_summary_report"
+	        id="menu_v_purchase_requisition_1"
+	        sequence="713"
+	        action="v_purchase_requisition_action"/>
+		
+		<record model="ir.actions.act_window" id="purchase.action_purchase_line_product_tree">
+          	<field name="context">{}</field>
+            <field name="res_model">purchase.order.line</field>
+            <field name="domain">[('product_id.product_tmpl_id','in',active_ids),('order_id.state','=',('purchase','done'))]</field>
+            <field name="name">Purchases</field>
+            <field name="view_id" ref="purchase.purchase_order_line_tree"/>
+     	</record>
+
+        <!-- view summary progress purchase order-->
+		<record id="v_purchase_order_view_tree" model="ir.ui.view">
+			<field name="name">Summary Purchase Order</field>
+			<field name="model">v.purchase.order</field>
+			<field name="priority" eval="1"/>
+			<field name="arch" type="xml">
+			    <tree>
+                    <field name="requested_by"/>
+                    <field name="department_id"/>
+                    <field name="create_date"/>
+                    <field name="approve_date"/>
+                    <field name="request_id"/>
+                    <field name="company_id"/>
+                    <field name="category"/>
+                    <field name="pic_preq"/>
+                    <field name="qcf_id"/>
+                    <field name="pic_po"/>
+                    <field name="po_id"/>
+                    <field name="partner_id"/>
+			    </tree>
+			</field>
+	   	</record>
+
+        <record id="v_purchase_order_view_search" model="ir.ui.view">
+            <field name="name">Summary Purchase Order</field>
+            <field name="model">v.purchase.order</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="request_id"/>
+                    <field name="pic_po"/>
+                    <filter name="filter_month" icon="terp-go-month" string="This Month"
+                            domain="[('approve_date','&lt;=',(context_today()+relativedelta(day=31)).strftime('%%Y-%%m-%%d')),
+                            ('approve_date','&gt;=',(context_today()-relativedelta(day=1)).strftime('%%Y-%%m-%%d'))]"/>
+                    <filter name="filter_year" icon="terp-go-year" string="This Year"
+                            domain="[('approve_date','&lt;=',(context_today()+relativedelta(day=31, month=12)).strftime('%%Y-%%m-%%d')),
+                            ('approve_date','&gt;=',(context_today()-relativedelta(day=1, month=1)).strftime('%%Y-%%m-%%d'))]"/>
+                    <separator/>
+                    <filter name="filter_prev_month" icon="terp-go-month" string="Previous Month"
+                            domain="[('approve_date','&lt;=',(context_today()+relativedelta(months=0,day=1,days=-1)).strftime('%Y-%m-%d')),
+                            ('approve_date','&gt;=',(context_today()+relativedelta(months=-1,day=1)).strftime('%Y-%m-%d'))]"/>
+                    <group string="Group By">
+                        <filter name="pic_po" string="PIC PO"
+                                context="{'group_by': 'pic_po'}"/>
+                        <filter name="company" string="Company"
+                                context="{'group_by': 'company_id'}"/>
+                        <filter name="by_month" string="Month"
+                                context="{'group_by': 'approve_date:month'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="v_purchase_order_action" model="ir.actions.act_window">
+            <field name="name">Summary Purchase Order</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">v.purchase.order</field>
+            <field name="view_mode">tree</field>
+            <field name="context">{'search_default_filter_month':1}</field>
+        </record>
+
+		<menuitem id="v_purchase_order_menu_action"
+                  parent="purchase_summary_report"
+                  sequence="713"
+                  action="v_purchase_order_action"/>
+
+		<menuitem id="v_purchase_order_menu_action_1"
+                  parent="purchase_request_summary_report"
+                  sequence="714"
+                  action="v_purchase_order_action"/>
+
+    </data>
+</openerp>

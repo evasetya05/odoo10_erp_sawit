@@ -1,0 +1,172 @@
+<openerp>
+    <data>
+         <record model='ir.ui.view' id='planned_task_tree'>
+            <field name="name">Planned task line tree</field>
+            <field name="model">estate.workshop.plannedtask</field>
+            <field name="arch" type="xml">
+                <tree string="Planned Task line" editable="bottom">
+                    <field name="owner_id" invisible="1"/>
+                    <field name="mastertask_id" options="{'no_create_edit': True}" string="Master Task Action"/>
+                    <field name="planned_hour" string="Planned Hour's" readonly="False"/>
+                    <field name="planned_manpower" string="Planned Manpower" readonly="False"/>
+                </tree>
+            </field>
+        </record>
+
+         <record model='ir.ui.view' id='master_plannedtask_form'>
+            <field name="name">master planned task form</field>
+            <field name="model">estate.workshop.plannedtask</field>
+            <field name="arch" type="xml">
+                <form string="Master Task">
+                    <sheet>
+                        <group col="2">
+                            <group string="Planned Task">
+                                <field name="owner_id" invisible="1"/>
+                                <field name="mastertask_id" options="{'no_create_edit': True}" string="Master Task"/>
+                                <field name="planned_hour" string="Planned Hour's" readonly="False"/>
+                                <field name="planned_manpower" string="Planned Manpower" readonly="False"/>
+                            </group>
+                        </group>
+                         <group>
+                                <field name="mastertaskline_ids" readonly="0"/>
+                         </group>
+                         <group>
+                                <field name="parttaskline_ids" readonly="0"/>
+                         </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record model='ir.ui.view' id='actual_task_tree'>
+            <field name="name">Actual task line tree</field>
+            <field name="model">estate.workshop.actualtask</field>
+            <field name="arch" type="xml">
+                <tree string="Actual Task line" editable="bottom">
+                    <field name="owner_id" invisible="1" string="Owner"/>
+                    <field name="mastertask_id" options="{'no_create_edit': True}" string="Maintenance Task"/>
+                    <field name="planned_hour" string="Planned Hour's" readonly="False"/>
+                    <field name="planned_manpower" string="Planned Manpower" readonly="False"/>
+                    <field name="actual_hour" string="Actual Hour's" readonly="False"/>
+                    <field name="actual_manpower" string="Actual Manpower" readonly="False"/>
+                </tree>
+            </field>
+        </record>
+
+        <record model='ir.ui.view' id='master_actualtask_form'>
+            <field name="name">master actual task form</field>
+            <field name="model">estate.workshop.actualtask</field>
+            <field name="arch" type="xml">
+                <form string="Actual Task">
+                    <sheet>
+                        <group col="2">
+                            <group string="Planned">
+                                <field name="mro_id" options="{'no_create_edit': True}" invisible="1"/>
+                                <field name="owner_id" invisible="1" string="Owner"/>
+                                <field name="mastertask_id" options="{'no_create_edit': True}" string="Maintenance Task"/>
+                                <field name="planned_hour" string="Planned Hour's" readonly="False"/>
+                                <field name="planned_manpower" string="Planned Manpower" readonly="False"/>
+
+                            </group>
+                            <group string="Actual">
+                                <field name="actual_hour" string="Actual Hour's" readonly="False"/>
+                                <field name="actual_manpower" string="Actual Manpower" readonly="False"/>
+                            </group>
+                        </group>
+                        <group>
+                            <field name="mastertasklineactual_ids" readonly="0"/>
+                        </group>
+                        <group>
+                            <field name="parttasklineactual_ids" readonly="0"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record model='ir.ui.view' id='parent_task_tree'>
+            <field name="name">Parent task line tree</field>
+            <field name="model">task.maintenance.order</field>
+            <field name="arch" type="xml">
+                <tree string="Parent Task line" editable="bottom">
+                    <field name="mro_id" options="{'no_create_edit': True}" string="MRO ID" invisible="0"/>
+                    <field name="owner_id" invisible="0" string="Owner"/>
+                    <field name="mastertask_id" options="{'no_create_edit': True}" string="Maintenance Task"/>
+                    <field name="planned_hour" string="Planned Hour's" readonly="False"/>
+                    <field name="planned_manpower" string="Planned Manpower" readonly="False"/>
+                    <field name="actual_hour" string="Actual Hour's" readonly="False"/>
+                    <field name="actual_manpower" string="Actual Manpower" readonly="False"/>
+                </tree>
+            </field>
+        </record>
+
+         <record model='ir.ui.view' id='parent_task_form'>
+            <field name="name">parent task form</field>
+            <field name="model">task.maintenance.order</field>
+            <field name="arch" type="xml">
+                <form string="Parent Task">
+                    <sheet>
+                        <group col="2">
+                            <group string="Parent  Task">
+                                <field name="mro_id" options="{'no_create_edit': True}" string="MRO ID" invisible="0"/>
+                                <field name="owner_id" invisible="0" string="Owner"/>
+                                <field name="mastertask_id" options="{'no_create_edit': True}" string="Maintenance Task"/>
+                                <field name="planned_hour" string="Planned Hour's" readonly="False"/>
+                                <field name="planned_manpower" string="Planned Manpower" readonly="False"/>
+                                <field name="actual_hour" string="Actual Hour's" readonly="False"/>
+                                <field name="actual_manpower" string="Actual Manpower" readonly="False"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record model='ir.ui.view' id='maintenance_task_popup_tree'>
+            <field name="name">Planned task line pop up tree</field>
+            <field name="model">v.task.mro.order</field>
+            <field name="arch" type="xml">
+                <tree string="Maintenance Task">
+                    <field name="task_id" string="Maintenance Task"/>
+                </tree>
+            </field>
+        </record>
+
+        <record model='ir.ui.view' id='maintenance_task_actual_tree'>
+            <field name="name">Planned task line tree</field>
+            <field name="model">v.task.mro.order.actual</field>
+            <field name="arch" type="xml">
+                <tree string="Maintenance Task" >
+                    <field name="task_id" string="Maintenance Task"/>
+                </tree>
+            </field>
+        </record>
+
+        <record model='ir.ui.view' id='maintenance_planned_task_popup_tree'>
+            <field name="name">Planned Part task line pop up tree</field>
+            <field name="model">v.planned.parts.task</field>
+            <field name="arch" type="xml">
+                <tree string="Maintenance Part Task">
+                    <field name="parts_id" string="Parts"/>
+                    <field name="task_id" string="Maintenance Task"/>
+                    <field name="parts_uom" string="Parts UOM"/>
+                    <field name="parts_qty" string="Parts QTY"/>
+                </tree>
+            </field>
+        </record>
+
+        <record model='ir.ui.view' id='maintenance_actual_task_popup_tree'>
+            <field name="name">Actual Part task line pop up tree</field>
+            <field name="model">v.actual.parts.task</field>
+            <field name="arch" type="xml">
+                <tree string="Maintenance Part Task">
+                    <field name="parts_id" string="Parts"/>
+                    <field name="task_id" string="Maintenance Task"/>
+                    <field name="parts_uom" string="Parts UOM"/>
+                    <field name="parts_qty" string="Parts QTY"/>
+                </tree>
+            </field>
+        </record>
+
+    </data>
+</openerp>

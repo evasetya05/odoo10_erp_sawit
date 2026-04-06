@@ -1,0 +1,480 @@
+<openerp>
+    <data>
+        <!-- adding custom css to allow tree on qcf horizontal scrolling -->
+		<template id="assets_backend" name="purchase_indonesia css assets" inherit_id="web.assets_backend">
+            <xpath expr="." position="inside">
+                <link rel="stylesheet" href="/purchase_indonesia/static/src/css/quotation_comparison.css"/>
+            </xpath>
+        </template>
+        
+        <record model="ir.ui.view" id="inherit_qcf_purchase_order_line">
+             <field name="name">Inherit purchase order line</field>
+             <field name="model">purchase.order.line</field>
+             <field name="inherit_id" ref="purchase_requisition.purchase_order_line_tree_tender"/>
+             <field name="arch" type="xml">
+                 <xpath expr="//tree" position="attributes">
+                     <attribute name='default_order'>partner_id</attribute>
+                 </xpath>
+                 
+                 <xpath expr="//field[@name='name']" position="before">
+                          <field name="trigger_state" string="Picked" attrs="{'invisible': [('trigger_filter_cancel', '=',True)]}"/>
+                          <field name="trigger_filter_cancel" string="Filter Cancel" invisible="1"/>
+                          <field name="trigger_draft" string="Trigger Draft" invisible="1"/>
+                          <field name="price_subtotal_temp" invisible="1"/>
+                 </xpath>
+
+                 <xpath expr="//field[@name='product_uom']" position="after">
+                          <field name="price_subtotal_label" string="Subtotal" attrs="{'invisible': [('trigger_filter_cancel', '=',True)]}"/>
+                 </xpath>
+
+                 <xpath expr="//field[@name='name']" position="replace">
+                          <field name="name" attrs="{'invisible': [('trigger_filter_cancel', '=',True)]}"/>
+                 </xpath>
+
+                 <xpath expr="//field[@name='partner_id']" position="replace">
+                           <field name="partner_id" string="Vendor" attrs="{'invisible': [('trigger_filter_cancel', '=',True)]}"/>
+                 </xpath>
+
+                 <xpath expr="//field[@name='product_id']" position="replace">
+                          <field name="product_id" attrs="{'invisible': [('trigger_filter_cancel', '=',True)]}"/>
+                 </xpath>
+
+                 <xpath expr="//field[@name='price_unit']" position="replace">
+                          <field name="price_unit" attrs="{'invisible': [('trigger_filter_cancel', '=',True)]}"/>
+                 </xpath>
+
+                 <xpath expr="//field[@name='product_qty']" position="replace">
+                          <field name="product_qty" attrs="{'invisible': [('trigger_filter_cancel', '=',True)]}"/>
+                 </xpath>
+
+                 <xpath expr="//field[@name='quantity_tendered']" position="replace">
+                          <field name="quantity_tendered" attrs="{'invisible': [('trigger_filter_cancel', '=',True)]}"/>
+                 </xpath>
+
+                 <xpath expr="//field[@name='product_uom']" position="replace">
+                          <field name="product_uom" groups="product.group_uom" attrs="{'invisible': [('trigger_filter_cancel', '=',True)]}"/>
+                 </xpath>
+
+                 <xpath expr="//field[@name='price_subtotal']" position="replace">
+                          <field name="price_subtotal" invisible="1"/>
+                 </xpath>
+
+                 <xpath expr="//field[@name='order_id']" position="replace">
+                          <field name="order_id" invisible="1" attrs="{'invisible': [('trigger_filter_cancel', '=',True)]}"/>
+                 </xpath>
+
+                 <xpath expr="//button[@name='button_cancel']" position="replace">
+                          <button name="button_cancel" type="object" string="Cancel Choice" icon="fa-times"
+                        attrs="{'invisible': ['|',('quantity_tendered', '=', 0),('trigger_filter_cancel', '=',True)]}"/>
+                 </xpath>
+
+                 <xpath expr="//button[@name='%(purchase_requisition.action_bid_line_qty)d']" position="replace">
+                          <button name="%(purchase_requisition.action_bid_line_qty)d" type="action" string="Change Quantity"
+                                  icon="fa-plus-square-o" attrs="{'invisible': [('trigger_filter_cancel', '=',True)]}"/>
+                 </xpath>
+
+                 <xpath expr="//button[@name='button_confirm']" position="replace">
+                                              <button name="button_confirm" type="object" string="Confirm Order" icon="fa-check"
+                        attrs="{'invisible': ['|',('quantity_tendered', '>', 0),('trigger_filter_cancel', '=',True)]}"/>
+                 </xpath>
+
+             </field>
+         </record>
+
+        <record model="ir.ui.view" id="view_form_inherit_view_purchase_order_line">
+             <field name="name">Inherit View purchase order line</field>
+             <field name="model">purchase.order.line</field>
+             <field name="inherit_id" ref="purchase.purchase_order_line_tree"/>
+             <field name="arch" type="xml">
+                 <xpath expr="//tree" position="replace">
+                    <tree string="Purchase Order Lines" create="false" editable="bottom">
+                        <field name="order_id" readonly="1"/>
+                        <field name="name" readonly="1"/>
+                        <field name="partner_id" readonly="1" string="Vendor" />
+                        <field name="product_id" readonly="1"/>
+                        <field name="price_unit"/>
+                        <field name="qty_request" string="QTY Request" readonly="1"/>
+                        <field name="product_qty"/>
+                        <field name="product_uom"  readonly="1" groups="product.group_uom"/>
+                        <field name="price_subtotal"  readonly="1" widget="monetary"/>
+                        <field name="date_planned"  readonly="1" widget="date"/>
+                    </tree>
+                 </xpath>
+             </field>
+         </record>
+
+        <record model="ir.ui.view" id="view_quotation_comparison_tree">
+            <field name="name">Quotation Comparison Form Tree</field>
+            <field name="model">quotation.comparison.form</field>
+            <field name="priority" eval="1"/>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="complete_name" string="Document"/>
+                    <field name="date_pp" string="Date"/>
+                    <field name="pic_id" string="Created By" readonly="1"/>
+                    <field name="assign_to" string="Approval By" readonly="1"/>
+                    <field name="origin" string="Source Document"/>
+                    <field name="company_id" string="Company"/>
+                    <field name="state" string="State"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- View Form: Path -->
+        <record id="view_quotation_comparison_form" model="ir.ui.view">
+            <field name="name">Quotation Comparison Form </field>
+            <field name="model">quotation.comparison.form</field>
+            <field name="priority">1</field>
+            <field name="arch" type="xml">
+                <form>
+                     <header coolspan="10">
+                            <button name="action_send" states="draft"  type="object" string="Send QCF" class="oe_highlight" groups="purchase_request.group_purchase_request_procstaff"/>
+                            <button name="action_confirm" states="confirm" type="object" string="Confirm" class="oe_highlight" groups="purchase_request.group_purchase_request_procstaff"/>
+                            <button name="action_approve" states="approve" type="object" string="Approve" class="oe_highlight" groups="purchase_indonesia.group_purchase_request_finance_procurement"/>
+                            <button name="action_approve1" states="approve1"  type="object" string="Approve" class="oe_highlight" groups="purchase_request.group_purchase_request_div_head"/>
+                            <button name="action_approve2" states="approve2" type="object" string="Approve" class="oe_highlight" groups="purchase_indonesia.group_purchase_request_director"/>
+                            <button name="action_approve3" states="approve3"  type="object" string="Approve" class="oe_highlight" groups="purchase_indonesia.group_purchase_request_president_director"/>
+                            <button name="action_approve4" states="approve4"  type="object" string="Approve" class="oe_highlight" groups="purchase_indonesia.group_purchase_request_head_of_ro"/>
+                            <button name="%(action_quotation_comparison_reject)d" states="confirm" string="Reject QCF" type="action" groups="purchase_request.group_purchase_request_manager" invisible="1"/>
+                            <button name="button_draft" type="object" string="Set To Draft" class="oe_highlight" attrs="{'invisible': [('is_assign_to_user','=',False)]}"/>
+                            <button name="button_draft" states="draft" type="object" string="Cancel" invisible="1"/>
+                            <button name="print_qcf" string="Print QCF" type="object" groups="base.group_user"/>
+                            <field name="state" widget="statusbar" statusbar_visible="draft,done"/>
+                     </header>
+                    <sheet>
+                         <div class="oe_right oe_button_box">
+                                <button name="open_product_line" type="object" invisible ='1'
+                                        string="Product Lines"
+                                        class="oe_stat_button" icon="fa-list" groups="purchase_request.group_purchase_request_procstaff"/>
+                         </div>
+                        <div class="oe_title" colors="blue">
+                             <h1>
+                                 <label string="Quotation Comparison Form"
+                                       attrs="{'invisible': [('state','not in',('draft','sent','bid'))]}"/>
+                                 <label string="Quotation Comparison Form"
+                                       attrs="{'invisible': [('state','in',('draft','sent','bid'))]}"/>
+                                 <field name="complete_name" class="oe_inline" readonly="1" />
+                             </h1>
+                         </div>
+                            <group col = '2'>
+                                 <group>
+                                     <field name="date_pp" string="Date"
+                                           attrs="{'readonly' : ['|',('state', '=', 'done'),('state','=','reject')]}" required="0"/>
+                                     <field name="origin" string="Source Document" readonly="1"/>
+                                     <field name="requisition_id" readonly="1"/>
+                                </group>
+                                <group>
+                                    <field name="is_assign_to_user" invisible="1"/>
+                                    <field name="pic_id" string="Created By" 
+                                        groups="purchase.group_purchase_manager" 
+                                        attrs="{'readonly': [('state','!=','draft')]}"/>
+                                    <field name="pic_id_string" string="Created By" 
+                                        groups="purchase_request.group_purchase_request_procstaff" 
+                                        readonly="1"/> 
+                                    <field name="assign_to" string="Approval By" readonly="1"/>
+                                    <field name="company_id" string="Company" readonly="1"/>
+                                    <field name="type_location" string="Location" invisible="1"/>
+                                    <field name="location" string="Location" readonly="1"/>
+                                    <field name="line_remarks" invisible="1"/>
+                                    <field name="partner_ids" invisible="1" widget="many2many_tags"/>
+                                    <!--<field name="line_remarks_backorder" invisible="1"/>-->
+                                    <field name="validation_check_backorder" string='Backorder' attrs="{
+                                                   'invisible':[('validation_check_backorder','=',False)]}"/>
+                                </group>
+                            </group>
+                            <separator string="Quotation Comparison"/>
+                            
+                            <field name="v_quotation_comparison_line_ids">
+                                <tree string="Quotation Comparison Line Tree" decoration-bf="isheader==6" decoration-info="isheader in (7,8,9)" create="false" editable='bottom' delete="true" class="qcf_tree_10">
+				                    <field name="id"  invisible="1" readonly="1"/>
+				                    <field name="req_id" invisible="1" string="Requisition_id" options="{'no_create_edit': True}"/>
+				                    <field name="isheader" invisible="1"/>
+				                    <field name="product_id" string="Product"  options="{'no_create_edit': True}"/>
+				                    <field name="write_date" string="Last Date PO"/>
+				                    <field name="last_price_char" string="Last Price"/>
+				                    <field name="grand_total_label" string="Label" invisible="1"/>
+				                    <field name="hide" invisible="1"/>
+				                    <field name="qty_request" string="Qty" />
+				                    <field name="product_uom" string="UOM" options="{'no_create_edit': True}"/>
+				                    <field name="vendor1" string="Vendor 1" />
+				                    <field name="vendor2" string="Vendor 2" />
+				                    <field name="vendor3" string="Vendor 3" />
+				                    <field name="vendor4" string="Vendor 4" />
+				                    <field name="vendor5" string="Vendor 5" />
+				                    <field name="vendor6" string="Vendor 6" />
+				                    <field name="vendor7" string="Vendor 7" />
+				                    <field name="vendor8" string="Vendor 8" />
+				                    <field name="vendor9" string="Vendor 9" />
+				                    <field name="vendor10" string="Vendor 10" />
+				                    <field name="po_des_all_name" string="Spesification" />
+				                </tree>
+                            </field>
+                            
+                            <separator string="Recomendation/Remarks"/>
+
+                            <field name="remarks"/>
+                            <notebook>
+                                <page string="Purchase Line" attrs="{'invisible' : [('validation_check_backorder','=',True)]}">
+                                    <div class="oe_right oe_button_box">
+                                        <button name="generated_po" type="object"
+                                        string="Generate PO" attrs="{
+                                                       'invisible':[('state','!=','done')]}"
+                                        class="oe_stat_button" icon="fa-list" groups="purchase_request.group_purchase_request_procstaff"/>
+
+                                        <button name="change_remarks" type="object"
+                                        string="Generate Remarks"
+                                        class="oe_stat_button" icon="fa-list" groups="purchase_request.group_purchase_request_procstaff"/>
+                                    </div>
+                                    <field name="purchase_line_ids" track_visibility="onchange" invisible="0"
+                                                   attrs="{'readonly' : ['|',('state', '=', 'done'),('state','=','reject')]}"
+                                                context="{'tree_view_ref' : 'purchase_requisition.inherit_qcf_purchase_order_line',
+                                                      'search_default_groupby_product':True,'search_default_hide_cancelled':True}"/>
+
+                                </page>
+
+                                <page string="Back Order Purchase Line" attrs="{'invisible' : [('validation_check_backorder','=',False)]}">
+                                    <div class="oe_right oe_button_box">
+                                        <button name="generated_po" type="object"
+                                        string="Generate PO" attrs="{
+                                                       'invisible':[('state','!=','done')]}"
+                                        class="oe_stat_button" icon="fa-list" groups="purchase_request.group_purchase_request_procstaff"/>
+
+                                        <button name="change_remarks" type="object"
+                                        string="Generate Remarks"
+                                        class="oe_stat_button" icon="fa-list" groups="purchase_request.group_purchase_request_procstaff"/>
+                                    </div>
+                                    <field name="backorder_purchase_line_ids" track_visibility="onchange" invisible="0"
+                                           context="{'tree_view_ref' : 'purchase_requisition.inherit_qcf_purchase_order_line',
+                                                      'search_default_groupby_product':True,'search_default_hide_cancelled':True}">
+
+                                    </field>
+
+                                </page>
+                            </notebook>
+
+
+                    </sheet>
+                    <div class="oe_chatter">
+                      <field name="message_follower_ids" widget="mail_followers"/>
+                      <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+
+        <record model="ir.ui.view" id="backorder_purchase_order_line_tree">
+            <field name="name">Backorder Purchase Order Line</field>
+            <field name="model">purchase.order.line</field>
+            <field name="arch" type="xml">
+                <tree string="Purchase Order">
+                    <field name="name" string="Reference"/>
+                    <field name="date_order" string="Order Date"/>
+                    <field name="partner_id"/>
+                    <field name="company_id" groups="base.group_multi_company" options="{'no_create': True}"/>
+                    <!--<field name="dest_address_id" groups="stock.group_locations"/>-->
+                    <field name="date_planned" invisible="1"/>
+                    <!--<field name="origin"/>-->
+                    <field name="state"/>
+                    <button name="button_cancel" states="draft,sent,to approve,purchase" string="Cancel Purchase Order" type="object" icon="fa-times"/>
+                    <!-- 
+                    <button name="button_confirm" states="draft" string="Confirm Purchase Order" type="object" icon="fa-check"/>
+                    <button name="button_approve" states="to approve" string="Approved by Vendor" type="object" icon="fa-check-square-o"/>
+                     -->
+                    <button name="action_rfq_send" states="draft" string="Send RFQ by Email" type="object" context="{'send_rfq':True}" icon="fa-envelope-o"/>
+                </tree>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="view_quotation_comparison_line">
+            <field name="name">Quotation Comparison Line</field>
+            <field name="model">quotation.comparison.form.line</field>
+            <field name="arch" type="xml">
+                <tree string="Quotation Comparison Line Tree" colors="green:price_subtotal==cheapest;" create="false" editable='bottom' delete="true">
+                    <field name="id"  invisible="1" readonly="1"/>
+                    <field name="req_id" invisible="1" string="Requisition_id" options="{'no_create_edit': True}"/>
+                    <field name="company_id" string="Company" invisible="1"/>
+                    <field name="product_id" string="Product"   options="{'no_create_edit': True}"/>
+                    <field name="qty_request" string="Qty" />
+                    <field name="rownum" string="Row" invisible="1"/>
+                    <field name="cheapest" string="Cheapest" invisible="1"/>
+                    <field name="price_subtotal" invisible="0" string="Sub Total"/>
+                    <field name="product_uom" string="UOM" invisible="1" options="{'no_create_edit': True}"/>
+                    <field name="partner_id" string="Vendor" options="{'no_create_edit': True}"/>
+                    <field name="price_unit" string="Price" invisible="1"/>
+                    <field name="price_tax" string="Tax Price" invisible="1"/>
+                    <field name="payment_term_id" string="Payment Term" invisible="1" options="{'no_create_edit': True}" />
+                    <field name="date_planned" string="Delivery" invisible="1" />
+                    <field name="incoterm_id" string="FRANCO" invisible="1" options="{'no_create_edit': True}"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_quotation_comparison_search" model="ir.ui.view">
+            <field name="name">Search Quotation Comparison Form</field>
+            <field name="model">quotation.comparison.form</field>
+            <field name="arch" type="xml">
+                <search string="Search Quotation Comparison Form">
+                    <field name="complete_name" string="Quotation Comparison Form"/>
+                    <field name="origin" string="Purchase Request"/>
+                    <separator/>
+                    <field name="state"/>
+                    <filter name="unassigned" string="Unassigned"
+                            domain="[('assign_to','=', False)]"
+                            help="Unassigned Request"/>
+                    <filter name="state_draft" string="Draft"
+                            domain="[('state','=','draft')]"
+                            help="Request is to be approved"/>
+                    <filter string="Unread Messages"
+                            name="message_needaction"
+                            domain="[('message_needaction','=',True)]"/>
+                    <filter domain="[('assign_to','=', uid)]"
+                            help="Assigned to me"/>
+                    <filter domain="[('pic_id','=', uid)]"
+                            help="My requests"/>
+                    <filter name= 'assigned_approve' domain="['|',('pic_id','=', uid),('assign_to','=', uid)]"
+                            help="My Requests and My Approval"/>
+                    <field name="pic_id" />
+                    <field name="assign_to" />
+                    <separator/>
+                    <filter name="filter_month" icon="terp-go-month" string="This Month"
+                            domain="[('date_pp','&lt;=',(context_today()+relativedelta(day=31)).strftime('%%Y-%%m-%%d')),
+                            ('date_pp','&gt;=',(context_today()-relativedelta(day=1)).strftime('%%Y-%%m-%%d'))]"/>
+                    <filter name="filter_year" icon="terp-go-year" string="This Year"
+                            domain="[('date_activity_transport','&lt;=',(context_today()+relativedelta(day=31, month=12)).strftime('%%Y-%%m-%%d')),
+                            ('date_pp','&gt;=',(context_today()-relativedelta(day=1, month=1)).strftime('%%Y-%%m-%%d'))]"/>
+                    <separator/>
+                    <filter icon="terp-go-month" string="Previous Month"
+                            domain="[('date_pp','&lt;=',(context_today()+relativedelta(months=0,day=1,days=-1)).strftime('%Y-%m-%d')),
+                            ('date_pp','&gt;=',(context_today()+relativedelta(months=-1,day=1)).strftime('%Y-%m-%d'))]"/>
+                    <!-- Relativedelta required weeks, days and weekday -->
+                    <filter icon="terp-go-month" string="Previous Week"
+                            domain="[('date_pp','&lt;=',(context_today()+relativedelta(weeks=-2, days=7, weekday=6)).strftime('%Y-%m-%d')),
+                            ('date_pp','&gt;=',(context_today()+relativedelta(weeks=-2, days=1, weekday=0)).strftime('%Y-%m-%d'))]"/>
+                    <separator/>
+                    <group expand="0" string="Group By...">
+                        <filter name="by_month" string="Month"
+                                context="{'group_by': 'date_pp:month'}"/>
+                        <filter name="by_week" string="Week"
+                                context="{'group_by': 'date_pp:week'}"/>
+                        <filter name="by_date" string="Date"
+                                context="{'group_by': 'date_pp:day'}"/>
+                        <filter string="Requested by" icon="terp-personal"
+                                domain="[]"
+                                context="{'group_by':'pic_id'}"/>
+                        <filter string="Assigned to" icon="terp-personal"
+                                name="group_assign_to"
+                                domain="[]"
+                                context="{'group_by':'assign_to'}"/>
+                        <filter string="Source" icon="terp-gtk-jump-to-rtl" domain="[]" context="{'group_by':'origin'}"/>
+                        <filter string="Start Date" icon="terp-go-month" domain="[]" context="{'group_by':'date_pp'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+
+        <record model="ir.actions.act_window" id="quotation_comparison_action">
+            <field name="name">Quotation Comparison</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">quotation.comparison.form</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="context">{"search_default_assigned_approve":1}</field>
+            <field name="search_view_id" ref="view_quotation_comparison_search"/>
+            <field name="help" type="html">
+              <p class="oe_view_nocontent_create">
+                Click to start a new Quotation Comparison.
+              </p><p>
+                A Quotation Comparison is an instruction to Comparing Price Per Vendor, so that they are
+                available at a certain point in time.
+              </p>
+            </field>
+        </record>
+
+        <record id="action_quotation_comparison_reject" model="ir.actions.act_window">
+            <field name="name">Quotation Comparison Reject</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">quotation.comparison.form.reject</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+
+
+        <record model="ir.actions.act_window" id="v_quotation_comparison_line_action">
+            <field name="name">Quotation Comparison Line</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">quotation.comparison.form.line</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="context">{"search_default_requested_by":uid,}</field>
+            <!--<field name="search_view_id" ref="view_purchase_request_search"/>-->
+            <field name="help" type="html">
+              <p class="oe_view_nocontent_create">
+                Click to start a new Quotation Comparison.
+              </p><p>
+                A Quotation Comparison is an instruction to Comparing Price Per Vendor, so that they are
+                available at a certain point in time.
+              </p>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="quotation_comparison_line_action">
+            <field name="name">Quotation Comparison Line</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">v.quotation.comparison.form.line</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="context">{"search_default_requested_by":uid,"hide":True}</field>
+            <!--<field name="search_view_id" ref="view_purchase_request_search"/>-->
+            <field name="help" type="html">
+              <p class="oe_view_nocontent_create">
+                Click to start a new Quotation Comparison.
+              </p><p>
+                A Quotation Comparison is an instruction to Comparing Price Per Vendor, so that they are
+                available at a certain point in time.
+              </p>
+            </field>
+        </record>
+
+        <menuitem id="master_vendor_product" name="Master"
+                  parent="base.menu_purchase_root"
+                  sequence="2"/>
+
+        <menuitem id="base.menu_procurement_management_supplier_name" name="Vendors"
+            parent="master_vendor_product"
+            action="base.action_partner_supplier_form" sequence="1"/>
+
+        <menuitem action="purchase.purchase_rfq" id="purchase.menu_purchase_rfq"
+            parent="purchase.menu_procurement_management"
+            sequence="18"/>
+
+        <menuitem action="purchase.purchase_form_action" id="purchase.menu_purchase_form_action"
+                  parent="purchase.menu_procurement_management" sequence="20"/>
+
+        <menuitem  id="purchase.menu_procurement_partner_contact_form"
+                  action="purchase.product_normal_action_puchased"
+          parent="master_vendor_product" sequence="21"/>
+
+        <menuitem
+            id="menu_quotation_comparison1_act"
+            sequence="11"
+            parent="purchase_request.menu_purchase_request"
+            action="quotation_comparison_action"
+            />
+
+        <record id="purchase_indonesia.menu_quotation_comparison1_act" model="ir.ui.menu">
+            <!-- Use the special many2many value syntax to add a child record,
+                 and the `ref()` method to resolve the group XML ID -->
+            <field name="groups_id" eval="[(4,ref('purchase_indonesia.group_purchase_request_director')),(4,ref('purchase_indonesia.group_purchase_request_president_director')),(4,ref('purchase_indonesia.group_purchase_request_head_of_ro'))]"/>
+        </record>
+
+        <menuitem
+            id="menu_quotation_comparison_act"
+            sequence="19"
+            parent="purchase.menu_procurement_management"
+            action="quotation_comparison_action"
+            />
+    </data>
+</openerp>
