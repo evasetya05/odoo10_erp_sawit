@@ -19,41 +19,36 @@
 #
 ##############################################################################
 
-from openerp.osv import fields, osv
-from openerp import netsvc
+from openerp import models, fields, api, netsvc
 
-class QuotationComparisonForm(osv.osv_memory):
+class QuotationComparisonForm(models.TransientModel):
 
     _name = 'quotation.comparison.form.reject'
     _description = 'Reject Request'
 
-    _columns = {
-        'reject_reason': fields.text('Reject Reason', required=True),
-    }
+    reject_reason = fields.Text('Reject Reason', required=True)
 
-    def reject_request(self, cr, uid, ids, context=None):
-        if 'active_id' in context:
-            reject_reason=self.browse(cr,uid,ids)[0].reject_reason
-            self.pool.get('quotation.comparison.form').write(cr,uid,context['active_id'],{'reject_reason':reject_reason})
-            # wf_service = netsvc.LocalService("workflow")
-            qcf = self.pool.get('quotation.comparison.form')
-            qcf.action_reject(cr, uid, context['active_id'])
-            # wf_service.trg_validate(uid, 'quotation.comparison.form', context['active_id'], 'button_reject', cr)
-        return {'type': 'ir.actions.act_window_close',}
+    @api.multi
+    def reject_request(self):
+        if self.env.context.get('active_id'):
+            reject_reason = self.reject_reason
+            self.env['quotation.comparison.form'].browse(self.env.context['active_id']).write({'reject_reason': reject_reason})
+            qcf = self.env['quotation.comparison.form']
+            qcf.browse(self.env.context['active_id']).action_reject()
+        return {'type': 'ir.actions.act_window_close'}
 
-class PurchaseRequestReject(osv.osv_memory):
+class PurchaseRequestReject(models.TransientModel):
 
     _name = 'purchase.request.reject'
     _description = 'Reject Request'
 
-    _columns = {
-        'reject_reason': fields.text('Reject Reason', required=True),
-    }
+    reject_reason = fields.Text('Reject Reason', required=True)
 
-    def reject_request(self, cr, uid, ids, context=None):
-        if 'active_id' in context:
-            reject_reason=self.browse(cr,uid,ids)[0].reject_reason
-            self.pool.get('purchase.request').write(cr,uid,context['active_id'],{'reject_reason':reject_reason})
-            purchase_request = self.pool.get('purchase.request')
-            purchase_request.button_rejected(cr, uid, context['active_id'])
-        return {'type': 'ir.actions.act_window_close',}
+    @api.multi
+    def reject_request(self):
+        if self.env.context.get('active_id'):
+            reject_reason = self.reject_reason
+            self.env['purchase.request'].browse(self.env.context['active_id']).write({'reject_reason': reject_reason})
+            purchase_request = self.env['purchase.request']
+            purchase_request.browse(self.env.context['active_id']).button_rejected()
+        return {'type': 'ir.actions.act_window_close'}

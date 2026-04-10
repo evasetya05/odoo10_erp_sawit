@@ -19,9 +19,7 @@
 #
 ##############################################################################
 
-from openerp.osv import fields, osv
-from openerp import models, fields, api, exceptions
-from openerp import netsvc
+from openerp import models, fields, api, exceptions, netsvc
 from openerp.exceptions import ValidationError
 
 class WizardStockPickingSplit(models.TransientModel):

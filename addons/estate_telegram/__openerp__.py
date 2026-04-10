@@ -9,8 +9,8 @@
         Long description of module's purpose
     """,
 
-    'author': "Cayadi Sutanto <cayadi.sutanto@palmagroup.co.id>",
-    'website': "http://www.palmagroup.co.id",
+    'author': "teknusa>",
+    'website': "http://www.teknusa.com",
 
     # Categories can be used to filter modules in modules listing
     # Check https://github.com/odoo/odoo/blob/master/openerp/addons/base/module/module_data.xml

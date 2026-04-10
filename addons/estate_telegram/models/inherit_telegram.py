@@ -9,11 +9,11 @@ import logging
 import simplejson
 from lxml import etree
 from openerp import tools
-from openerp import api, models, fields
-import openerp.addons.auth_signup.res_users as res_users
+from openerp import models, fields, api
+from openerp.addons.auth_signup.models import res_users
 from openerp.tools.safe_eval import safe_eval
 from openerp.tools.translate import _
-from openerp.addons.base.ir.ir_qweb import QWebContext
+#from openerp.addons.base.ir.ir_qweb import QWebContext
 import openerp
 
 from openerp.tools.translate import xml_translate

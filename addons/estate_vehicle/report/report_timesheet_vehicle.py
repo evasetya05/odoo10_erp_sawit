@@ -21,7 +21,6 @@
 #
 ##############################################################################
 
-from openerp.osv import osv
 from openerp.report import report_sxw
 from datetime import date
 from datetime import datetime

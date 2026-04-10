@@ -19,23 +19,21 @@
 #
 ##############################################################################
 
-from openerp.osv import fields, osv
-from openerp import netsvc
+from openerp import models, fields, api, netsvc
 
-class timesheet_reject(osv.osv_memory):
+class timesheet_reject(models.TransientModel):
     
     _name = 'estate_vehicle.timesheet.reject'
     _description = 'Reject Request'
 
-    _columns = {
-        'reject_reason': fields.text('Reject Reason', required=True),
-    }
+    reject_reason = fields.Text('Reject Reason', required=True)
 
-    def reject_request(self, cr, uid, ids, context=None):
-        if 'active_id' in context:
-            reject_reason=self.browse(cr,uid,ids)[0].reject_reason
-            self.pool.get('fleet.vehicle.timesheet').write(cr,uid,context['active_id'],{'reject_reason':reject_reason})
+    @api.multi
+    def reject_request(self):
+        if self.env.context.get('active_id'):
+            reject_reason = self.reject_reason
+            self.env['fleet.vehicle.timesheet'].browse(self.env.context['active_id']).write({'reject_reason': reject_reason})
             wf_service = netsvc.LocalService("workflow")
-            wf_service.trg_validate(uid, 'fleet.vehicle.timesheet', context['active_id'], 'button_reject', cr)
-        return {'type': 'ir.actions.act_window_close',}
+            wf_service.trg_validate(self.env.uid, 'fleet.vehicle.timesheet', self.env.context['active_id'], 'button_reject', self.env.cr)
+        return {'type': 'ir.actions.act_window_close'}
 
